@@ -1,0 +1,52 @@
+{
+  "theme": "Last Crossing",
+  "cold_open": [
+    "Last year's final gets a rematch: Thomas beat Jeff for the 2025 title and has won three straight against him. Brian Clark arrives one win from 200, facing the O'Boyle who once beat him seven times running. And for the last time this season, every game crosses division lines."
+  ],
+  "notes": {
+    "Jeff|Thomas": "A rematch of last year's final, which Tom won 97.34–79.65. He also took the 2022 semifinal, has won three straight and leads 8–3, the biggest lead either man has ever held.",
+    "Brian Clark|Kevin O'Boyle": "Clark needs one win for 200, and O'Boyle once beat him seven straight times, from 2006 to 2011. O'Boyle leads 18–17 and 3–2 in the playoffs; Clark has won three of the last five.",
+    "Evan|Shawn": "Evan leads 17–14 and owns a 56.60-point blowout plus the closest game: 89.51–89.48 in 2015, decided by three hundredths. Shawn has won the last two and three of the last five.",
+    "Eric|Fadi": "Eric won their first two meetings. Fadi has won all three since, including the 2024 semifinal, 119.39–95.47, and last year's third-place game, 68.14–0.00, the series' biggest blowout.",
+    "Kevin Swanson|Steve Swanson": "Steve leads 16–10 with three straight, and his lead has never been bigger. He also won their only playoff meeting, the 2009 semifinal. Kevin's best: 124.92–85.42 in 2022, the series' highest-scoring game.",
+    "Dominic|Douglas": "Even at 7–7 in the regular season, Doug leads 8–7 thanks to the 2017 semifinal, 96.89–72.27. He owns the biggest blowout too, by 57.59 in 2019; Dominic took last year's meeting, 83.77–78.13."
+  },
+  "history_lines": [
+    {
+      "year": 2021,
+      "text": "Bryan Kearney sets the Week 11 standard against Fadi",
+      "pts": "129.64",
+      "tag": "best ever"
+    },
+    {
+      "year": 2023,
+      "text": "Evan, 5.69 short, against O'Boyle",
+      "pts": "123.95",
+      "tag": "2nd best"
+    },
+    {
+      "year": 2005,
+      "text": "Joe Tyszko, 11.64 short",
+      "pts": "118.00",
+      "tag": "3rd best"
+    },
+    {
+      "year": 2005,
+      "text": "Evan scores 99.40 — and loses to Kevin Swanson's 102.27",
+      "pts": "99.40",
+      "tag": "best in defeat"
+    },
+    {
+      "year": 2001,
+      "text": "Rob bottoms out in the league's first season",
+      "pts": "27.09",
+      "tag": "worst ever"
+    }
+  ],
+  "milestone": {
+    "value": "199",
+    "label": "Brian Clark · Career Wins",
+    "text": "Brian Clark is one win from 200 career wins, a mark no manager has reached. Kevin Swanson is four back at 195. Consolation games don't count."
+  },
+  "kicker": "For the eighth straight week, all six games cross division lines. It's the last time this season: Weeks 12 to 14 are all division games."
+}

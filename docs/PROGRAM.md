@@ -153,8 +153,10 @@ weeks before the issue's own.
 - **Week 10 (2026).** The preview copy ("Lopsided Ledgers") was approved and deployed 2026-11-10
   (Worker `0124b52c`). It ships with no milestone: Week 9 results weren't fetched yet, so the brief's
   wins race (Clark 197, Kevin Swanson 195) was stale. No Week 9 recap exists yet.
-- **Weeks 11–13 (2026).** No previews and no recaps were published. Their results were fetched
-  2026-12-09.
+- **Weeks 10–13 recaps and Weeks 11–13 previews (2026).** All published 2026-12-09 as back issues
+  (Worker `0d4dbf5a`), after the Week 14 preview. The preview copy was approved: "Last Crossing"
+  (Week 11), "Unfinished Business" (Week 12) and "Long Memories" (Week 13). The recaps ship with no
+  recap copy, as for Weeks 7–9.
 - **Week 14 (2026).** The preview copy ("Closing Arguments") was approved and deployed 2026-12-09
   (Worker `0f9922b2`). Its milestone is Brian Clark's 200th career win (Week 12, over Shawn), the first
   in league history. Before it could be written:

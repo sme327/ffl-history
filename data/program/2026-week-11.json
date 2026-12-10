@@ -1,0 +1,872 @@
+{
+  "week": 11,
+  "cards": [
+    {
+      "team_a": "Fuzzy Bears",
+      "team_b": "Futball in the Groin",
+      "manager_a": "Thomas",
+      "manager_b": "Jeff",
+      "division_a": "Rock",
+      "division_b": "Scissors",
+      "in_division": false,
+      "facts": {
+        "form_line": "Thomas has won 3 in a row",
+        "games": 11,
+        "first_season": 2017,
+        "record": {
+          "Thomas": 8,
+          "Jeff": 3,
+          "ties": 0
+        },
+        "record_rs": {
+          "Thomas": 6,
+          "Jeff": 3,
+          "ties": 0
+        },
+        "record_po": {
+          "Thomas": 2,
+          "Jeff": 0,
+          "ties": 0
+        },
+        "playoff_meetings": 2,
+        "finals": [
+          {
+            "season": 2025,
+            "winner": "Thomas"
+          }
+        ],
+        "streak": {
+          "manager": "Thomas",
+          "length": 3
+        },
+        "best_run": {
+          "manager": "Thomas",
+          "length": 4,
+          "start": 2018,
+          "end": 2021
+        },
+        "max_lead": {
+          "manager": "Thomas",
+          "lead": 5
+        },
+        "last": {
+          "season": 2025,
+          "week": 17,
+          "a": "Jeff",
+          "b": "Thomas",
+          "score_a": 79.65,
+          "score_b": 97.34,
+          "winner": "Thomas",
+          "playoff": true
+        },
+        "closest": {
+          "value": 5.95,
+          "season": 2017,
+          "week": 3,
+          "winner": "Jeff",
+          "score_hi": 64.08,
+          "score_lo": 58.13
+        },
+        "biggest": {
+          "value": 34.16,
+          "season": 2020,
+          "week": 2,
+          "winner": "Thomas",
+          "score_hi": 116.75,
+          "score_lo": 82.59
+        },
+        "highest": {
+          "value": 221.93,
+          "season": 2018,
+          "week": 4,
+          "winner": "Thomas",
+          "score_hi": 115.35,
+          "score_lo": 106.58
+        },
+        "lowest": {
+          "value": 121.34,
+          "season": 2019,
+          "week": 4,
+          "winner": "Thomas",
+          "score_hi": 77.69,
+          "score_lo": 43.65
+        }
+      },
+      "storylines": [
+        "a rematch of the 2025 championship final \u2014 Thomas beat Jeff for the title",
+        "Thomas's 4 straight from 2018\u2060\u2013\u206021 is the longest streak in the series",
+        "Thomas has won 3 in a row",
+        "Thomas's series lead has never been bigger"
+      ],
+      "fact_pool": [
+        {
+          "category": "form",
+          "priority": 60,
+          "text": "Thomas has won 3 in a row"
+        },
+        {
+          "category": "title_game",
+          "priority": 100,
+          "text": "a rematch of the 2025 championship final \u2014 Thomas beat Jeff for the title"
+        },
+        {
+          "category": "last_meeting",
+          "priority": 20,
+          "text": "Thomas won the most recent meeting 97.34\u2060\u2013\u206079.65 in 2025"
+        },
+        {
+          "category": "longest_run",
+          "priority": 62,
+          "text": "Thomas's 4 straight from 2018\u2060\u2013\u206021 is the longest streak in the series"
+        },
+        {
+          "category": "biggest_lead",
+          "priority": 58,
+          "text": "Thomas's series lead has never been bigger"
+        },
+        {
+          "category": "shootout",
+          "priority": 40,
+          "text": "their 2018 meeting (115.35\u2060\u2013\u2060106.58) is the highest-scoring in the series"
+        },
+        {
+          "category": "slugfest",
+          "priority": 26,
+          "text": "their 2019 meeting (77.69\u2060\u2013\u206043.65) is the lowest-scoring in the series"
+        }
+      ]
+    },
+    {
+      "team_a": "team old style",
+      "team_b": "Guinness",
+      "manager_a": "Brian Clark",
+      "manager_b": "Kevin O'Boyle",
+      "division_a": "Rock",
+      "division_b": "Scissors",
+      "in_division": false,
+      "facts": {
+        "form_line": "Brian Clark has won 3 of the last 5",
+        "games": 35,
+        "first_season": 2002,
+        "record": {
+          "Brian Clark": 17,
+          "Kevin O'Boyle": 18,
+          "ties": 0
+        },
+        "record_rs": {
+          "Brian Clark": 15,
+          "Kevin O'Boyle": 15,
+          "ties": 0
+        },
+        "record_po": {
+          "Brian Clark": 2,
+          "Kevin O'Boyle": 3,
+          "ties": 0
+        },
+        "playoff_meetings": 5,
+        "finals": [],
+        "streak": null,
+        "best_run": {
+          "manager": "Kevin O'Boyle",
+          "length": 7,
+          "start": 2006,
+          "end": 2011
+        },
+        "max_lead": {
+          "manager": "Kevin O'Boyle",
+          "lead": 7
+        },
+        "last": {
+          "season": 2025,
+          "week": 5,
+          "a": "Brian Clark",
+          "b": "Kevin O'Boyle",
+          "score_a": 106.36,
+          "score_b": 99.57,
+          "winner": "Brian Clark",
+          "playoff": false
+        },
+        "closest": {
+          "value": 0.18,
+          "season": 2006,
+          "week": 2,
+          "winner": "Kevin O'Boyle",
+          "score_hi": 62.57,
+          "score_lo": 62.39
+        },
+        "biggest": {
+          "value": 68.76,
+          "season": 2006,
+          "week": 14,
+          "winner": "Kevin O'Boyle",
+          "score_hi": 109.11,
+          "score_lo": 40.35
+        },
+        "highest": {
+          "value": 220.57,
+          "season": 2021,
+          "week": 5,
+          "winner": "Brian Clark",
+          "score_hi": 121.61,
+          "score_lo": 98.96
+        },
+        "lowest": {
+          "value": 95.98,
+          "season": 2006,
+          "week": 11,
+          "winner": "Brian Clark",
+          "score_hi": 55.69,
+          "score_lo": 40.29
+        }
+      },
+      "storylines": [
+        "Kevin O'Boyle's 7 straight from 2006\u2060\u2013\u206011 is the longest streak in the series",
+        "Kevin O'Boyle's largest series lead was 7 games",
+        "Kevin O'Boyle won their closest meeting by 0.18 points in 2006",
+        "Kevin O'Boyle owns the biggest blowout in the series \u2014 by 68.76 in 2006"
+      ],
+      "fact_pool": [
+        {
+          "category": "form",
+          "priority": 36,
+          "text": "Brian Clark has won 3 of the last 5"
+        },
+        {
+          "category": "last_meeting",
+          "priority": 20,
+          "text": "Brian Clark won the most recent meeting 106.36\u2060\u2013\u206099.57 in 2025"
+        },
+        {
+          "category": "longest_run",
+          "priority": 62,
+          "text": "Kevin O'Boyle's 7 straight from 2006\u2060\u2013\u206011 is the longest streak in the series"
+        },
+        {
+          "category": "biggest_lead",
+          "priority": 58,
+          "text": "Kevin O'Boyle's largest series lead was 7 games"
+        },
+        {
+          "category": "closest_game",
+          "priority": 52,
+          "text": "Kevin O'Boyle won their closest meeting by 0.18 points in 2006"
+        },
+        {
+          "category": "biggest_win",
+          "priority": 46,
+          "text": "Kevin O'Boyle owns the biggest blowout in the series \u2014 by 68.76 in 2006"
+        },
+        {
+          "category": "shootout",
+          "priority": 40,
+          "text": "their 2021 meeting (121.61\u2060\u2013\u206098.96) is the highest-scoring in the series"
+        },
+        {
+          "category": "slugfest",
+          "priority": 26,
+          "text": "their 2006 meeting (55.69\u2060\u2013\u206040.29) is the lowest-scoring in the series"
+        }
+      ]
+    },
+    {
+      "team_a": "Goood Times",
+      "team_b": "small sample size",
+      "manager_a": "Evan",
+      "manager_b": "Shawn",
+      "division_a": "Paper",
+      "division_b": "Rock",
+      "in_division": false,
+      "facts": {
+        "form_line": "Shawn has won 3 of the last 5",
+        "games": 31,
+        "first_season": 2004,
+        "record": {
+          "Evan": 17,
+          "Shawn": 14,
+          "ties": 0
+        },
+        "record_rs": {
+          "Evan": 15,
+          "Shawn": 14,
+          "ties": 0
+        },
+        "record_po": {
+          "Evan": 2,
+          "Shawn": 0,
+          "ties": 0
+        },
+        "playoff_meetings": 2,
+        "finals": [],
+        "streak": {
+          "manager": "Shawn",
+          "length": 2
+        },
+        "best_run": {
+          "manager": "Evan",
+          "length": 4,
+          "start": 2007,
+          "end": 2009
+        },
+        "max_lead": {
+          "manager": "Evan",
+          "lead": 6
+        },
+        "last": {
+          "season": 2025,
+          "week": 4,
+          "a": "Evan",
+          "b": "Shawn",
+          "score_a": 77.51,
+          "score_b": 85.91,
+          "winner": "Shawn",
+          "playoff": false
+        },
+        "closest": {
+          "value": 0.03,
+          "season": 2015,
+          "week": 1,
+          "winner": "Evan",
+          "score_hi": 89.51,
+          "score_lo": 89.48
+        },
+        "biggest": {
+          "value": 56.6,
+          "season": 2019,
+          "week": 1,
+          "winner": "Evan",
+          "score_hi": 107.1,
+          "score_lo": 50.5
+        },
+        "highest": {
+          "value": 223.26,
+          "season": 2023,
+          "week": 3,
+          "winner": "Evan",
+          "score_hi": 121.02,
+          "score_lo": 102.24
+        },
+        "lowest": {
+          "value": 105.07,
+          "season": 2006,
+          "week": 6,
+          "winner": "Evan",
+          "score_hi": 68.86,
+          "score_lo": 36.21
+        }
+      },
+      "storylines": [
+        "Evan's 4 straight from 2007\u2060\u2013\u206009 is the longest streak in the series",
+        "Evan's largest series lead was 6 games",
+        "Evan won their closest meeting by 0.03 points in 2015",
+        "Evan owns the biggest blowout in the series \u2014 by 56.6 in 2019"
+      ],
+      "fact_pool": [
+        {
+          "category": "form",
+          "priority": 36,
+          "text": "Shawn has won 3 of the last 5"
+        },
+        {
+          "category": "last_meeting",
+          "priority": 20,
+          "text": "Shawn won the most recent meeting 85.91\u2060\u2013\u206077.51 in 2025"
+        },
+        {
+          "category": "longest_run",
+          "priority": 62,
+          "text": "Evan's 4 straight from 2007\u2060\u2013\u206009 is the longest streak in the series"
+        },
+        {
+          "category": "biggest_lead",
+          "priority": 58,
+          "text": "Evan's largest series lead was 6 games"
+        },
+        {
+          "category": "closest_game",
+          "priority": 52,
+          "text": "Evan won their closest meeting by 0.03 points in 2015"
+        },
+        {
+          "category": "biggest_win",
+          "priority": 46,
+          "text": "Evan owns the biggest blowout in the series \u2014 by 56.6 in 2019"
+        },
+        {
+          "category": "shootout",
+          "priority": 40,
+          "text": "their 2023 meeting (121.02\u2060\u2013\u2060102.24) is the highest-scoring in the series"
+        },
+        {
+          "category": "slugfest",
+          "priority": 26,
+          "text": "their 2006 meeting (68.86\u2060\u2013\u206036.21) is the lowest-scoring in the series"
+        }
+      ]
+    },
+    {
+      "team_a": "Guntry Club",
+      "team_b": "This Is How We Do",
+      "manager_a": "Eric",
+      "manager_b": "Fadi",
+      "division_a": "Rock",
+      "division_b": "Paper",
+      "in_division": false,
+      "facts": {
+        "form_line": "Fadi has won 3 in a row",
+        "games": 5,
+        "first_season": 2023,
+        "record": {
+          "Eric": 2,
+          "Fadi": 3,
+          "ties": 0
+        },
+        "record_rs": {
+          "Eric": 2,
+          "Fadi": 1,
+          "ties": 0
+        },
+        "record_po": {
+          "Eric": 0,
+          "Fadi": 2,
+          "ties": 0
+        },
+        "playoff_meetings": 2,
+        "finals": [],
+        "streak": {
+          "manager": "Fadi",
+          "length": 3
+        },
+        "best_run": {
+          "manager": "Fadi",
+          "length": 3,
+          "start": 2024,
+          "end": 2025
+        },
+        "max_lead": {
+          "manager": "Eric",
+          "lead": 2
+        },
+        "last": {
+          "season": 2025,
+          "week": 17,
+          "a": "Eric",
+          "b": "Fadi",
+          "score_a": 0.0,
+          "score_b": 68.14,
+          "winner": "Fadi",
+          "playoff": true
+        },
+        "closest": {
+          "value": 7.38,
+          "season": 2023,
+          "week": 11,
+          "winner": "Eric",
+          "score_hi": 76.14,
+          "score_lo": 68.76
+        },
+        "biggest": {
+          "value": 68.14,
+          "season": 2025,
+          "week": 17,
+          "winner": "Fadi",
+          "score_hi": 68.14,
+          "score_lo": 0.0
+        },
+        "highest": {
+          "value": 214.86,
+          "season": 2024,
+          "week": 16,
+          "winner": "Fadi",
+          "score_hi": 119.39,
+          "score_lo": 95.47
+        },
+        "lowest": {
+          "value": 68.14,
+          "season": 2025,
+          "week": 17,
+          "winner": "Fadi",
+          "score_hi": 68.14,
+          "score_lo": 0.0
+        }
+      },
+      "storylines": [
+        "Fadi has won 3 in a row",
+        "Fadi won the last meeting by 68.14 points",
+        "Fadi owns the biggest blowout in the series \u2014 by 68.14 in 2025",
+        "their 2024 meeting (119.39\u2060\u2013\u206095.47) is the highest-scoring in the series"
+      ],
+      "fact_pool": [
+        {
+          "category": "form",
+          "priority": 60,
+          "text": "Fadi has won 3 in a row"
+        },
+        {
+          "category": "last_meeting",
+          "priority": 56,
+          "text": "Fadi won the last meeting by 68.14 points"
+        },
+        {
+          "category": "young_series",
+          "priority": 28,
+          "text": "this is only their sixth meeting"
+        },
+        {
+          "category": "biggest_win",
+          "priority": 46,
+          "text": "Fadi owns the biggest blowout in the series \u2014 by 68.14 in 2025"
+        },
+        {
+          "category": "shootout",
+          "priority": 40,
+          "text": "their 2024 meeting (119.39\u2060\u2013\u206095.47) is the highest-scoring in the series"
+        }
+      ]
+    },
+    {
+      "team_a": "miniDITKAS",
+      "team_b": "Bears",
+      "manager_a": "Kevin Swanson",
+      "manager_b": "Steve Swanson",
+      "division_a": "Scissors",
+      "division_b": "Paper",
+      "in_division": false,
+      "facts": {
+        "form_line": "Steve Swanson has won 3 in a row",
+        "games": 26,
+        "first_season": 2007,
+        "record": {
+          "Kevin Swanson": 10,
+          "Steve Swanson": 16,
+          "ties": 0
+        },
+        "record_rs": {
+          "Kevin Swanson": 10,
+          "Steve Swanson": 15,
+          "ties": 0
+        },
+        "record_po": {
+          "Kevin Swanson": 0,
+          "Steve Swanson": 1,
+          "ties": 0
+        },
+        "playoff_meetings": 1,
+        "finals": [],
+        "streak": {
+          "manager": "Steve Swanson",
+          "length": 3
+        },
+        "best_run": {
+          "manager": "Steve Swanson",
+          "length": 5,
+          "start": 2015,
+          "end": 2018
+        },
+        "max_lead": {
+          "manager": "Steve Swanson",
+          "lead": 6
+        },
+        "last": {
+          "season": 2025,
+          "week": 12,
+          "a": "Kevin Swanson",
+          "b": "Steve Swanson",
+          "score_a": 47.42,
+          "score_b": 76.93,
+          "winner": "Steve Swanson",
+          "playoff": false
+        },
+        "closest": {
+          "value": 2.95,
+          "season": 2014,
+          "week": 3,
+          "winner": "Kevin Swanson",
+          "score_hi": 69.01,
+          "score_lo": 66.06
+        },
+        "biggest": {
+          "value": 44.58,
+          "season": 2022,
+          "week": 1,
+          "winner": "Kevin Swanson",
+          "score_hi": 100.06,
+          "score_lo": 55.48
+        },
+        "highest": {
+          "value": 210.34,
+          "season": 2022,
+          "week": 12,
+          "winner": "Kevin Swanson",
+          "score_hi": 124.92,
+          "score_lo": 85.42
+        },
+        "lowest": {
+          "value": 78.26,
+          "season": 2007,
+          "week": 5,
+          "winner": "Kevin Swanson",
+          "score_hi": 45.22,
+          "score_lo": 33.04
+        }
+      },
+      "storylines": [
+        "Steve Swanson's 5 straight from 2015\u2060\u2013\u206018 is the longest streak in the series",
+        "Steve Swanson has won 3 in a row",
+        "Steve Swanson's series lead has never been bigger",
+        "their 2022 meeting (124.92\u2060\u2013\u206085.42) is the highest-scoring in the series"
+      ],
+      "fact_pool": [
+        {
+          "category": "form",
+          "priority": 60,
+          "text": "Steve Swanson has won 3 in a row"
+        },
+        {
+          "category": "last_meeting",
+          "priority": 20,
+          "text": "Steve Swanson won the most recent meeting 76.93\u2060\u2013\u206047.42 in 2025"
+        },
+        {
+          "category": "longest_run",
+          "priority": 62,
+          "text": "Steve Swanson's 5 straight from 2015\u2060\u2013\u206018 is the longest streak in the series"
+        },
+        {
+          "category": "biggest_lead",
+          "priority": 58,
+          "text": "Steve Swanson's series lead has never been bigger"
+        },
+        {
+          "category": "shootout",
+          "priority": 40,
+          "text": "their 2022 meeting (124.92\u2060\u2013\u206085.42) is the highest-scoring in the series"
+        },
+        {
+          "category": "slugfest",
+          "priority": 26,
+          "text": "their 2007 meeting (45.22\u2060\u2013\u206033.04) is the lowest-scoring in the series"
+        }
+      ]
+    },
+    {
+      "team_a": "\u201cI\u2019ll take Kittle\u201d",
+      "team_b": "Mean Machine 22",
+      "manager_a": "Dominic",
+      "manager_b": "Douglas",
+      "division_a": "Scissors",
+      "division_b": "Paper",
+      "in_division": false,
+      "facts": {
+        "form_line": "Douglas has won 3 of the last 5",
+        "games": 15,
+        "first_season": 2015,
+        "record": {
+          "Dominic": 7,
+          "Douglas": 8,
+          "ties": 0
+        },
+        "record_rs": {
+          "Dominic": 7,
+          "Douglas": 7,
+          "ties": 0
+        },
+        "record_po": {
+          "Dominic": 0,
+          "Douglas": 1,
+          "ties": 0
+        },
+        "playoff_meetings": 1,
+        "finals": [],
+        "streak": null,
+        "best_run": {
+          "manager": "Dominic",
+          "length": 3,
+          "start": 2015,
+          "end": 2017
+        },
+        "max_lead": {
+          "manager": "Dominic",
+          "lead": 2
+        },
+        "last": {
+          "season": 2025,
+          "week": 9,
+          "a": "Dominic",
+          "b": "Douglas",
+          "score_a": 83.77,
+          "score_b": 78.13,
+          "winner": "Dominic",
+          "playoff": false
+        },
+        "closest": {
+          "value": 3.15,
+          "season": 2015,
+          "week": 5,
+          "winner": "Douglas",
+          "score_hi": 68.73,
+          "score_lo": 65.58
+        },
+        "biggest": {
+          "value": 57.59,
+          "season": 2019,
+          "week": 7,
+          "winner": "Douglas",
+          "score_hi": 99.51,
+          "score_lo": 41.92
+        },
+        "highest": {
+          "value": 196.58,
+          "season": 2024,
+          "week": 6,
+          "winner": "Douglas",
+          "score_hi": 114.72,
+          "score_lo": 81.86
+        },
+        "lowest": {
+          "value": 102.75,
+          "season": 2022,
+          "week": 3,
+          "winner": "Douglas",
+          "score_hi": 53.96,
+          "score_lo": 48.79
+        }
+      },
+      "storylines": [
+        "Douglas owns the biggest blowout in the series \u2014 by 57.59 in 2019",
+        "their 2024 meeting (114.72\u2060\u2013\u206081.86) is the highest-scoring in the series",
+        "Douglas has won 3 of the last 5"
+      ],
+      "fact_pool": [
+        {
+          "category": "form",
+          "priority": 36,
+          "text": "Douglas has won 3 of the last 5"
+        },
+        {
+          "category": "last_meeting",
+          "priority": 20,
+          "text": "Dominic won the most recent meeting 83.77\u2060\u2013\u206078.13 in 2025"
+        },
+        {
+          "category": "biggest_win",
+          "priority": 46,
+          "text": "Douglas owns the biggest blowout in the series \u2014 by 57.59 in 2019"
+        },
+        {
+          "category": "shootout",
+          "priority": 40,
+          "text": "their 2024 meeting (114.72\u2060\u2013\u206081.86) is the highest-scoring in the series"
+        },
+        {
+          "category": "slugfest",
+          "priority": 26,
+          "text": "their 2022 meeting (53.96\u2060\u2013\u206048.79) is the lowest-scoring in the series"
+        }
+      ]
+    }
+  ],
+  "week_in_history": {
+    "best": [
+      {
+        "season": 2021,
+        "manager": "Bryan Kearney",
+        "team": "Beast Mode",
+        "score": 129.64,
+        "result": "Win"
+      },
+      {
+        "season": 2023,
+        "manager": "Evan",
+        "team": "Goood Times",
+        "score": 123.95,
+        "result": "Win"
+      },
+      {
+        "season": 2005,
+        "manager": "Joe Tyszko",
+        "team": "giant",
+        "score": 118.0,
+        "result": "Win"
+      }
+    ],
+    "worst": {
+      "season": 2001,
+      "manager": "Rob",
+      "team": "Recruits",
+      "score": 27.09,
+      "result": "Loss"
+    },
+    "best_losing": {
+      "season": 2005,
+      "manager": "Evan",
+      "team": "Good Times",
+      "score": 99.4,
+      "result": "Loss"
+    }
+  },
+  "career": {
+    "Douglas": {
+      "wins": 82,
+      "losses": 87,
+      "points": 13901.669999999996
+    },
+    "Evan": {
+      "wins": 161,
+      "losses": 165,
+      "points": 25598.19000000001
+    },
+    "Dominic": {
+      "wins": 154,
+      "losses": 167,
+      "points": 24295.22999999999
+    },
+    "Steve Swanson": {
+      "wins": 139,
+      "losses": 147,
+      "points": 22880.58000000001
+    },
+    "Jeff": {
+      "wins": 59,
+      "losses": 81,
+      "points": 11329.479999999998
+    },
+    "Brian Clark": {
+      "wins": 199,
+      "losses": 174,
+      "points": 28677.419999999966
+    },
+    "Kevin O'Boyle": {
+      "wins": 185,
+      "losses": 178,
+      "points": 27950.57999999999
+    },
+    "Thomas": {
+      "wins": 161,
+      "losses": 184,
+      "points": 26130.920000000013
+    },
+    "Eric": {
+      "wins": 31,
+      "losses": 26,
+      "points": 4442.93
+    },
+    "Kevin Swanson": {
+      "wins": 195,
+      "losses": 172,
+      "points": 28610.589999999993
+    },
+    "Shawn": {
+      "wins": 187,
+      "losses": 181,
+      "points": 27541.309999999987
+    },
+    "Fadi": {
+      "wins": 179,
+      "losses": 192,
+      "points": 28162.569999999996
+    }
+  },
+  "milestone_watch": [
+    "Brian Clark is one win from 200 career wins"
+  ]
+}

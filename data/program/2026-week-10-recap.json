@@ -1,0 +1,1509 @@
+{
+  "season": 2026,
+  "week": 10,
+  "managers": {
+    "Shawn": {
+      "name": "Shawn",
+      "team": "small sample size",
+      "division": "Rock"
+    },
+    "Fadi": {
+      "name": "Fadi",
+      "team": "This Is How We Do",
+      "division": "Paper"
+    },
+    "Steve Swanson": {
+      "name": "Steve Swanson",
+      "team": "Bears",
+      "division": "Paper"
+    },
+    "Jeff": {
+      "name": "Jeff",
+      "team": "Futball in the Groin",
+      "division": "Scissors"
+    },
+    "Thomas": {
+      "name": "Thomas",
+      "team": "Fuzzy Bears",
+      "division": "Rock"
+    },
+    "Kevin Swanson": {
+      "name": "Kevin Swanson",
+      "team": "miniDITKAS",
+      "division": "Scissors"
+    },
+    "Evan": {
+      "name": "Evan",
+      "team": "Goood Times",
+      "division": "Paper"
+    },
+    "Dominic": {
+      "name": "Dominic",
+      "team": "\u201cI\u2019ll take Kittle\u201d",
+      "division": "Scissors"
+    },
+    "Kevin O'Boyle": {
+      "name": "Kevin O'Boyle",
+      "team": "Guinness",
+      "division": "Scissors"
+    },
+    "Eric": {
+      "name": "Eric",
+      "team": "Guntry Club",
+      "division": "Rock"
+    },
+    "Douglas": {
+      "name": "Douglas",
+      "team": "Mean Machine 22",
+      "division": "Paper"
+    },
+    "Brian Clark": {
+      "name": "Brian Clark",
+      "team": "team old style",
+      "division": "Rock"
+    }
+  },
+  "standings": [
+    {
+      "manager": "Brian Clark",
+      "division": "Rock",
+      "wins": 9,
+      "losses": 1,
+      "ties": 0,
+      "points_for": 889.39
+    },
+    {
+      "manager": "Shawn",
+      "division": "Rock",
+      "wins": 7,
+      "losses": 3,
+      "ties": 0,
+      "points_for": 904.78
+    },
+    {
+      "manager": "Kevin O'Boyle",
+      "division": "Scissors",
+      "wins": 7,
+      "losses": 3,
+      "ties": 0,
+      "points_for": 896.05
+    },
+    {
+      "manager": "Thomas",
+      "division": "Rock",
+      "wins": 5,
+      "losses": 5,
+      "ties": 0,
+      "points_for": 865.08
+    },
+    {
+      "manager": "Steve Swanson",
+      "division": "Paper",
+      "wins": 5,
+      "losses": 5,
+      "ties": 0,
+      "points_for": 792.04
+    },
+    {
+      "manager": "Fadi",
+      "division": "Paper",
+      "wins": 5,
+      "losses": 5,
+      "ties": 0,
+      "points_for": 791.17
+    },
+    {
+      "manager": "Evan",
+      "division": "Paper",
+      "wins": 5,
+      "losses": 5,
+      "ties": 0,
+      "points_for": 787.61
+    },
+    {
+      "manager": "Douglas",
+      "division": "Paper",
+      "wins": 5,
+      "losses": 5,
+      "ties": 0,
+      "points_for": 742.36
+    },
+    {
+      "manager": "Jeff",
+      "division": "Scissors",
+      "wins": 4,
+      "losses": 6,
+      "ties": 0,
+      "points_for": 877.39
+    },
+    {
+      "manager": "Eric",
+      "division": "Rock",
+      "wins": 4,
+      "losses": 6,
+      "ties": 0,
+      "points_for": 769.37
+    },
+    {
+      "manager": "Kevin Swanson",
+      "division": "Scissors",
+      "wins": 3,
+      "losses": 7,
+      "ties": 0,
+      "points_for": 837.7
+    },
+    {
+      "manager": "Dominic",
+      "division": "Scissors",
+      "wins": 1,
+      "losses": 9,
+      "ties": 0,
+      "points_for": 670.04
+    }
+  ],
+  "records": [
+    {
+      "kind": "high_all_time",
+      "team": "Shawn",
+      "value": 154.16,
+      "rank": 1,
+      "of": 4052
+    },
+    {
+      "kind": "low_all_time",
+      "team": "Dominic",
+      "value": 44.67,
+      "rank": 211,
+      "of": 4052
+    },
+    {
+      "kind": "high_week",
+      "team": "Shawn",
+      "value": 154.16,
+      "week": 10,
+      "rank": 1,
+      "of": 306
+    },
+    {
+      "kind": "low_week",
+      "team": "Dominic",
+      "value": 44.67,
+      "week": 10,
+      "rank": 16,
+      "of": 306
+    },
+    {
+      "kind": "blowout_all_time",
+      "team": "Shawn",
+      "value": 83.22,
+      "rank": 5,
+      "of": 2026
+    },
+    {
+      "kind": "career_high",
+      "team": "Shawn",
+      "value": 154.16,
+      "previous": 142.88
+    }
+  ],
+  "teams": {
+    "Shawn": {
+      "key": "Shawn",
+      "actual": 154.16,
+      "projected": 87.36,
+      "vs_projection": 66.8,
+      "optimal": 154.16,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Dak Prescott",
+          "points": 37.21
+        },
+        {
+          "slot": "RB",
+          "name": "Christian McCaffrey",
+          "points": 33.15
+        },
+        {
+          "slot": "RB",
+          "name": "Cam Skattebo",
+          "points": 19.6
+        },
+        {
+          "slot": "WR",
+          "name": "Parker Washington",
+          "points": 17.1
+        },
+        {
+          "slot": "WR",
+          "name": "Zay Flowers",
+          "points": 4.7
+        },
+        {
+          "slot": "TE",
+          "name": "Trey McBride",
+          "points": 4.35
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Quinshon Judkins",
+          "points": 11.05
+        },
+        {
+          "slot": "K",
+          "name": "Cameron Dicker",
+          "points": 11.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Rams",
+          "points": 16.0
+        }
+      ],
+      "efficiency": 100.0,
+      "left_on_bench": 0.0,
+      "best_swap": null,
+      "all_play": {
+        "wins": 11,
+        "losses": 0,
+        "ties": 0
+      },
+      "score_rank": 1,
+      "opponent": "Fadi",
+      "result": "win",
+      "margin": 83.22
+    },
+    "Fadi": {
+      "key": "Fadi",
+      "actual": 70.94,
+      "projected": 77.97,
+      "vs_projection": -7.03,
+      "optimal": 79.14,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Trevor Lawrence",
+          "points": 24.39
+        },
+        {
+          "slot": "RB",
+          "name": "Zach Charbonnet",
+          "points": 4.7
+        },
+        {
+          "slot": "RB",
+          "name": "Javonte Williams",
+          "points": 3.85
+        },
+        {
+          "slot": "WR",
+          "name": "Deebo Samuel Sr.",
+          "points": 18.95
+        },
+        {
+          "slot": "WR",
+          "name": "A.J. Brown",
+          "points": 2.35
+        },
+        {
+          "slot": "TE",
+          "name": "Tucker Kraft",
+          "points": 1.45
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Adonai Mitchell",
+          "points": 4.45
+        },
+        {
+          "slot": "K",
+          "name": "Evan McPherson",
+          "points": 8.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Chiefs",
+          "points": 11.0
+        }
+      ],
+      "efficiency": 89.64,
+      "left_on_bench": 8.2,
+      "best_swap": {
+        "bench": "Chiefs",
+        "bench_points": 11.0,
+        "starter": "Texans",
+        "starter_points": 6.0,
+        "slot": "DEF",
+        "gain": 5.0
+      },
+      "all_play": {
+        "wins": 3,
+        "losses": 8,
+        "ties": 0
+      },
+      "score_rank": 9,
+      "opponent": "Shawn",
+      "result": "loss",
+      "margin": -83.22
+    },
+    "Steve Swanson": {
+      "key": "Steve Swanson",
+      "actual": 66.18,
+      "projected": 73.95,
+      "vs_projection": -7.77,
+      "optimal": 72.83,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Matthew Stafford",
+          "points": 20.88
+        },
+        {
+          "slot": "RB",
+          "name": "Derrick Henry",
+          "points": 15.5
+        },
+        {
+          "slot": "RB",
+          "name": "Rachaad White",
+          "points": 3.1
+        },
+        {
+          "slot": "WR",
+          "name": "Christian Watson",
+          "points": 3.35
+        },
+        {
+          "slot": "WR",
+          "name": "Keon Coleman",
+          "points": 1.05
+        },
+        {
+          "slot": "TE",
+          "name": "Pat Freiermuth",
+          "points": 8.75
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Ashton Jeanty",
+          "points": 5.2
+        },
+        {
+          "slot": "K",
+          "name": "Will Reichard",
+          "points": 12.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Browns",
+          "points": 3.0
+        }
+      ],
+      "efficiency": 90.87,
+      "left_on_bench": 6.65,
+      "best_swap": {
+        "bench": "Pat Freiermuth",
+        "bench_points": 8.75,
+        "starter": "Hunter Henry",
+        "starter_points": 2.1,
+        "slot": "TE",
+        "gain": 6.65
+      },
+      "all_play": {
+        "wins": 2,
+        "losses": 9,
+        "ties": 0
+      },
+      "score_rank": 10,
+      "opponent": "Jeff",
+      "result": "loss",
+      "margin": -20.33
+    },
+    "Jeff": {
+      "key": "Jeff",
+      "actual": 86.51,
+      "projected": 72.58,
+      "vs_projection": 13.93,
+      "optimal": 97.16,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Fernando Mendoza",
+          "points": 9.96
+        },
+        {
+          "slot": "RB",
+          "name": "Jahmyr Gibbs",
+          "points": 28.1
+        },
+        {
+          "slot": "RB",
+          "name": "Ollie Gordon II",
+          "points": 7.75
+        },
+        {
+          "slot": "WR",
+          "name": "Stefon Diggs",
+          "points": 13.15
+        },
+        {
+          "slot": "WR",
+          "name": "Josh Downs",
+          "points": 10.65
+        },
+        {
+          "slot": "TE",
+          "name": "George Kittle",
+          "points": 6.7
+        },
+        {
+          "slot": "W/R/T",
+          "name": "KC Concepcion Jr.",
+          "points": 8.85
+        },
+        {
+          "slot": "K",
+          "name": "Eddy Pineiro",
+          "points": 8.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Packers",
+          "points": 4.0
+        }
+      ],
+      "efficiency": 89.04,
+      "left_on_bench": 10.65,
+      "best_swap": {
+        "bench": "Josh Downs",
+        "bench_points": 10.65,
+        "starter": "Ladd McConkey",
+        "starter_points": 0.0,
+        "slot": "W/R/T",
+        "gain": 10.65
+      },
+      "all_play": {
+        "wins": 6,
+        "losses": 5,
+        "ties": 0
+      },
+      "score_rank": 6,
+      "opponent": "Steve Swanson",
+      "result": "win",
+      "margin": 20.33
+    },
+    "Thomas": {
+      "key": "Thomas",
+      "actual": 103.63,
+      "projected": 86.18,
+      "vs_projection": 17.45,
+      "optimal": 113.28,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Joe Burrow",
+          "points": 32.58
+        },
+        {
+          "slot": "RB",
+          "name": "Alvin Kamara",
+          "points": 14.2
+        },
+        {
+          "slot": "RB",
+          "name": "Aaron Jones Sr.",
+          "points": 9.25
+        },
+        {
+          "slot": "WR",
+          "name": "Ja'Marr Chase",
+          "points": 17.05
+        },
+        {
+          "slot": "WR",
+          "name": "DK Metcalf",
+          "points": 11.7
+        },
+        {
+          "slot": "TE",
+          "name": "Sam LaPorta",
+          "points": 1.3
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Justin Jefferson",
+          "points": 8.2
+        },
+        {
+          "slot": "K",
+          "name": "Matt Gay",
+          "points": 8.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Lions",
+          "points": 11.0
+        }
+      ],
+      "efficiency": 91.48,
+      "left_on_bench": 9.65,
+      "best_swap": {
+        "bench": "Alvin Kamara",
+        "bench_points": 14.2,
+        "starter": "Jaylen Warren",
+        "starter_points": 4.55,
+        "slot": "RB",
+        "gain": 9.65
+      },
+      "all_play": {
+        "wins": 8,
+        "losses": 3,
+        "ties": 0
+      },
+      "score_rank": 4,
+      "opponent": "Kevin Swanson",
+      "result": "win",
+      "margin": 24.67
+    },
+    "Kevin Swanson": {
+      "key": "Kevin Swanson",
+      "actual": 78.96,
+      "projected": 83.61,
+      "vs_projection": -4.65,
+      "optimal": 79.96,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Patrick Mahomes",
+          "points": 37.71
+        },
+        {
+          "slot": "RB",
+          "name": "Rico Dowdle",
+          "points": 2.7
+        },
+        {
+          "slot": "RB",
+          "name": "Tyler Allgeier",
+          "points": 0.7
+        },
+        {
+          "slot": "WR",
+          "name": "Jaxon Smith-Njigba",
+          "points": 18.55
+        },
+        {
+          "slot": "WR",
+          "name": "Garrett Wilson",
+          "points": 6.8
+        },
+        {
+          "slot": "TE",
+          "name": "Travis Kelce",
+          "points": 2.5
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Matthew Golden",
+          "points": 6.0
+        },
+        {
+          "slot": "K",
+          "name": "Jason Myers",
+          "points": 3.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Patriots",
+          "points": 2.0
+        }
+      ],
+      "efficiency": 98.75,
+      "left_on_bench": 1.0,
+      "best_swap": {
+        "bench": "Garrett Wilson",
+        "bench_points": 6.8,
+        "starter": "Tee Higgins",
+        "starter_points": 5.8,
+        "slot": "WR",
+        "gain": 1.0
+      },
+      "all_play": {
+        "wins": 5,
+        "losses": 6,
+        "ties": 0
+      },
+      "score_rank": 7,
+      "opponent": "Thomas",
+      "result": "loss",
+      "margin": -24.67
+    },
+    "Evan": {
+      "key": "Evan",
+      "actual": 111.17,
+      "projected": 86.12,
+      "vs_projection": 25.05,
+      "optimal": 126.9,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Josh Allen",
+          "points": 20.17
+        },
+        {
+          "slot": "RB",
+          "name": "Chase Brown",
+          "points": 20.15
+        },
+        {
+          "slot": "RB",
+          "name": "James Cook III",
+          "points": 13.85
+        },
+        {
+          "slot": "WR",
+          "name": "DJ Moore",
+          "points": 12.7
+        },
+        {
+          "slot": "WR",
+          "name": "Malik Washington",
+          "points": 10.68
+        },
+        {
+          "slot": "TE",
+          "name": "Isaiah Likely",
+          "points": 16.85
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Jordyn Tyson",
+          "points": 9.5
+        },
+        {
+          "slot": "K",
+          "name": "Cam Little",
+          "points": 19.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Saints",
+          "points": 4.0
+        }
+      ],
+      "efficiency": 87.6,
+      "left_on_bench": 15.73,
+      "best_swap": {
+        "bench": "Malik Washington",
+        "bench_points": 10.68,
+        "starter": "Tetairoa McMillan",
+        "starter_points": 3.25,
+        "slot": "WR",
+        "gain": 7.43
+      },
+      "all_play": {
+        "wins": 9,
+        "losses": 2,
+        "ties": 0
+      },
+      "score_rank": 3,
+      "opponent": "Dominic",
+      "result": "win",
+      "margin": 66.5
+    },
+    "Dominic": {
+      "key": "Dominic",
+      "actual": 44.67,
+      "projected": 74.44,
+      "vs_projection": -29.77,
+      "optimal": 68.99,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Kirk Cousins",
+          "points": 14.69
+        },
+        {
+          "slot": "RB",
+          "name": "Blake Corum",
+          "points": 13.45
+        },
+        {
+          "slot": "RB",
+          "name": "Breece Hall",
+          "points": 7.4
+        },
+        {
+          "slot": "WR",
+          "name": "Rashee Rice",
+          "points": 6.6
+        },
+        {
+          "slot": "WR",
+          "name": "Caleb Douglas",
+          "points": 5.05
+        },
+        {
+          "slot": "TE",
+          "name": "Kenyon Sadiq",
+          "points": 0.65
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Jonathan Taylor",
+          "points": 6.15
+        },
+        {
+          "slot": "K",
+          "name": "Ryan Fitzgerald",
+          "points": 12.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Jaguars",
+          "points": 3.0
+        }
+      ],
+      "efficiency": 64.75,
+      "left_on_bench": 24.32,
+      "best_swap": {
+        "bench": "Blake Corum",
+        "bench_points": 13.45,
+        "starter": "Chris Olave",
+        "starter_points": 3.0,
+        "slot": "W/R/T",
+        "gain": 10.45
+      },
+      "all_play": {
+        "wins": 0,
+        "losses": 11,
+        "ties": 0
+      },
+      "score_rank": 12,
+      "opponent": "Evan",
+      "result": "loss",
+      "margin": -66.5
+    },
+    "Kevin O'Boyle": {
+      "key": "Kevin O'Boyle",
+      "actual": 119.64,
+      "projected": 82.67,
+      "vs_projection": 36.97,
+      "optimal": 135.87,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "C.J. Stroud",
+          "points": 21.22
+        },
+        {
+          "slot": "RB",
+          "name": "Chuba Hubbard",
+          "points": 23.1
+        },
+        {
+          "slot": "RB",
+          "name": "Tony Pollard",
+          "points": 14.95
+        },
+        {
+          "slot": "WR",
+          "name": "George Pickens",
+          "points": 30.75
+        },
+        {
+          "slot": "WR",
+          "name": "Nico Collins",
+          "points": 15.2
+        },
+        {
+          "slot": "TE",
+          "name": "Brock Bowers",
+          "points": 1.9
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Omarion Hampton",
+          "points": 11.75
+        },
+        {
+          "slot": "K",
+          "name": "Jake Bates",
+          "points": 5.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Colts",
+          "points": 12.0
+        }
+      ],
+      "efficiency": 88.05,
+      "left_on_bench": 16.23,
+      "best_swap": {
+        "bench": "C.J. Stroud",
+        "bench_points": 21.22,
+        "starter": "Tyler Shough",
+        "starter_points": 6.99,
+        "slot": "QB",
+        "gain": 14.23
+      },
+      "all_play": {
+        "wins": 10,
+        "losses": 1,
+        "ties": 0
+      },
+      "score_rank": 2,
+      "opponent": "Eric",
+      "result": "win",
+      "margin": 61.83
+    },
+    "Eric": {
+      "key": "Eric",
+      "actual": 57.81,
+      "projected": 73.5,
+      "vs_projection": -15.69,
+      "optimal": 66.31,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Drake Maye",
+          "points": 1.51
+        },
+        {
+          "slot": "RB",
+          "name": "Kaelon Black",
+          "points": 10.3
+        },
+        {
+          "slot": "RB",
+          "name": "Seth McGowan",
+          "points": 9.85
+        },
+        {
+          "slot": "WR",
+          "name": "CeeDee Lamb",
+          "points": 13.1
+        },
+        {
+          "slot": "WR",
+          "name": "Denzel Boston",
+          "points": 1.3
+        },
+        {
+          "slot": "TE",
+          "name": "Brenton Strange",
+          "points": 7.45
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Braelon Allen",
+          "points": 2.8
+        },
+        {
+          "slot": "K",
+          "name": "Spencer Shrader",
+          "points": 8.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Dolphins",
+          "points": 12.0
+        }
+      ],
+      "efficiency": 87.18,
+      "left_on_bench": 8.5,
+      "best_swap": {
+        "bench": "Seth McGowan",
+        "bench_points": 9.85,
+        "starter": "Braelon Allen",
+        "starter_points": 2.8,
+        "slot": "RB",
+        "gain": 7.05
+      },
+      "all_play": {
+        "wins": 1,
+        "losses": 10,
+        "ties": 0
+      },
+      "score_rank": 11,
+      "opponent": "Kevin O'Boyle",
+      "result": "loss",
+      "margin": -61.83
+    },
+    "Douglas": {
+      "key": "Douglas",
+      "actual": 75.15,
+      "projected": 88.46,
+      "vs_projection": -13.31,
+      "optimal": 88.0,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Bryce Young",
+          "points": 4.05
+        },
+        {
+          "slot": "RB",
+          "name": "Emmett Johnson",
+          "points": 23.55
+        },
+        {
+          "slot": "RB",
+          "name": "Bhayshul Tuten",
+          "points": 13.15
+        },
+        {
+          "slot": "WR",
+          "name": "Ryan Flournoy",
+          "points": 12.55
+        },
+        {
+          "slot": "WR",
+          "name": "Drake London",
+          "points": 8.45
+        },
+        {
+          "slot": "TE",
+          "name": "Juwan Johnson",
+          "points": 2.4
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Bijan Robinson",
+          "points": 11.85
+        },
+        {
+          "slot": "K",
+          "name": "Brandon Aubrey",
+          "points": 12.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Bears",
+          "points": 0.0
+        }
+      ],
+      "efficiency": 85.4,
+      "left_on_bench": 12.85,
+      "best_swap": {
+        "bench": "Ryan Flournoy",
+        "bench_points": 12.55,
+        "starter": "Malik Nabers",
+        "starter_points": 2.7,
+        "slot": "WR",
+        "gain": 9.85
+      },
+      "all_play": {
+        "wins": 4,
+        "losses": 7,
+        "ties": 0
+      },
+      "score_rank": 8,
+      "opponent": "Brian Clark",
+      "result": "loss",
+      "margin": -21.93
+    },
+    "Brian Clark": {
+      "key": "Brian Clark",
+      "actual": 97.08,
+      "projected": 78.3,
+      "vs_projection": 18.78,
+      "optimal": 98.38,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Brock Purdy",
+          "points": 28.83
+        },
+        {
+          "slot": "RB",
+          "name": "Travis Etienne Jr.",
+          "points": 3.2
+        },
+        {
+          "slot": "RB",
+          "name": "Jordan Mason",
+          "points": 2.95
+        },
+        {
+          "slot": "WR",
+          "name": "Amon-Ra St. Brown",
+          "points": 18.9
+        },
+        {
+          "slot": "WR",
+          "name": "Keenan Allen",
+          "points": 5.55
+        },
+        {
+          "slot": "TE",
+          "name": "Harold Fannin Jr.",
+          "points": 8.05
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Dalton Kincaid",
+          "points": 3.9
+        },
+        {
+          "slot": "K",
+          "name": "Ka'imi Fairbairn",
+          "points": 7.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Vikings",
+          "points": 20.0
+        }
+      ],
+      "efficiency": 98.68,
+      "left_on_bench": 1.3,
+      "best_swap": {
+        "bench": "Dalton Kincaid",
+        "bench_points": 3.9,
+        "starter": "Travis Etienne Jr.",
+        "starter_points": 3.2,
+        "slot": "W/R/T",
+        "gain": 0.7
+      },
+      "all_play": {
+        "wins": 7,
+        "losses": 4,
+        "ties": 0
+      },
+      "score_rank": 5,
+      "opponent": "Douglas",
+      "result": "win",
+      "margin": 21.93
+    }
+  },
+  "games": [
+    {
+      "a": "Shawn",
+      "b": "Fadi",
+      "score_a": 154.16,
+      "score_b": 70.94,
+      "winner": "Shawn",
+      "loser": "Fadi",
+      "margin": 83.22,
+      "coulda_won": null,
+      "swap_flip": null,
+      "series": {
+        "before": {
+          "Shawn": 18,
+          "Fadi": 13,
+          "ties": 0
+        },
+        "after": {
+          "Shawn": 19,
+          "Fadi": 13,
+          "ties": 0
+        },
+        "games_after": 32,
+        "streak_after": {
+          "team": "Shawn",
+          "length": 1
+        },
+        "notes": []
+      }
+    },
+    {
+      "a": "Steve Swanson",
+      "b": "Jeff",
+      "score_a": 66.18,
+      "score_b": 86.51,
+      "winner": "Jeff",
+      "loser": "Steve Swanson",
+      "margin": 20.33,
+      "coulda_won": null,
+      "swap_flip": null,
+      "series": {
+        "before": {
+          "Steve Swanson": 5,
+          "Jeff": 4,
+          "ties": 0
+        },
+        "after": {
+          "Steve Swanson": 5,
+          "Jeff": 5,
+          "ties": 0
+        },
+        "games_after": 10,
+        "streak_after": {
+          "team": "Jeff",
+          "length": 1
+        },
+        "notes": [
+          {
+            "kind": "snapped",
+            "team": "Jeff",
+            "length": 2
+          },
+          {
+            "kind": "evened",
+            "team": "Jeff"
+          }
+        ]
+      }
+    },
+    {
+      "a": "Thomas",
+      "b": "Kevin Swanson",
+      "score_a": 103.63,
+      "score_b": 78.96,
+      "winner": "Thomas",
+      "loser": "Kevin Swanson",
+      "margin": 24.67,
+      "coulda_won": null,
+      "swap_flip": null,
+      "series": {
+        "before": {
+          "Thomas": 11,
+          "Kevin Swanson": 22,
+          "ties": 0
+        },
+        "after": {
+          "Thomas": 12,
+          "Kevin Swanson": 22,
+          "ties": 0
+        },
+        "games_after": 34,
+        "streak_after": {
+          "team": "Thomas",
+          "length": 2
+        },
+        "notes": [
+          {
+            "kind": "streak",
+            "team": "Thomas",
+            "length": 2
+          }
+        ]
+      }
+    },
+    {
+      "a": "Evan",
+      "b": "Dominic",
+      "score_a": 111.17,
+      "score_b": 44.67,
+      "winner": "Evan",
+      "loser": "Dominic",
+      "margin": 66.5,
+      "coulda_won": null,
+      "swap_flip": null,
+      "series": {
+        "before": {
+          "Evan": 12,
+          "Dominic": 17,
+          "ties": 0
+        },
+        "after": {
+          "Evan": 13,
+          "Dominic": 17,
+          "ties": 0
+        },
+        "games_after": 30,
+        "streak_after": {
+          "team": "Evan",
+          "length": 1
+        },
+        "notes": []
+      }
+    },
+    {
+      "a": "Kevin O'Boyle",
+      "b": "Eric",
+      "score_a": 119.64,
+      "score_b": 57.81,
+      "winner": "Kevin O'Boyle",
+      "loser": "Eric",
+      "margin": 61.83,
+      "coulda_won": null,
+      "swap_flip": null,
+      "series": {
+        "before": {
+          "Kevin O'Boyle": 0,
+          "Eric": 4,
+          "ties": 0
+        },
+        "after": {
+          "Kevin O'Boyle": 1,
+          "Eric": 4,
+          "ties": 0
+        },
+        "games_after": 5,
+        "streak_after": {
+          "team": "Kevin O'Boyle",
+          "length": 1
+        },
+        "notes": [
+          {
+            "kind": "snapped",
+            "team": "Kevin O'Boyle",
+            "length": 4
+          },
+          {
+            "kind": "first_win",
+            "team": "Kevin O'Boyle",
+            "games": 4
+          }
+        ]
+      }
+    },
+    {
+      "a": "Douglas",
+      "b": "Brian Clark",
+      "score_a": 75.15,
+      "score_b": 97.08,
+      "winner": "Brian Clark",
+      "loser": "Douglas",
+      "margin": 21.93,
+      "coulda_won": null,
+      "swap_flip": null,
+      "series": {
+        "before": {
+          "Douglas": 7,
+          "Brian Clark": 8,
+          "ties": 0
+        },
+        "after": {
+          "Douglas": 7,
+          "Brian Clark": 9,
+          "ties": 0
+        },
+        "games_after": 16,
+        "streak_after": {
+          "team": "Brian Clark",
+          "length": 1
+        },
+        "notes": [
+          {
+            "kind": "snapped",
+            "team": "Brian Clark",
+            "length": 2
+          }
+        ]
+      }
+    }
+  ],
+  "awards": {
+    "highest_score": [
+      {
+        "team": "Shawn",
+        "value": 154.16
+      }
+    ],
+    "lowest_score": [
+      {
+        "team": "Dominic",
+        "value": 44.67
+      }
+    ],
+    "biggest_blowout": [
+      {
+        "winner": "Shawn",
+        "loser": "Fadi",
+        "value": 83.22
+      }
+    ],
+    "narrowest_win": [
+      {
+        "winner": "Jeff",
+        "loser": "Steve Swanson",
+        "value": 20.33
+      }
+    ],
+    "best_managed": [
+      {
+        "team": "Shawn",
+        "value": 100.0
+      }
+    ],
+    "worst_managed": [
+      {
+        "team": "Dominic",
+        "value": 64.75
+      }
+    ],
+    "most_left_on_bench": [
+      {
+        "team": "Dominic",
+        "value": 24.32
+      }
+    ],
+    "overachiever": [
+      {
+        "team": "Shawn",
+        "value": 66.8
+      }
+    ],
+    "below_expectation": [
+      {
+        "team": "Dominic",
+        "value": -29.77
+      }
+    ],
+    "unluckiest_loss": [
+      {
+        "team": "Kevin Swanson",
+        "value": 78.96
+      }
+    ],
+    "luckiest_win": [
+      {
+        "team": "Jeff",
+        "value": 86.51
+      }
+    ]
+  },
+  "players_of_week": {
+    "QB": [
+      {
+        "team": "Kevin Swanson",
+        "name": "Patrick Mahomes",
+        "position": "QB",
+        "points": 37.71,
+        "projected": 16.58,
+        "id": "30123",
+        "nfl_team": "KC",
+        "opponent": "@ ATL",
+        "photo": "/players/4046.png"
+      }
+    ],
+    "RB": [
+      {
+        "team": "Shawn",
+        "name": "Christian McCaffrey",
+        "position": "RB",
+        "points": 33.15,
+        "projected": 13.58,
+        "id": "30121",
+        "nfl_team": "SF",
+        "opponent": "@ DAL",
+        "photo": "/players/4034.png"
+      }
+    ],
+    "WR": [
+      {
+        "team": "Kevin O'Boyle",
+        "name": "George Pickens",
+        "position": "WR",
+        "points": 30.75,
+        "projected": 8.54,
+        "id": "34007",
+        "nfl_team": "DAL",
+        "opponent": "vs SF",
+        "photo": "/players/8137.png"
+      }
+    ],
+    "TE": [
+      {
+        "team": "Evan",
+        "name": "Isaiah Likely",
+        "position": "TE",
+        "points": 16.85,
+        "projected": 7.31,
+        "id": "34095",
+        "nfl_team": "NYG",
+        "opponent": "vs WAS",
+        "photo": "/players/8131.png"
+      }
+    ],
+    "K": [
+      {
+        "team": "Evan",
+        "name": "Cam Little",
+        "position": "K",
+        "points": 19.0,
+        "projected": 9.1,
+        "id": "41062",
+        "nfl_team": "JAX",
+        "opponent": "@ TEN",
+        "photo": "/players/11786.png"
+      }
+    ],
+    "DEF": [
+      {
+        "team": "Brian Clark",
+        "name": "Vikings",
+        "position": "DEF",
+        "points": 20.0,
+        "projected": 6.17,
+        "id": "100016",
+        "nfl_team": "MIN",
+        "opponent": "@ GB",
+        "photo": "/nfl/MIN.png"
+      }
+    ]
+  },
+  "bench_best": {
+    "QB": [
+      {
+        "team": "Kevin O'Boyle",
+        "name": "C.J. Stroud",
+        "position": "QB",
+        "points": 21.22,
+        "projected": 14.76,
+        "id": "40030",
+        "nfl_team": "HOU",
+        "opponent": "@ CLE",
+        "photo": "/players/9758.png"
+      }
+    ],
+    "RB": [
+      {
+        "team": "Thomas",
+        "name": "Alvin Kamara",
+        "position": "RB",
+        "points": 14.2,
+        "projected": 4.28,
+        "id": "30180",
+        "nfl_team": "NO",
+        "opponent": "vs CAR",
+        "photo": "/players/4035.png"
+      }
+    ],
+    "WR": [
+      {
+        "team": "Douglas",
+        "name": "Ryan Flournoy",
+        "position": "WR",
+        "points": 12.55,
+        "projected": 5.83,
+        "id": "41087",
+        "nfl_team": "DAL",
+        "opponent": "vs SF",
+        "photo": "/players/11783.png"
+      }
+    ],
+    "TE": [
+      {
+        "team": "Steve Swanson",
+        "name": "Pat Freiermuth",
+        "position": "TE",
+        "points": 8.75,
+        "projected": 5.45,
+        "id": "33443",
+        "nfl_team": "PIT",
+        "opponent": "@ CIN",
+        "photo": "/players/7600.png"
+      }
+    ]
+  },
+  "dud": [
+    {
+      "team": "Eric",
+      "name": "Drake Maye",
+      "position": "QB",
+      "points": 1.51,
+      "projected": 17.87,
+      "id": "40881",
+      "nfl_team": "NE",
+      "opponent": "@ DET",
+      "shortfall": 16.36,
+      "photo": "/players/11564.png"
+    }
+  ],
+  "coulda_won": [],
+  "swap_flips": []
+}

@@ -1,0 +1,52 @@
+{
+  "theme": "Unfinished Business",
+  "cold_open": [
+    "Division play returns with three title-game rematches: Steve and Doug from 2020, Evan and Fadi from 2012 and 2024, O'Boyle and Dominic from 2011 and 2021. Brian Clark still needs one win for 200, and he gets Shawn, who beat him in Week 3."
+  ],
+  "notes": {
+    "Brian Clark|Shawn": "Clark leads 19–14 and once led by eight. Shawn has won the last two, Week 3's 81.47–64.41 included, and both playoff meetings: quarterfinals in 2008 and 2019.",
+    "Eric|Thomas": "Tom leads 5–3 and won the last two, including Week 3's 87.44–52.03. In the playoffs they're 1–1: Eric took the 2024 third-place game, Tom last year's semifinal, 70.15–69.04, the series' closest.",
+    "Douglas|Steve Swanson": "A rematch of the 2020 final, which Doug won 89.36–83.94, a year after Steve beat him in the semifinal. Steve leads 9–8; Doug owns the biggest blowout, by 49.18, and took Week 3.",
+    "Evan|Fadi": "Two finals, one each: Evan won in 2012, 109.28–69.01; Fadi took 2024 by 0.12, the closest game in 33 meetings. Fadi leads 17–16 and has won four of the last five.",
+    "Jeff|Kevin Swanson": "Kevin Swanson leads 10–4 and once led by eight, with four straight from 2017 to 2019. Jeff has won the last two, though, Week 3's 117.02–101.95 included, plus a 48.28-point blowout last year.",
+    "Dominic|Kevin O'Boyle": "Dead even at 14–14, and 2–2 in the playoffs, but Dominic's two playoff wins were the 2011 and 2021 finals. O'Boyle once led by five and owns the biggest blowout, 123.56–63.75 in 2016."
+  },
+  "history_lines": [
+    {
+      "year": 2014,
+      "text": "Nick Blaettler sets the Week 12 standard against Steve Swanson",
+      "pts": "125.29",
+      "tag": "best ever"
+    },
+    {
+      "year": 2022,
+      "text": "Kevin Swanson, 0.37 short, against Steve Swanson",
+      "pts": "124.92",
+      "tag": "2nd best"
+    },
+    {
+      "year": 2015,
+      "text": "Kevin Swanson again, 1.40 short",
+      "pts": "123.89",
+      "tag": "3rd best"
+    },
+    {
+      "year": 2020,
+      "text": "Douglas scores 112.84 — and loses to Nick Blaettler's 116.46",
+      "pts": "112.84",
+      "tag": "best in defeat"
+    },
+    {
+      "year": 2005,
+      "text": "Adam bottoms out against Dominic",
+      "pts": "28.94",
+      "tag": "worst ever"
+    }
+  ],
+  "milestone": {
+    "value": "199",
+    "label": "Brian Clark · Career Wins",
+    "text": "Brian Clark is still one win from 200 after losing to O'Boyle in Week 11. No manager has reached it. Kevin Swanson is four back at 195. Consolation games don't count."
+  },
+  "kicker": "Rivalry weeks begin: all six games are division games, and every one is a rematch of Week 3."
+}

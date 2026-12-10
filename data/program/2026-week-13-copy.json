@@ -1,0 +1,52 @@
+{
+  "theme": "Long Memories",
+  "cold_open": [
+    "Brian Clark arrives as the first manager with 200 wins, reached against Shawn last week. Shawn now gets Tom in the longest series on the slate, 37 meetings, and Fadi's 15–5 lead over Doug has never been bigger."
+  ],
+  "notes": {
+    "Shawn|Thomas": "Shawn leads 20–17 and once led by seven, with five straight from 2003 to 2007 and a 46.39-point blowout. Tom's answer: both playoff meetings, the 2010 and 2014 quarterfinals.",
+    "Brian Clark|Eric": "Eric leads 4–3 and once won three straight. Clark took Week 2, 98.68–57.76, the biggest margin in a series that began in 2023, and arrives with 200 career wins.",
+    "Evan|Steve Swanson": "Steve leads 14–13 and won Week 2 by 1.73, the closest game in 27 meetings. He once won six straight, from 2014 to 2019; Evan has won three of the last five.",
+    "Douglas|Fadi": "Fadi leads 15–5, has won three straight and has never led by more. He once won six in a row. Doug's one playoff meeting was a win: the 2019 quarterfinal, 75.04–73.47.",
+    "Jeff|Kevin O'Boyle": "O'Boyle leads 9–5, his biggest lead yet, and won Week 2 by 2.29, the series' closest game. Jeff's best: a 128.77–78.49 rout last year, the biggest margin between them.",
+    "Dominic|Kevin Swanson": "Swanson leads 16–12, once won seven straight from 2016 to 2021, and took Week 2 by 47.24. Dominic owns the biggest blowout, 115.77–37.36 in 2023, and that year's quarterfinal, 89.93–88.15."
+  },
+  "history_lines": [
+    {
+      "year": 2004,
+      "text": "Shawn sets the Week 13 standard: 142.88–26.31 over Fadi",
+      "pts": "142.88",
+      "tag": "best ever"
+    },
+    {
+      "year": 2020,
+      "text": "Douglas, 4.57 short, against Jeff",
+      "pts": "138.31",
+      "tag": "2nd best"
+    },
+    {
+      "year": 2004,
+      "text": "Thomas, 9.68 short, the same week as Shawn's record",
+      "pts": "133.20",
+      "tag": "3rd best"
+    },
+    {
+      "year": 2014,
+      "text": "Kevin O'Boyle scores 104.72 — and loses to Thomas's 108.45",
+      "pts": "104.72",
+      "tag": "best in defeat"
+    },
+    {
+      "year": 2001,
+      "text": "Byron bottoms out against Shawn",
+      "pts": "24.16",
+      "tag": "worst ever"
+    }
+  ],
+  "milestone": {
+    "value": "200",
+    "label": "Brian Clark · Career Wins",
+    "text": "Brian Clark became the first manager to reach 200 career wins in Week 12, beating Shawn 111.35–100.72. Kevin Swanson is five back at 195. Consolation games don't count."
+  },
+  "kicker": "For the second straight week, all six games are division games, and every one is a rematch of Week 2."
+}
