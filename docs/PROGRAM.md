@@ -79,8 +79,8 @@ Everything is computed as of the issue's own week, so a back issue reads as preg
 
 ### Playoff recaps
 
-Built 2026-12-10 the same way (`build_recap.py` playoff mode → `app/program/playoff-recap-view.tsx`),
-and tested against 2025 Week 15.
+Built 2026-12-10 the same way (`build_recap.py` playoff mode → `app/program/playoff-recap-view.tsx`).
+**Design approved by the commissioner on 2026-12-10**, after a test recap of 2025 Week 15.
 
 - **Championship games:** the bracket after the week, then one results spread per game:
   - the score, the seeds, and an upset flag
