@@ -19,6 +19,19 @@ Decided 2026-09-15 by the commissioner:
 - Claude drafts the copy and the commissioner approves it
 - the league gets a link
 
+## Playoff weeks (15–17)
+
+Decided 2026-12-10 by the commissioner:
+- **Championship-bracket games get a more in-depth, fun preview.** This is where The Program should
+  shine: something managers who missed the playoffs will still enjoy reading.
+- **Consolation games get minimal treatment.** They don't count anywhere on the site (2026-10-14
+  ruling), and their preview shouldn't pretend they matter.
+- Equal treatment still holds *within* each tier. No playoff game is featured over another.
+
+The bracket (2021–2025 format, still to be confirmed against Yahoo for 2026): six teams. Seeds 1–2
+get a bye in Week 15 while 3 plays 6 and 4 plays 5. The semifinals are Week 16, and the final and
+third-place game are Week 17. The 5th-place game never counts.
+
 ## The Recap's contents
 
 Computed in `scripts/build_recap.py`, with the awards in `scripts/recap_engine.py`. The engine is
