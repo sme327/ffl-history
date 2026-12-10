@@ -428,15 +428,96 @@ export type ProgramCopy = {
   theme?: string; // editorial issue title (e.g. "Rivalry Week") — only when the week earns one
   cold_open: string[];
   kicker?: string;
-  notes?: Record<string, string>; // keyed "MgrA|MgrB", names sorted
+  notes?: Record<string, string | string[]>; // keyed "MgrA|MgrB", names sorted; playoff games take two
   milestone?: string | { value: string; label: string; text: string };
   history_lines?: { year: number; text: string; pts: string; tag: string }[];
 };
+
+// ── Playoff weeks (scripts/build_playoff_program.py; docs/PROGRAM.md → Playoff weeks) ──
+
+export type PlayoffTape = {
+  wins: number; losses: number; ties: number;
+  points_for: number; points_against: number; pf_rank: number; teams: number; average: number;
+  high: { week: number; score: number; opponent: string };
+  low: { week: number; score: number; opponent: string };
+  last3: { week: number; opponent: string; result: "W" | "L" | "T"; score: number; opp_score: number }[];
+};
+
+export type PlayoffResume = {
+  seasons_managed: number;
+  first_season: number | null;
+  appearances: number;
+  first_appearance: number | null;
+  last_appearance: number | null;
+  record: { wins: number; losses: number };
+  round_record: { round: string; wins: number; losses: number } | null;
+  titles: number[];
+  finals_lost: { season: number; to: string }[];
+  last_title: number | null;
+  seasons_since_title: number | null;
+  best_game: { season: number; round: string; score: number; opponent: string } | null;
+  heartbreak: { season: number; round: string; margin: number; score: number; opp_score: number; opponent: string } | null;
+};
+
+export type PlayoffCarrier = { name: string; position: string; nfl_team: string; points: number; starts: number; photo: string | null };
+
+export type PlayoffTeam = {
+  team: string; manager: string; seed: number;
+  tape: PlayoffTape; resume: PlayoffResume; carriers: PlayoffCarrier[];
+};
+
+export type PlayoffGameRef = {
+  season: number; round: string; winner: string; loser: string; margin: number;
+  seed_w: number; seed_l: number; score_w: number; score_l: number;
+};
+
+export type PlayoffSpread = {
+  round: string;
+  label: string;
+  a: PlayoffTeam;
+  b: PlayoffTeam;
+  series: ProgramCard["facts"] & { record_po: Record<string, number> };
+  playoff_meetings: { season: number; round: string; winner: string; score_w: number; score_l: number; seed_w: number; seed_l: number }[];
+  this_season: { week: number; winner: string; score_w: number; score_l: number }[];
+  seeds: {
+    pair: { higher: number; lower: number; games: number; higher_wins: number; lower_wins: number; last: { season: number; winner: string; seed: number }[] };
+    round: { games: number; higher_wins: number };
+  };
+};
+
+export type PlayoffBracketRound = {
+  round: string;
+  label: string;
+  week?: number | null;
+  games: { seed_a: number; team_a: string; manager_a: string; seed_b: number; team_b: string; manager_b: string; score_a: number | null; score_b: number | null; winner: string | null }[];
+};
+
+export type PlayoffSide = { season: number; round: string; manager: string; score: number; opponent: string; opp_score: number };
 
 export type ProgramIssue = {
   slug: string;
   season: number;
   week: number;
+  kind?: "playoff";
+  test?: boolean;
+  round?: string;
+  round_label?: string;
+  games?: PlayoffSpread[];
+  byes?: PlayoffTeam[];
+  consolation?: { team_a: string; manager_a: string; team_b: string; manager_b: string; label: string; record: Record<string, number>; games: number }[];
+  bracket?: PlayoffBracketRound[];
+  field?: { seed: number; team: string; manager: string; titles: number[]; finals_lost: { season: number; to: string }[]; last_title: number | null; seasons_since_title: number | null; seasons_managed: number; appearances: number; record: { wins: number; losses: number } }[];
+  champion_seeds?: {
+    titles_by_seed: Record<string, number>;
+    seasons: number;
+    lowest_champion: { season: number; seed: number; manager: string } | null;
+    bye_era: { first: number | null; seasons: number; champions: { season: number; seed: number; manager: string }[] };
+  };
+  archive?: {
+    highest: PlayoffSide; lowest: PlayoffSide;
+    closest: PlayoffGameRef; blowout: PlayoffGameRef; upset: PlayoffGameRef | null;
+    closest_final: PlayoffGameRef | null; highest_final: PlayoffGameRef | null;
+  };
   cards: ProgramCard[];
   week_in_history: {
     best: { season: number; manager: string | null; team: string; score: number }[];

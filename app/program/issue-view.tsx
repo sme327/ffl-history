@@ -1,6 +1,7 @@
 import { ProgramIssue, ProgramCard, site, slugify, managerIconSmPath } from "@/lib/data";
 import { shortName, shortenNames } from "@/lib/program-names";
 import { ProgramTabs, ProgramIssuePills } from "./program-tabs";
+import { PlayoffView } from "./playoff-view";
 
 function noteKey(card: ProgramCard): string {
   return [card.manager_a, card.manager_b].sort().join("|");
@@ -38,6 +39,7 @@ function Manager({ name, short }: { name: string; short?: boolean }) {
 }
 
 export function IssueView({ issue }: { issue: ProgramIssue }) {
+  if (issue.kind === "playoff") return <PlayoffView issue={issue} />;
   const copy = issue.copy;
   const milestone =
     typeof copy?.milestone === "string"
@@ -123,7 +125,7 @@ export function IssueView({ issue }: { issue: ProgramIssue }) {
               ))}
             </ul>
             {copy?.notes?.[noteKey(card)] && (
-              <p className="identity program-note">{copy.notes[noteKey(card)]}</p>
+              <p className="identity program-note">{[copy.notes[noteKey(card)]].flat().join(" ")}</p>
             )}
           </div>
         ))}

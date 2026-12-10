@@ -31,6 +31,54 @@ Decided 2026-12-10 by the commissioner:
 The bracket (2021–2025 format, still to be confirmed against Yahoo for 2026): six teams. Seeds 1–2
 get a bye in Week 15 while 3 plays 6 and 4 plays 5. The semifinals are Week 16, and the final and
 third-place game are Week 17. The 5th-place game never counts.
+Yahoo reseeds: in every season 2021–2025 the 1 seed met the lowest surviving seed in the semifinals.
+
+**Design approved 2026-12-10** after a 2025 Week 15 test issue. Built by
+`scripts/build_playoff_program.py`, rendered by `app/program/playoff-view.tsx`:
+
+- **Bracket.** Results only for rounds already played; a later round is never revealed.
+- **One spread per championship game, all the same shape:**
+  - seeds, medallions and records
+  - two written notes
+  - tale of the tape (this season's regular season, the edge in gold)
+  - this season's meeting
+  - their history and every playoff meeting
+  - both managers' playoff résumés: trips, record in this round, titles, finals lost, best score, narrowest loss
+  - "Carrying the load": top three starters by points, with photos (2026 only, from `lineups_2026.csv`)
+  - what the seeds say: this seed pairing in this round, all time
+- **Issue-wide sections:**
+  - waiting in the semifinals (the bye teams)
+  - Droughts & Dynasties (the whole field)
+  - titles by seed
+  - the Playoff Archive (championship bracket, all time)
+  - milestone watch
+- **Consolation:** one muted line per game, with the counted series record only.
+
+Everything is computed as of the issue's own week, so a back issue reads as pregame.
+
+### Playoff-week runbook
+
+1. Tuesday, after Week 14's Monday night: write `data/playoffs_2026.csv` from Yahoo's bracket. It
+   has `playoff_games.csv`'s columns (`season,bracket,week,round,game_type,seed_1,team_1,score_1,
+   seed_2,team_2,score_2,winner`), with the scores and winner blank until played. Add one `bye` row
+   per first-round bye (`game_type` `bye`, `team_1` and `seed_1` only), plus the consolation rows.
+2. `python3 scripts/build_program.py --week 15` hands off to the playoff builder and writes
+   `2026-week-15.json` and `-brief.md`.
+3. Claude drafts `2026-week-15-copy.json` with `"draft": true`:
+   - `notes` maps each championship game (`"MgrA|MgrB"`) to a list of **two** notes
+   - consolation games take no notes
+   - `history_lines` optionally replaces the archive table's rows
+   - otherwise the contract is the same as a regular week
+4. After each round is played: fetch the week's results, fill in the scores and winners in
+   `playoffs_2026.csv`, and write the next round's rows. Then build the next week.
+5. **Test issues.** `python3 scripts/build_playoff_program.py --season 2025 --week 15 --test` writes
+   to `data/program/test/`. These appear only in a local build run with `PROGRAM_TEST=1 npm run
+   data`, never in a deploy.
+
+**Counting.** 2026 results from Week 15 on are playoff-week games (`FIRST_PLAYOFF_WEEK` in
+`build_program.py`). They count only when `playoffs_2026.csv` lists them in the championship bracket,
+read through `playoff_rows()`. Before that fix, fetched playoff results would have counted as
+regular-season wins.
 
 ## The Recap's contents
 

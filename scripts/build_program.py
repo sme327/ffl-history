@@ -38,6 +38,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 
@@ -69,6 +70,18 @@ def load_manager_map() -> dict[tuple[str, str], str]:
 
 
 CURRENT_SEASON = 2026
+FIRST_PLAYOFF_WEEK = 15  # 2026: 14-week regular season (data/schedule_2026.csv)
+
+
+def playoff_rows() -> list[dict]:
+    """playoff_games.csv plus this season's played bracket games (data/playoffs_2026.csv,
+    scored rows only; `bye` rows skipped). Every reader of the bracket goes through here,
+    so 2026 playoff games count exactly like past seasons' once they're played."""
+    rows = read_csv("playoff_games.csv")
+    cur = DATA / f"playoffs_{CURRENT_SEASON}.csv"
+    if cur.exists():
+        rows += [r for r in read_csv(cur.name) if r["game_type"] != "bye" and r["score_1"] and r["winner"]]
+    return rows
 
 
 def current_results(before_week: int | None) -> list[dict]:
@@ -84,14 +97,14 @@ def current_results(before_week: int | None) -> list[dict]:
         out.append({"season": str(CURRENT_SEASON), "week": r["week"], "team_name": r["team_name"],
                     "opponent": r["opponent"], "result": "Win" if score > opp else "Loss" if score < opp else "Tie",
                     "team_score": r["score"], "opponent_score": r["opponent_score"],
-                    "is_bye": "false", "is_playoff": "false"})
+                    "is_bye": "false", "is_playoff": "true" if int(r["week"]) >= FIRST_PLAYOFF_WEEK else "false"})
     return out
 
 
 def championship_games() -> set[tuple[str, str, str]]:
     """(season, week, team_name) for every championship-bracket playoff game."""
     out = set()
-    for r in read_csv("playoff_games.csv"):
+    for r in playoff_rows():
         if r["bracket"] == "championship":
             out.add((r["season"], r["week"], r["team_1"].strip()))
             out.add((r["season"], r["week"], r["team_2"].strip()))
@@ -135,7 +148,7 @@ def load_history(team2mgr, managers: set[str], before_week: int | None = None):
 
 def load_finals(team2mgr):
     finals = defaultdict(list)
-    for r in read_csv("playoff_games.csv"):
+    for r in playoff_rows():
         if r["bracket"] != "championship" or r["game_type"] != "final":
             continue
         a = team2mgr.get((r["season"], r["team_1"].strip()))
@@ -403,7 +416,7 @@ def career_totals(team2mgr, managers: set[str], before_week: int | None = None) 
                 out[m]["wins"] += 1
             elif r["result"] == "Loss":
                 out[m]["losses"] += 1
-    for r in read_csv("playoff_games.csv"):
+    for r in playoff_rows():
         if r["bracket"] != "championship":
             continue
         for team, score in ((r["team_1"], r["score_1"]), (r["team_2"], r["score_2"])):
@@ -440,13 +453,18 @@ def emit_site(out: Path) -> None:
     Runs after build_site_data.py in `npm run data`, which wipes build/data."""
     src = DATA / "program"
     issues = []
-    for path in sorted(src.glob("[0-9]*-week-*.json")):
+    paths = sorted(src.glob("[0-9]*-week-*.json"))
+    if os.environ.get("PROGRAM_TEST") == "1":
+        # Test issues (build_playoff_program.py --test) — local preview only,
+        # never in a deploy build.
+        paths += sorted((src / "test").glob("[0-9]*-week-*.json"))
+    for path in paths:
         if path.stem.endswith("-copy") or "-recap" in path.stem:
             continue  # recaps are emitted by scripts/build_recap.py --site
         issue = json.loads(path.read_text(encoding="utf-8"))
         issue["slug"] = path.stem
         issue["season"] = int(path.stem[:4])
-        copy_path = src / f"{path.stem}-copy.json"
+        copy_path = path.parent / f"{path.stem}-copy.json"
         if copy_path.exists():
             copy = json.loads(copy_path.read_text(encoding="utf-8"))
             if copy.get("draft"):
@@ -476,6 +494,11 @@ def main() -> None:
         return
     if args.week is None:
         ap.error("--week N (build an issue's facts) or --site (emit site JSON)")
+    if args.week >= 15:
+        # Playoff weeks have their own format (docs/PROGRAM.md → Playoff weeks).
+        from build_playoff_program import build, write
+        write(build(CURRENT_SEASON, args.week), args.out)
+        return
 
     divisions = read_csv("divisions_2026.csv")
     team_div = {r["team_name"]: r["division"] for r in divisions}
