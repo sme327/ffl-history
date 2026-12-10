@@ -1,0 +1,866 @@
+{
+  "season": 2025,
+  "week": 15,
+  "kind": "playoff",
+  "round": "quarterfinal",
+  "round_label": "Quarterfinal",
+  "managers": {
+    "Steve Swanson": {
+      "name": "Steve Swanson",
+      "team": "Bears",
+      "division": ""
+    },
+    "Eric": {
+      "name": "Eric",
+      "team": "Guntry Club",
+      "division": ""
+    },
+    "Jeff": {
+      "name": "Jeff",
+      "team": "Futball in the Groin",
+      "division": ""
+    },
+    "Brian Clark": {
+      "name": "Brian Clark",
+      "team": "team old style",
+      "division": ""
+    },
+    "Evan": {
+      "name": "Evan",
+      "team": "Goood Times",
+      "division": ""
+    },
+    "Kevin O'Boyle": {
+      "name": "Kevin O'Boyle",
+      "team": "Guinness",
+      "division": ""
+    },
+    "Douglas": {
+      "name": "Douglas",
+      "team": "Mean Machine 22",
+      "division": ""
+    },
+    "Kevin Swanson": {
+      "name": "Kevin Swanson",
+      "team": "miniDITKAS",
+      "division": ""
+    }
+  },
+  "standings": [],
+  "records": [],
+  "playoff": {
+    "games": [
+      {
+        "a": "Steve Swanson",
+        "b": "Eric",
+        "round": "quarterfinal",
+        "label": "Quarterfinal",
+        "winner": "Eric",
+        "loser": "Steve Swanson",
+        "seed_w": 5,
+        "seed_l": 4,
+        "upset": true,
+        "next": "the semifinals",
+        "winner_round_record": {
+          "round": "quarterfinal",
+          "wins": 1,
+          "losses": 0
+        },
+        "loser_round_record": {
+          "round": "quarterfinal",
+          "wins": 6,
+          "losses": 6
+        },
+        "winner_playoff_record": {
+          "wins": 2,
+          "losses": 1
+        },
+        "loser_playoff_record": {
+          "wins": 11,
+          "losses": 13
+        }
+      },
+      {
+        "a": "Jeff",
+        "b": "Brian Clark",
+        "round": "quarterfinal",
+        "label": "Quarterfinal",
+        "winner": "Jeff",
+        "loser": "Brian Clark",
+        "seed_w": 3,
+        "seed_l": 6,
+        "upset": false,
+        "next": "the semifinals",
+        "winner_round_record": {
+          "round": "quarterfinal",
+          "wins": 2,
+          "losses": 0
+        },
+        "loser_round_record": {
+          "round": "quarterfinal",
+          "wins": 7,
+          "losses": 8
+        },
+        "winner_playoff_record": {
+          "wins": 3,
+          "losses": 3
+        },
+        "loser_playoff_record": {
+          "wins": 18,
+          "losses": 13
+        }
+      }
+    ],
+    "consolation": [
+      {
+        "a": "Evan",
+        "b": "Kevin O'Boyle",
+        "score_a": 77.5,
+        "score_b": 94.67,
+        "winner": "Kevin O'Boyle",
+        "label": ""
+      },
+      {
+        "a": "Douglas",
+        "b": "Kevin Swanson",
+        "score_a": 87.1,
+        "score_b": 64.2,
+        "winner": "Douglas",
+        "label": ""
+      }
+    ],
+    "bracket": [
+      {
+        "round": "quarterfinal",
+        "label": "Quarterfinal",
+        "week": 15,
+        "games": [
+          {
+            "seed_a": 4,
+            "team_a": "Bears",
+            "manager_a": "Steve Swanson",
+            "seed_b": 5,
+            "team_b": "Guntry Club",
+            "manager_b": "Eric",
+            "score_a": 47.37,
+            "score_b": 86.64,
+            "winner": "Eric"
+          },
+          {
+            "seed_a": 3,
+            "team_a": "Futball in the Groin",
+            "manager_a": "Jeff",
+            "seed_b": 6,
+            "team_b": "team old style",
+            "manager_b": "Brian Clark",
+            "score_a": 98.3,
+            "score_b": 83.6,
+            "winner": "Jeff"
+          }
+        ]
+      },
+      {
+        "round": "semifinal",
+        "label": "Semifinal",
+        "week": 16,
+        "games": [
+          {
+            "seed_a": 1,
+            "team_a": "Fuzzy Bears",
+            "manager_a": "Thomas",
+            "seed_b": 5,
+            "team_b": "Guntry Club",
+            "manager_b": "Eric",
+            "score_a": null,
+            "score_b": null,
+            "winner": null
+          },
+          {
+            "seed_a": 2,
+            "team_a": "This Is How We Do",
+            "manager_a": "Fadi",
+            "seed_b": 3,
+            "team_b": "Futball in the Groin",
+            "manager_b": "Jeff",
+            "score_a": null,
+            "score_b": null,
+            "winner": null
+          }
+        ]
+      },
+      {
+        "round": "final",
+        "label": "Championship",
+        "week": 17,
+        "games": []
+      }
+    ],
+    "records": [
+      {
+        "kind": "playoff_high",
+        "team": "Jeff",
+        "value": 98.3,
+        "rank": 51,
+        "of": 364
+      },
+      {
+        "kind": "playoff_low",
+        "team": "Steve Swanson",
+        "value": 47.37,
+        "rank": 11,
+        "of": 364
+      },
+      {
+        "kind": "playoff_margin",
+        "team": "Eric",
+        "loser": "Steve Swanson",
+        "value": 39.27,
+        "closest_rank": 158,
+        "biggest_rank": 24,
+        "of": 182
+      },
+      {
+        "kind": "playoff_margin",
+        "team": "Jeff",
+        "loser": "Brian Clark",
+        "value": 14.7,
+        "closest_rank": 84,
+        "biggest_rank": 98,
+        "of": 182
+      }
+    ]
+  },
+  "teams": {
+    "Steve Swanson": {
+      "key": "Steve Swanson",
+      "actual": 47.37,
+      "projected": 76.53,
+      "vs_projection": -29.16,
+      "optimal": 51.67,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Jordan Love",
+          "points": 8.97
+        },
+        {
+          "slot": "RB",
+          "name": "Christian McCaffrey",
+          "points": 10.85
+        },
+        {
+          "slot": "RB",
+          "name": "David Montgomery",
+          "points": 7.6
+        },
+        {
+          "slot": "WR",
+          "name": "Keenan Allen",
+          "points": 4.3
+        },
+        {
+          "slot": "WR",
+          "name": "Stefon Diggs",
+          "points": 2.8
+        },
+        {
+          "slot": "TE",
+          "name": "AJ Barner",
+          "points": 2.85
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Jaylen Waddle",
+          "points": 2.3
+        },
+        {
+          "slot": "K",
+          "name": "Riley Patterson",
+          "points": 5.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Texans",
+          "points": 7.0
+        }
+      ],
+      "efficiency": 91.68,
+      "left_on_bench": 4.3,
+      "best_swap": {
+        "bench": "Keenan Allen",
+        "bench_points": 4.3,
+        "starter": "Andrei Iosivas",
+        "starter_points": 0.0,
+        "slot": "W/R/T",
+        "gain": 4.3
+      },
+      "all_play": {
+        "wins": 0,
+        "losses": 3,
+        "ties": 0
+      },
+      "score_rank": 4,
+      "opponent": "Eric",
+      "result": "loss",
+      "margin": -39.27
+    },
+    "Eric": {
+      "key": "Eric",
+      "actual": 86.64,
+      "projected": 77.0,
+      "vs_projection": 9.64,
+      "optimal": 94.09,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Caleb Williams",
+          "points": 17.49
+        },
+        {
+          "slot": "RB",
+          "name": "Javonte Williams",
+          "points": 10.55
+        },
+        {
+          "slot": "RB",
+          "name": "Devin Neal",
+          "points": 8.1
+        },
+        {
+          "slot": "WR",
+          "name": "Brian Thomas Jr.",
+          "points": 11.55
+        },
+        {
+          "slot": "WR",
+          "name": "DK Metcalf",
+          "points": 10.25
+        },
+        {
+          "slot": "TE",
+          "name": "Theo Johnson",
+          "points": 5.1
+        },
+        {
+          "slot": "W/R/T",
+          "name": "A.J. Brown",
+          "points": 9.05
+        },
+        {
+          "slot": "K",
+          "name": "Cameron Dicker",
+          "points": 12.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Jaguars",
+          "points": 10.0
+        }
+      ],
+      "efficiency": 92.08,
+      "left_on_bench": 7.45,
+      "best_swap": {
+        "bench": "Brian Thomas Jr.",
+        "bench_points": 11.55,
+        "starter": "Devin Neal",
+        "starter_points": 8.1,
+        "slot": "W/R/T",
+        "gain": 3.45
+      },
+      "all_play": {
+        "wins": 2,
+        "losses": 1,
+        "ties": 0
+      },
+      "score_rank": 2,
+      "opponent": "Steve Swanson",
+      "result": "win",
+      "margin": 39.27
+    },
+    "Jeff": {
+      "key": "Jeff",
+      "actual": 98.3,
+      "projected": 86.22,
+      "vs_projection": 12.08,
+      "optimal": 115.2,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Brock Purdy",
+          "points": 24.1
+        },
+        {
+          "slot": "RB",
+          "name": "Kyren Williams",
+          "points": 16.9
+        },
+        {
+          "slot": "RB",
+          "name": "Jahmyr Gibbs",
+          "points": 4.9
+        },
+        {
+          "slot": "WR",
+          "name": "DJ Moore",
+          "points": 17.45
+        },
+        {
+          "slot": "WR",
+          "name": "Chris Olave",
+          "points": 13.25
+        },
+        {
+          "slot": "TE",
+          "name": "George Kittle",
+          "points": 14.4
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Michael Wilson",
+          "points": 11.2
+        },
+        {
+          "slot": "K",
+          "name": "Cam Little",
+          "points": 12.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Cowboys",
+          "points": 1.0
+        }
+      ],
+      "efficiency": 85.33,
+      "left_on_bench": 16.9,
+      "best_swap": {
+        "bench": "DJ Moore",
+        "bench_points": 17.45,
+        "starter": "Devin Singletary",
+        "starter_points": 1.2,
+        "slot": "W/R/T",
+        "gain": 16.25
+      },
+      "all_play": {
+        "wins": 3,
+        "losses": 0,
+        "ties": 0
+      },
+      "score_rank": 1,
+      "opponent": "Brian Clark",
+      "result": "win",
+      "margin": 14.7
+    },
+    "Brian Clark": {
+      "key": "Brian Clark",
+      "actual": 83.6,
+      "projected": 88.68,
+      "vs_projection": -5.08,
+      "optimal": 108.08,
+      "optimal_lineup": [
+        {
+          "slot": "QB",
+          "name": "Patrick Mahomes",
+          "points": 8.53
+        },
+        {
+          "slot": "RB",
+          "name": "Travis Etienne Jr.",
+          "points": 24.75
+        },
+        {
+          "slot": "RB",
+          "name": "D'Andre Swift",
+          "points": 17.3
+        },
+        {
+          "slot": "WR",
+          "name": "Jaxon Smith-Njigba",
+          "points": 9.15
+        },
+        {
+          "slot": "WR",
+          "name": "Michael Pittman Jr.",
+          "points": 2.8
+        },
+        {
+          "slot": "TE",
+          "name": "Dallas Goedert",
+          "points": 18.5
+        },
+        {
+          "slot": "W/R/T",
+          "name": "Oronde Gadsden",
+          "points": 5.05
+        },
+        {
+          "slot": "K",
+          "name": "Chris Boswell",
+          "points": 4.0
+        },
+        {
+          "slot": "DEF",
+          "name": "Bears",
+          "points": 18.0
+        }
+      ],
+      "efficiency": 77.35,
+      "left_on_bench": 24.48,
+      "best_swap": {
+        "bench": "Dallas Goedert",
+        "bench_points": 18.5,
+        "starter": "Juwan Johnson",
+        "starter_points": 3.5,
+        "slot": "TE",
+        "gain": 15.0
+      },
+      "all_play": {
+        "wins": 1,
+        "losses": 2,
+        "ties": 0
+      },
+      "score_rank": 3,
+      "opponent": "Jeff",
+      "result": "loss",
+      "margin": -14.7
+    }
+  },
+  "games": [
+    {
+      "a": "Steve Swanson",
+      "b": "Eric",
+      "score_a": 47.37,
+      "score_b": 86.64,
+      "winner": "Eric",
+      "loser": "Steve Swanson",
+      "margin": 39.27,
+      "coulda_won": null,
+      "swap_flip": null,
+      "series": {
+        "before": {
+          "Steve Swanson": 1,
+          "Eric": 2,
+          "ties": 0
+        },
+        "after": {
+          "Steve Swanson": 1,
+          "Eric": 3,
+          "ties": 0
+        },
+        "games_after": 4,
+        "streak_after": {
+          "team": "Eric",
+          "length": 3
+        },
+        "notes": [
+          {
+            "kind": "streak",
+            "team": "Eric",
+            "length": 3
+          }
+        ]
+      }
+    },
+    {
+      "a": "Jeff",
+      "b": "Brian Clark",
+      "score_a": 98.3,
+      "score_b": 83.6,
+      "winner": "Jeff",
+      "loser": "Brian Clark",
+      "margin": 14.7,
+      "coulda_won": {
+        "team": "Brian Clark",
+        "optimal": 108.08,
+        "needed": 98.3
+      },
+      "swap_flip": {
+        "team": "Brian Clark",
+        "bench": "Dallas Goedert",
+        "bench_points": 18.5,
+        "starter": "Juwan Johnson",
+        "starter_points": 3.5,
+        "slot": "TE",
+        "gain": 15.0
+      },
+      "series": {
+        "before": {
+          "Jeff": 6,
+          "Brian Clark": 7,
+          "ties": 0
+        },
+        "after": {
+          "Jeff": 7,
+          "Brian Clark": 7,
+          "ties": 0
+        },
+        "games_after": 14,
+        "streak_after": {
+          "team": "Jeff",
+          "length": 2
+        },
+        "notes": [
+          {
+            "kind": "streak",
+            "team": "Jeff",
+            "length": 2
+          },
+          {
+            "kind": "evened",
+            "team": "Jeff"
+          }
+        ]
+      }
+    }
+  ],
+  "awards": {
+    "highest_score": [
+      {
+        "team": "Jeff",
+        "value": 98.3
+      }
+    ],
+    "lowest_score": [
+      {
+        "team": "Steve Swanson",
+        "value": 47.37
+      }
+    ],
+    "biggest_blowout": [
+      {
+        "winner": "Eric",
+        "loser": "Steve Swanson",
+        "value": 39.27
+      }
+    ],
+    "narrowest_win": [
+      {
+        "winner": "Jeff",
+        "loser": "Brian Clark",
+        "value": 14.7
+      }
+    ],
+    "best_managed": [
+      {
+        "team": "Eric",
+        "value": 92.08
+      }
+    ],
+    "worst_managed": [
+      {
+        "team": "Brian Clark",
+        "value": 77.35
+      }
+    ],
+    "most_left_on_bench": [
+      {
+        "team": "Brian Clark",
+        "value": 24.48
+      }
+    ],
+    "overachiever": [
+      {
+        "team": "Jeff",
+        "value": 12.08
+      }
+    ],
+    "below_expectation": [
+      {
+        "team": "Steve Swanson",
+        "value": -29.16
+      }
+    ],
+    "unluckiest_loss": [
+      {
+        "team": "Brian Clark",
+        "value": 83.6
+      }
+    ],
+    "luckiest_win": [
+      {
+        "team": "Eric",
+        "value": 86.64
+      }
+    ]
+  },
+  "players_of_week": {
+    "QB": [
+      {
+        "team": "Jeff",
+        "name": "Jalen Hurts",
+        "position": "QB",
+        "points": 23.45,
+        "projected": 15.46,
+        "id": "32723",
+        "nfl_team": "PHI",
+        "opponent": "vs LV",
+        "photo": "/players/6904.png"
+      }
+    ],
+    "RB": [
+      {
+        "team": "Brian Clark",
+        "name": "Travis Etienne Jr.",
+        "position": "RB",
+        "points": 24.75,
+        "projected": 9.54,
+        "id": "33413",
+        "nfl_team": "NO",
+        "opponent": "vs CAR",
+        "photo": "/players/7543.png"
+      }
+    ],
+    "WR": [
+      {
+        "team": "Jeff",
+        "name": "Chris Olave",
+        "position": "WR",
+        "points": 13.25,
+        "projected": 8.99,
+        "id": "33966",
+        "nfl_team": "NO",
+        "opponent": "vs CAR",
+        "photo": "/players/8144.png"
+      }
+    ],
+    "TE": [
+      {
+        "team": "Jeff",
+        "name": "George Kittle",
+        "position": "TE",
+        "points": 14.4,
+        "projected": 7.85,
+        "id": "30259",
+        "nfl_team": "SF",
+        "opponent": "vs TEN",
+        "photo": "/players/4217.png"
+      }
+    ],
+    "K": [
+      {
+        "team": "Eric",
+        "name": "Cameron Dicker",
+        "position": "K",
+        "points": 12.0,
+        "projected": 7.97,
+        "id": "34344",
+        "nfl_team": "LAC",
+        "opponent": "@ KC",
+        "photo": "/players/8259.png"
+      },
+      {
+        "team": "Jeff",
+        "name": "Cam Little",
+        "position": "K",
+        "points": 12.0,
+        "projected": 9.5,
+        "id": "41062",
+        "nfl_team": "JAX",
+        "opponent": "vs NYJ",
+        "photo": "/players/11786.png"
+      }
+    ],
+    "DEF": [
+      {
+        "team": "Brian Clark",
+        "name": "Bears",
+        "position": "DEF",
+        "points": 18.0,
+        "projected": 7.32,
+        "nfl_team": "CHI",
+        "opponent": "vs CLE",
+        "photo": "/nfl/CHI.png"
+      }
+    ]
+  },
+  "bench_best": {
+    "QB": [
+      {
+        "team": "Jeff",
+        "name": "Brock Purdy",
+        "position": "QB",
+        "points": 24.1,
+        "projected": 15.78,
+        "id": "34218",
+        "nfl_team": "SF",
+        "opponent": "vs TEN",
+        "photo": "/players/8183.png"
+      }
+    ],
+    "RB": [
+      {
+        "team": "Eric",
+        "name": "Chuba Hubbard",
+        "position": "RB",
+        "points": 2.4,
+        "projected": 6.09,
+        "id": "33514",
+        "nfl_team": "CAR",
+        "opponent": "@ NO",
+        "photo": "/players/7594.png"
+      }
+    ],
+    "WR": [
+      {
+        "team": "Jeff",
+        "name": "DJ Moore",
+        "position": "WR",
+        "points": 17.45,
+        "projected": 6.16,
+        "id": "30994",
+        "nfl_team": "BUF",
+        "opponent": "@ NE",
+        "photo": "/players/4983.png"
+      }
+    ],
+    "TE": [
+      {
+        "team": "Brian Clark",
+        "name": "Dallas Goedert",
+        "position": "TE",
+        "points": 18.5,
+        "projected": 5.33,
+        "id": "31019",
+        "nfl_team": "PHI",
+        "opponent": "vs LV",
+        "photo": "/players/5022.png"
+      }
+    ]
+  },
+  "dud": [
+    {
+      "team": "Brian Clark",
+      "name": "Joe Burrow",
+      "position": "QB",
+      "points": 0.75,
+      "projected": 17.06,
+      "id": "32671",
+      "nfl_team": "CIN",
+      "opponent": "vs BAL",
+      "shortfall": 16.31,
+      "photo": "/players/6770.png"
+    }
+  ],
+  "coulda_won": [
+    {
+      "team": "Brian Clark",
+      "optimal": 108.08,
+      "needed": 98.3,
+      "opponent": "Jeff",
+      "margin": 14.7
+    }
+  ],
+  "swap_flips": [
+    {
+      "team": "Brian Clark",
+      "bench": "Dallas Goedert",
+      "bench_points": 18.5,
+      "starter": "Juwan Johnson",
+      "starter_points": 3.5,
+      "slot": "TE",
+      "gain": 15.0,
+      "opponent": "Jeff",
+      "margin": 14.7
+    }
+  ],
+  "test": true
+}

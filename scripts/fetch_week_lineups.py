@@ -25,7 +25,14 @@ falling back to My FFL's Playwright storage state. Raw pages are kept under
 .local/raw/ (git-ignored — Yahoo's header carries the signed-in account's
 email). Sequential, 3.5 s between pages, per DATA-SOURCES.md.
 
-Refuses to write unless all 12 teams appear exactly once, every team has 9
+Playoff weeks (15+): bye teams have no matchup page, so only the teams that
+played are written; every team that appears must appear exactly once.
+
+Test fetches of a past season (--season 2025) read that season's league
+(LEAGUE_IDS in fetch_yahoo_data.py) and write to data/program/test/ —
+never to the 2026 files.
+
+Refuses to write unless all 12 teams appear exactly once (regular season), every team has 9
 filled-or-empty starter rows, and each team's starters add up to the score
 Yahoo shows for it.
 """
@@ -46,6 +53,7 @@ DATA = ROOT / "data"
 RAW = ROOT / ".local" / "raw" / "yahoo-matchups"
 LEAGUE = "55402"
 SEASON = 2026
+FIRST_PLAYOFF_WEEK = 15
 TEAMS = 12
 DELAY = 3.5
 COOKIES = ROOT / ".yahoo_cookies.json"
@@ -85,8 +93,35 @@ def player_cell(td) -> dict:
     # "Final L 31-36 vs Buf" -> "vs BUF"; "@ LAR" for road games
     status = td.select_one(".ysf-game-status")
     g = re.search(r"(@|vs)\s*([A-Za-z]{2,3})\s*$", status.get_text(" ", strip=True)) if status else None
-    return {"player_id": a.get("data-ys-playerid", ""), "player_name": a.get("title") or a.get_text(strip=True),
+    pid = a.get("data-ys-playerid") or (re.search(r"/players/(\d+)", a.get("href", "")) or [None, ""])[1]
+    return {"player_id": pid, "player_name": a.get("title") or a.get_text(strip=True),
             "position": pos, "nfl_team": team, "opponent": f"{g.group(1)} {team_code(g.group(2))}" if g else ""}
+
+
+def configure(season: int) -> None:
+    """Point the module at a past season's league (test fetches only)."""
+    global LEAGUE, SEASON
+    if season == SEASON:
+        return
+    import ast
+    src = (ROOT / "fetch_yahoo_data.py").read_text(encoding="utf-8")
+    node = next(n for n in ast.parse(src).body
+                if (isinstance(n, ast.AnnAssign) and getattr(n.target, "id", "") == "LEAGUE_IDS")
+                or (isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "LEAGUE_IDS"))
+    game, lid = ast.literal_eval(node.value)[season]
+    if game != "f1":
+        raise SystemExit(f"{season} is a {game} league; this parser reads f1 pages only")
+    LEAGUE, SEASON = str(lid), season
+
+
+def matchup_url(week: int, mid: int) -> str:
+    base = "https://football.fantasysports.yahoo.com"
+    prefix = f"/{SEASON}" if SEASON != 2026 else ""
+    return f"{base}{prefix}/f1/{LEAGUE}/matchup?week={week}&mid1={mid}"
+
+
+def is_playoff_week(week: int) -> bool:
+    return week >= FIRST_PLAYOFF_WEEK
 
 
 def parse_page(html: str, week: int) -> dict:
@@ -129,9 +164,52 @@ def parse_page(html: str, week: int) -> dict:
     return {"teams": teams, "score": score, "orig_proj": orig_proj, "rows": rows}
 
 
+def fill_positions(games: list[dict]) -> None:
+    """Past-season pages omit "TEAM - POS". For test fetches only, fill them from
+    Sleeper's player list (cached by scripts/photos.py) by Yahoo id; defenses by
+    nickname. NFL teams are Sleeper's current ones — good enough for photos."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from photos import SLEEPER_CACHE, sleeper_id_for
+    sleeper_id_for("", "", "")  # makes sure the cache exists
+    dump = json.loads(SLEEPER_CACHE.read_text(encoding="utf-8"))
+    by_yahoo = {str(r["yahoo_id"]): r for r in dump.values() if r.get("yahoo_id") is not None}
+    defenses = {r.get("last_name"): r.get("team") or sid for sid, r in dump.items() if r.get("position") == "DEF"}
+    keep = {"QB", "RB", "WR", "TE", "K"}
+    known = {}  # Yahoo id -> (position, team) from this season's own 2026 pages
+    if (DATA / "lineups_2026.csv").exists():
+        with open(DATA / "lineups_2026.csv", newline="", encoding="utf-8") as fh:
+            known = {x["player_id"]: (x["position"], x["nfl_team"]) for x in csv.DictReader(fh) if x["position"]}
+    by_name = {}
+    for r in dump.values():
+        if r.get("full_name") and r.get("position") in keep:
+            by_name.setdefault(r["full_name"].lower(), []).append(r)
+    for g in games:
+        for r in g["rows"]:
+            if not r["player_name"] or r["position"]:
+                continue
+            if r["player_id"] in known:
+                r["position"], r["nfl_team"] = known[r["player_id"]]
+                continue
+            row = by_yahoo.get(r["player_id"])
+            if not row and len(by_name.get(r["player_name"].lower(), [])) == 1:
+                row = by_name[r["player_name"].lower()][0]
+            if row:
+                r["position"] = "/".join(p for p in (row.get("fantasy_positions") or [row.get("position")]) if p in keep)
+                r["nfl_team"] = r["nfl_team"] or team_code(row.get("team") or "")
+            elif r["player_name"] in defenses:
+                r["position"], r["nfl_team"] = "DEF", team_code(defenses[r["player_name"]])
+            if not r["position"]:
+                raise SystemExit(f"no position for {r['player_name']} ({r['player_id']}) — check the Sleeper match")
+
+
 def validate(week: int, games: list[dict]) -> None:
     seen = [t["team_id"] for g in games for t in g["teams"]]
-    if len(seen) != TEAMS or len(set(seen)) != TEAMS:
+    if is_playoff_week(week):
+        # Byes have no game; whoever played must appear exactly once.
+        if not games or len(seen) != len(set(seen)):
+            raise SystemExit(f"week {week}: expected distinct teams in at least one game, got {seen}")
+    elif len(seen) != TEAMS or len(set(seen)) != TEAMS:
         raise SystemExit(f"week {week}: expected {TEAMS} distinct teams, got {seen}")
     for g in games:
         for side, t in enumerate(g["teams"]):
@@ -180,7 +258,7 @@ async def scrape(week: int) -> list[dict]:
                 for mid in range(1, TEAMS + 1):
                     if str(mid) in covered:
                         continue
-                    url = f"https://football.fantasysports.yahoo.com/f1/{LEAGUE}/matchup?week={week}&mid1={mid}"
+                    url = matchup_url(week, mid)
                     await page.goto(url, wait_until="domcontentloaded")
                     await page.wait_for_timeout(int(DELAY * 1000))
                     html = await page.content()
@@ -191,10 +269,18 @@ async def scrape(week: int) -> list[dict]:
                         await page.wait_for_timeout(int(DELAY * 1000))
                         html = await page.content()
                     (RAW / f"{SEASON}-week-{week:02d}-mid{mid:02d}.html").write_text(html, encoding="utf-8")
-                    game = parse_page(html, week)
+                    try:
+                        game = parse_page(html, week)
+                    except ValueError as err:
+                        if is_playoff_week(week):
+                            print(f"  team {mid}: no game this week ({err.args[0].split(' —')[0]})")
+                            continue
+                        raise
                     covered.update(t["team_id"] for t in game["teams"])
                     games.append(game)
                     print(f"  {game['teams'][0]['team_name']} {game['score'][0]} – {game['score'][1]} {game['teams'][1]['team_name']}")
+                if not games:
+                    raise ValueError("no games found — logged out, or the page changed")
                 await browser.close()
                 return games
             except ValueError as err:
@@ -207,20 +293,30 @@ async def scrape(week: int) -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--week", type=int, required=True)
+    ap.add_argument("--season", type=int, default=SEASON,
+                    help="a past season for a test fetch; writes to data/program/test/")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--from-raw", action="store_true",
                     help="re-parse the pages already saved under .local/raw/ instead of scraping Yahoo")
     args = ap.parse_args()
+    configure(args.season)
 
     if args.from_raw:
         games, covered = [], set()
         for path in sorted(RAW.glob(f"{SEASON}-week-{args.week:02d}-mid*.html")):
-            game = parse_page(path.read_text(encoding="utf-8"), args.week)
+            try:
+                game = parse_page(path.read_text(encoding="utf-8"), args.week)
+            except ValueError:
+                if is_playoff_week(args.week):
+                    continue  # a bye
+                raise
             if not covered & {t["team_id"] for t in game["teams"]}:
                 covered.update(t["team_id"] for t in game["teams"])
                 games.append(game)
     else:
         games = asyncio.run(scrape(args.week))
+    if SEASON != 2026:
+        fill_positions(games)
     validate(args.week, games)
     lineups, results = [], []
     for g in games:
@@ -234,8 +330,42 @@ def main() -> None:
     print(f"week {args.week}: {len(games)} games, {len(lineups)} player rows — validated")
     if args.dry_run:
         return
-    replace_week(DATA / "lineups_2026.csv", LINEUP_FIELDS, args.week, lineups)
-    replace_week(DATA / "results_2026.csv", RESULT_FIELDS, args.week, results)
+    out = DATA if SEASON == 2026 else DATA / "program" / "test"
+    out.mkdir(parents=True, exist_ok=True)
+    replace_week(out / f"lineups_{SEASON}.csv", LINEUP_FIELDS, args.week, lineups)
+    replace_week(out / f"results_{SEASON}.csv", RESULT_FIELDS, args.week, results)
+    if SEASON == 2026 and is_playoff_week(args.week):
+        fill_bracket(args.week, results)
+
+
+def fill_bracket(week: int, results: list[dict]) -> None:
+    """Write this week's scores and winners into data/playoffs_2026.csv, so the
+    played bracket games count (build_program.playoff_rows) and the next issue
+    can read them. The next round's rows are still written by hand from Yahoo."""
+    path = DATA / "playoffs_2026.csv"
+    if not path.exists():
+        print("  (no data/playoffs_2026.csv yet — bracket scores not filled)")
+        return
+    with open(path, newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        fields, rows = reader.fieldnames, list(reader)
+    score = {r["team_name"]: r["score"] for r in results}
+    filled = 0
+    for r in rows:
+        if int(r["week"]) != week or r["game_type"] == "bye":
+            continue
+        t1, t2 = r["team_1"].strip(), r["team_2"].strip()
+        if t1 in score and t2 in score:
+            r["score_1"], r["score_2"] = f"{float(score[t1]):.2f}", f"{float(score[t2]):.2f}"
+            r["winner"] = t1 if float(score[t1]) > float(score[t2]) else t2 if float(score[t2]) > float(score[t1]) else ""
+            filled += 1
+        else:
+            print(f"  bracket row {t1} vs {t2}: no result this week — check the bracket file")
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+    print(f"  -> data/playoffs_2026.csv: scores filled for {filled} week-{week} games")
 
 
 if __name__ == "__main__":

@@ -600,8 +600,26 @@ export type RecapCopy = {
   theme?: string;
   cold_open?: string[];
   kicker?: string;
-  notes?: Record<string, string>;
+  notes?: Record<string, string | string[]>; // playoff games take two
   awards?: Record<string, string>;
+};
+
+export type RecapPlayoff = {
+  games: {
+    a: string; b: string; round: string; label: string; winner: string; loser: string;
+    seed_w: number; seed_l: number; upset: boolean; next: string | null;
+    winner_round_record: { round: string; wins: number; losses: number };
+    loser_round_record: { round: string; wins: number; losses: number };
+    winner_playoff_record: { wins: number; losses: number };
+    loser_playoff_record: { wins: number; losses: number };
+    title?: { titles: number[]; previous_title: number | null; seasons_managed: number; loser_finals_lost: number };
+  }[];
+  consolation: { a: string; b: string; score_a: number; score_b: number; winner: string | null; label: string }[];
+  bracket: PlayoffBracketRound[];
+  records: (
+    | { kind: "playoff_high" | "playoff_low"; team: string; value: number; rank: number; of: number }
+    | { kind: "playoff_margin"; team: string; loser: string; value: number; closest_rank: number; biggest_rank: number; of: number }
+  )[];
 };
 
 export type Recap = {
@@ -618,6 +636,11 @@ export type Recap = {
   standings: { manager: string; division: string; wins: number; losses: number; ties: number; points_for: number }[];
   records: RecapRecord[];
   copy?: RecapCopy;
+  kind?: "playoff";
+  test?: boolean;
+  round?: string;
+  round_label?: string;
+  playoff?: RecapPlayoff;
 };
 
 // ── Accessors ─────────────────────────────────────────────────────────────────

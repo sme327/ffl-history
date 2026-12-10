@@ -2,6 +2,7 @@ import { Recap, RecapPlayer, site, slugify, managerIconPath, managerIconSmPath }
 import { awardPairs, bestWorst, gameFacts, ordinal, performanceRows, pts, recordLines, seriesLine, type AwardCard } from "@/lib/recap";
 import { shortName } from "@/lib/program-names";
 import { ProgramIssuePills, ProgramTabs } from "./program-tabs";
+import { PlayoffRecapView } from "./playoff-recap-view";
 
 const DIVISION_ICON: Record<string, string> = { Rock: "🪨", Paper: "📄", Scissors: "✂️" };
 
@@ -25,7 +26,7 @@ function initials(name: string): string {
 /** A player as a placard: headshot (a team logo for a defense) with the
  * manager's medallion pinned to it, the points as the exhibit, the NFL game
  * beneath. */
-function PlayerPlacard({ recap, label, player, note }: { recap: Recap; label: string; player: RecapPlayer; note?: string }) {
+export function PlayerPlacard({ recap, label, player, note }: { recap: Recap; label: string; player: RecapPlayer; note?: string }) {
   const isDef = player.position === "DEF";
   return (
     <div className="card recap-player-card">
@@ -81,13 +82,61 @@ function AwardSide({ recap, cards }: { recap: Recap; cards: AwardCard[] }) {
   );
 }
 
+
+/** Every team ranked by score as a brass bar on one shared scale: the fill is what
+ * they scored, the track their best possible lineup, the tick their projection. */
+export function LineupsInHindsight({ recap }: { recap: Recap }) {
+  const M = recap.managers;
+  const perf = performanceRows(recap);
+  return (
+      <div className="card recap-perf">
+        <div className="recap-perf-legend">
+          <span>
+            <i className="swatch fill" /> scored
+          </span>
+          <span>
+            <i className="swatch track" /> best possible lineup
+          </span>
+          <span>
+            <i className="swatch tick" /> starters&rsquo; projection
+          </span>
+        </div>
+        {perf.map((r) => (
+          <div className="recap-perf-row" key={r.team}>
+            <span className="recap-perf-rank">{r.rank}</span>
+            <img className="recap-perf-medal" src={managerIconPath(r.team)} alt="" />
+            <div className="recap-perf-main">
+              <div className="recap-perf-name">
+                <strong>{M[r.team].team}</strong>
+                <span className="muted">{shortName(r.team)}</span>
+              </div>
+              <div
+                className="recap-perf-bar"
+                role="img"
+                aria-label={`${M[r.team].team}: ${r.actual} of a possible ${r.optimal}, projected ${r.projected}`}
+              >
+                <span className="track" style={{ width: `${r.trackPct}%` }} />
+                <span className="fill" style={{ width: `${r.fillPct}%` }} />
+                {r.tickPct != null && <span className="tick" style={{ left: `${r.tickPct}%` }} />}
+              </div>
+              <div className="recap-perf-label">
+                <strong>{r.actual}</strong> of {r.optimal} max · <span className="pct">{r.efficiency}</span>
+                <span className="proj"> · proj {r.projected}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+  );
+}
+
 export function RecapView({ recap }: { recap: Recap }) {
+  if (recap.kind === "playoff") return <PlayoffRecapView recap={recap} />;
   const copy = recap.copy;
   const note = (id: string) => copy?.awards?.[id];
   const M = recap.managers;
   const records = recordLines(recap);
   const games = [...recap.games].sort((x, y) => y.margin - x.margin);
-  const perf = performanceRows(recap);
 
   return (
     <>
@@ -169,7 +218,7 @@ export function RecapView({ recap }: { recap: Recap }) {
                   ))}
                 </ul>
               )}
-              {copy?.notes?.[key] && <p className="identity program-note">{copy.notes[key]}</p>}
+              {copy?.notes?.[key] && <p className="identity program-note">{[copy.notes[key]].flat().join(" ")}</p>}
             </div>
           );
         })}
@@ -177,44 +226,7 @@ export function RecapView({ recap }: { recap: Recap }) {
       {copy?.kicker && <p className="identity program-kicker">{copy.kicker}</p>}
 
       <h2>Lineups in Hindsight</h2>
-      <div className="card recap-perf">
-        <div className="recap-perf-legend">
-          <span>
-            <i className="swatch fill" /> scored
-          </span>
-          <span>
-            <i className="swatch track" /> best possible lineup
-          </span>
-          <span>
-            <i className="swatch tick" /> starters&rsquo; projection
-          </span>
-        </div>
-        {perf.map((r) => (
-          <div className="recap-perf-row" key={r.team}>
-            <span className="recap-perf-rank">{r.rank}</span>
-            <img className="recap-perf-medal" src={managerIconPath(r.team)} alt="" />
-            <div className="recap-perf-main">
-              <div className="recap-perf-name">
-                <strong>{M[r.team].team}</strong>
-                <span className="muted">{shortName(r.team)}</span>
-              </div>
-              <div
-                className="recap-perf-bar"
-                role="img"
-                aria-label={`${M[r.team].team}: ${r.actual} of a possible ${r.optimal}, projected ${r.projected}`}
-              >
-                <span className="track" style={{ width: `${r.trackPct}%` }} />
-                <span className="fill" style={{ width: `${r.fillPct}%` }} />
-                {r.tickPct != null && <span className="tick" style={{ left: `${r.tickPct}%` }} />}
-              </div>
-              <div className="recap-perf-label">
-                <strong>{r.actual}</strong> of {r.optimal} max · <span className="pct">{r.efficiency}</span>
-                <span className="proj"> · proj {r.projected}</span>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      <LineupsInHindsight recap={recap} />
 
       <h2>Players of the Week</h2>
       <div className="recap-players recap-players-6">

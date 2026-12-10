@@ -1,0 +1,932 @@
+{
+  "season": 2025,
+  "week": 17,
+  "kind": "playoff",
+  "round": "final",
+  "round_label": "Championship",
+  "games": [
+    {
+      "round": "final",
+      "label": "Championship",
+      "a": {
+        "team": "Fuzzy Bears",
+        "manager": "Thomas",
+        "seed": 1,
+        "tape": {
+          "wins": 11,
+          "losses": 3,
+          "ties": 0,
+          "points_for": 1184.59,
+          "points_against": 1057.86,
+          "pf_rank": 3,
+          "teams": 12,
+          "average": 84.61,
+          "high": {
+            "week": 7,
+            "score": 104.88,
+            "opponent": "Jeff"
+          },
+          "low": {
+            "week": 2,
+            "score": 60.56,
+            "opponent": "Shawn"
+          },
+          "last3": [
+            {
+              "week": 12,
+              "opponent": "Eric",
+              "result": "L",
+              "score": 78.81,
+              "opp_score": 95.03
+            },
+            {
+              "week": 13,
+              "opponent": "Brian Clark",
+              "result": "W",
+              "score": 82.71,
+              "opp_score": 59.27
+            },
+            {
+              "week": 14,
+              "opponent": "Shawn",
+              "result": "W",
+              "score": 84.52,
+              "opp_score": 68.53
+            }
+          ]
+        },
+        "resume": {
+          "seasons_managed": 23,
+          "first_season": 2003,
+          "appearances": 13,
+          "first_appearance": 2004,
+          "last_appearance": 2025,
+          "record": {
+            "wins": 14,
+            "losses": 14
+          },
+          "round_record": {
+            "round": "final",
+            "wins": 1,
+            "losses": 2
+          },
+          "titles": [
+            2014
+          ],
+          "finals_lost": [
+            {
+              "season": 2004,
+              "to": "Jamie"
+            },
+            {
+              "season": 2022,
+              "to": "Bryan Kearney"
+            }
+          ],
+          "last_title": 2014,
+          "seasons_since_title": 11,
+          "best_game": {
+            "season": 2024,
+            "round": "quarterfinal",
+            "score": 130.24,
+            "opponent": "Steve Swanson"
+          },
+          "heartbreak": {
+            "season": 2022,
+            "round": "final",
+            "margin": 2.26,
+            "score": 75.5,
+            "opp_score": 77.75999999999999,
+            "opponent": "Bryan Kearney"
+          }
+        },
+        "carriers": []
+      },
+      "b": {
+        "team": "Futball in the Groin",
+        "manager": "Jeff",
+        "seed": 3,
+        "tape": {
+          "wins": 8,
+          "losses": 6,
+          "ties": 0,
+          "points_for": 1189.69,
+          "points_against": 1073.32,
+          "pf_rank": 2,
+          "teams": 12,
+          "average": 84.98,
+          "high": {
+            "week": 3,
+            "score": 128.77,
+            "opponent": "Kevin O'Boyle"
+          },
+          "low": {
+            "week": 2,
+            "score": 54.02,
+            "opponent": "Kevin Swanson"
+          },
+          "last3": [
+            {
+              "week": 12,
+              "opponent": "Dominic",
+              "result": "W",
+              "score": 116.58,
+              "opp_score": 87.41
+            },
+            {
+              "week": 13,
+              "opponent": "Kevin O'Boyle",
+              "result": "L",
+              "score": 58.9,
+              "opp_score": 63.37
+            },
+            {
+              "week": 14,
+              "opponent": "Brian Clark",
+              "result": "W",
+              "score": 83.5,
+              "opp_score": 68.9
+            }
+          ]
+        },
+        "resume": {
+          "seasons_managed": 9,
+          "first_season": 2017,
+          "appearances": 3,
+          "first_appearance": 2022,
+          "last_appearance": 2025,
+          "record": {
+            "wins": 4,
+            "losses": 3
+          },
+          "round_record": {
+            "round": "final",
+            "wins": 0,
+            "losses": 0
+          },
+          "titles": [],
+          "finals_lost": [],
+          "last_title": null,
+          "seasons_since_title": null,
+          "best_game": {
+            "season": 2025,
+            "round": "semifinal",
+            "score": 111.05,
+            "opponent": "Fadi"
+          },
+          "heartbreak": {
+            "season": 2023,
+            "round": "semifinal",
+            "margin": 12.17,
+            "score": 93.04,
+            "opp_score": 105.21,
+            "opponent": "Dominic"
+          }
+        },
+        "carriers": []
+      },
+      "series": {
+        "form_line": "Thomas has won 3 of the last 5",
+        "games": 10,
+        "first_season": 2017,
+        "record": {
+          "Thomas": 7,
+          "Jeff": 3,
+          "ties": 0
+        },
+        "record_rs": {
+          "Thomas": 6,
+          "Jeff": 3,
+          "ties": 0
+        },
+        "record_po": {
+          "Thomas": 1,
+          "Jeff": 0,
+          "ties": 0
+        },
+        "playoff_meetings": 1,
+        "finals": [],
+        "streak": {
+          "manager": "Thomas",
+          "length": 2
+        },
+        "best_run": {
+          "manager": "Thomas",
+          "length": 4,
+          "start": 2018,
+          "end": 2021
+        },
+        "max_lead": {
+          "manager": "Thomas",
+          "lead": 4
+        },
+        "last": {
+          "season": 2025,
+          "week": 7,
+          "a": "Jeff",
+          "b": "Thomas",
+          "score_a": 85.92,
+          "score_b": 104.88,
+          "winner": "Thomas",
+          "playoff": false
+        },
+        "closest": {
+          "value": 5.95,
+          "season": 2017,
+          "week": 3,
+          "winner": "Jeff",
+          "score_hi": 64.08,
+          "score_lo": 58.13
+        },
+        "biggest": {
+          "value": 34.16,
+          "season": 2020,
+          "week": 2,
+          "winner": "Thomas",
+          "score_hi": 116.75,
+          "score_lo": 82.59
+        },
+        "highest": {
+          "value": 221.93,
+          "season": 2018,
+          "week": 4,
+          "winner": "Thomas",
+          "score_hi": 115.35,
+          "score_lo": 106.58
+        },
+        "lowest": {
+          "value": 121.34,
+          "season": 2019,
+          "week": 4,
+          "winner": "Thomas",
+          "score_hi": 77.69,
+          "score_lo": 43.65
+        }
+      },
+      "playoff_meetings": [
+        {
+          "season": 2022,
+          "round": "semifinal",
+          "winner": "Thomas",
+          "score_w": 92.59,
+          "score_l": 64.13,
+          "seed_w": 1,
+          "seed_l": 4
+        }
+      ],
+      "this_season": [
+        {
+          "week": 7,
+          "winner": "Thomas",
+          "score_w": 104.88,
+          "score_l": 85.92
+        }
+      ],
+      "seeds": {
+        "pair": {
+          "higher": 1,
+          "lower": 3,
+          "games": 2,
+          "higher_wins": 2,
+          "lower_wins": 0,
+          "last": [
+            {
+              "season": 2007,
+              "winner": "Dominic",
+              "seed": 1
+            },
+            {
+              "season": 2009,
+              "winner": "Brian Clark",
+              "seed": 1
+            }
+          ]
+        },
+        "round": {
+          "games": 24,
+          "higher_wins": 10
+        }
+      }
+    },
+    {
+      "round": "3rd_place",
+      "label": "Third-Place Game",
+      "a": {
+        "team": "This Is How We Do",
+        "manager": "Fadi",
+        "seed": 2,
+        "tape": {
+          "wins": 9,
+          "losses": 5,
+          "ties": 0,
+          "points_for": 1199.69,
+          "points_against": 1115.94,
+          "pf_rank": 1,
+          "teams": 12,
+          "average": 85.69,
+          "high": {
+            "week": 9,
+            "score": 115.69,
+            "opponent": "Thomas"
+          },
+          "low": {
+            "week": 3,
+            "score": 52.71,
+            "opponent": "Evan"
+          },
+          "last3": [
+            {
+              "week": 12,
+              "opponent": "Kevin O'Boyle",
+              "result": "L",
+              "score": 94.03,
+              "opp_score": 104.09
+            },
+            {
+              "week": 13,
+              "opponent": "Kevin Swanson",
+              "result": "W",
+              "score": 88.72,
+              "opp_score": 54.07
+            },
+            {
+              "week": 14,
+              "opponent": "Steve Swanson",
+              "result": "L",
+              "score": 88.44,
+              "opp_score": 93.48
+            }
+          ]
+        },
+        "resume": {
+          "seasons_managed": 25,
+          "first_season": 2001,
+          "appearances": 16,
+          "first_appearance": 2001,
+          "last_appearance": 2025,
+          "record": {
+            "wins": 12,
+            "losses": 17
+          },
+          "round_record": {
+            "round": "final",
+            "wins": 1,
+            "losses": 3
+          },
+          "titles": [
+            2024
+          ],
+          "finals_lost": [
+            {
+              "season": 2001,
+              "to": "Jamie"
+            },
+            {
+              "season": 2007,
+              "to": "Dominic"
+            },
+            {
+              "season": 2012,
+              "to": "Evan"
+            }
+          ],
+          "last_title": 2024,
+          "seasons_since_title": 1,
+          "best_game": {
+            "season": 2024,
+            "round": "semifinal",
+            "score": 119.39,
+            "opponent": "Eric"
+          },
+          "heartbreak": {
+            "season": 2015,
+            "round": "quarterfinal",
+            "margin": 0.71,
+            "score": 78.63,
+            "opp_score": 79.34,
+            "opponent": "Kevin O'Boyle"
+          }
+        },
+        "carriers": []
+      },
+      "b": {
+        "team": "Guntry Club",
+        "manager": "Eric",
+        "seed": 5,
+        "tape": {
+          "wins": 8,
+          "losses": 6,
+          "ties": 0,
+          "points_for": 1091.61,
+          "points_against": 1095.52,
+          "pf_rank": 9,
+          "teams": 12,
+          "average": 77.97,
+          "high": {
+            "week": 6,
+            "score": 99.94,
+            "opponent": "Kevin O'Boyle"
+          },
+          "low": {
+            "week": 11,
+            "score": 41.66,
+            "opponent": "Shawn"
+          },
+          "last3": [
+            {
+              "week": 12,
+              "opponent": "Thomas",
+              "result": "W",
+              "score": 95.03,
+              "opp_score": 78.81
+            },
+            {
+              "week": 13,
+              "opponent": "Steve Swanson",
+              "result": "W",
+              "score": 81.38,
+              "opp_score": 76.38
+            },
+            {
+              "week": 14,
+              "opponent": "Douglas",
+              "result": "W",
+              "score": 81.37,
+              "opp_score": 68.68
+            }
+          ]
+        },
+        "resume": {
+          "seasons_managed": 3,
+          "first_season": 2023,
+          "appearances": 2,
+          "first_appearance": 2024,
+          "last_appearance": 2025,
+          "record": {
+            "wins": 2,
+            "losses": 2
+          },
+          "round_record": {
+            "round": "final",
+            "wins": 0,
+            "losses": 0
+          },
+          "titles": [],
+          "finals_lost": [],
+          "last_title": null,
+          "seasons_since_title": null,
+          "best_game": {
+            "season": 2024,
+            "round": "3rd_place",
+            "score": 122.05,
+            "opponent": "Thomas"
+          },
+          "heartbreak": {
+            "season": 2025,
+            "round": "semifinal",
+            "margin": 1.11,
+            "score": 69.04,
+            "opp_score": 70.14999999999999,
+            "opponent": "Thomas"
+          }
+        },
+        "carriers": []
+      },
+      "series": {
+        "form_line": null,
+        "games": 4,
+        "first_season": 2023,
+        "record": {
+          "Fadi": 2,
+          "Eric": 2,
+          "ties": 0
+        },
+        "record_rs": {
+          "Fadi": 1,
+          "Eric": 2,
+          "ties": 0
+        },
+        "record_po": {
+          "Fadi": 1,
+          "Eric": 0,
+          "ties": 0
+        },
+        "playoff_meetings": 1,
+        "finals": [],
+        "streak": {
+          "manager": "Fadi",
+          "length": 2
+        },
+        "best_run": {
+          "manager": "Eric",
+          "length": 2,
+          "start": 2023,
+          "end": 2024
+        },
+        "max_lead": {
+          "manager": "Eric",
+          "lead": 2
+        },
+        "last": {
+          "season": 2025,
+          "week": 2,
+          "a": "Eric",
+          "b": "Fadi",
+          "score_a": 74.14,
+          "score_b": 83.72,
+          "winner": "Fadi",
+          "playoff": false
+        },
+        "closest": {
+          "value": 7.38,
+          "season": 2023,
+          "week": 11,
+          "winner": "Eric",
+          "score_hi": 76.14,
+          "score_lo": 68.76
+        },
+        "biggest": {
+          "value": 23.92,
+          "season": 2024,
+          "week": 16,
+          "winner": "Fadi",
+          "score_hi": 119.39,
+          "score_lo": 95.47
+        },
+        "highest": {
+          "value": 214.86,
+          "season": 2024,
+          "week": 16,
+          "winner": "Fadi",
+          "score_hi": 119.39,
+          "score_lo": 95.47
+        },
+        "lowest": {
+          "value": 144.9,
+          "season": 2023,
+          "week": 11,
+          "winner": "Eric",
+          "score_hi": 76.14,
+          "score_lo": 68.76
+        }
+      },
+      "playoff_meetings": [
+        {
+          "season": 2024,
+          "round": "semifinal",
+          "winner": "Fadi",
+          "score_w": 119.39,
+          "score_l": 95.47,
+          "seed_w": 6,
+          "seed_l": 1
+        }
+      ],
+      "this_season": [
+        {
+          "week": 2,
+          "winner": "Fadi",
+          "score_w": 83.72,
+          "score_l": 74.14
+        }
+      ],
+      "seeds": {
+        "pair": {
+          "higher": 2,
+          "lower": 5,
+          "games": 4,
+          "higher_wins": 2,
+          "lower_wins": 2,
+          "last": [
+            {
+              "season": 2012,
+              "winner": "Nick Blaettler",
+              "seed": 2
+            },
+            {
+              "season": 2014,
+              "winner": "Nick Blaettler",
+              "seed": 5
+            },
+            {
+              "season": 2016,
+              "winner": "Nick Blaettler",
+              "seed": 5
+            }
+          ]
+        },
+        "round": {
+          "games": 24,
+          "higher_wins": 11
+        }
+      }
+    }
+  ],
+  "byes": [],
+  "consolation": [
+    {
+      "team_a": "G\u2019day Bumblenuts",
+      "manager_a": "Shawn",
+      "team_b": "Mean Machine 22",
+      "manager_b": "Douglas",
+      "label": "7th_place",
+      "record": {
+        "Shawn": 8,
+        "Douglas": 4,
+        "ties": 0
+      },
+      "games": 12
+    }
+  ],
+  "bracket": [
+    {
+      "round": "quarterfinal",
+      "label": "Quarterfinal",
+      "week": 15,
+      "games": [
+        {
+          "seed_a": 4,
+          "team_a": "Bears",
+          "manager_a": "Steve Swanson",
+          "seed_b": 5,
+          "team_b": "Guntry Club",
+          "manager_b": "Eric",
+          "score_a": 47.37,
+          "score_b": 86.64,
+          "winner": "Eric"
+        },
+        {
+          "seed_a": 3,
+          "team_a": "Futball in the Groin",
+          "manager_a": "Jeff",
+          "seed_b": 6,
+          "team_b": "team old style",
+          "manager_b": "Brian Clark",
+          "score_a": 98.3,
+          "score_b": 83.6,
+          "winner": "Jeff"
+        }
+      ]
+    },
+    {
+      "round": "semifinal",
+      "label": "Semifinal",
+      "week": 16,
+      "games": [
+        {
+          "seed_a": 1,
+          "team_a": "Fuzzy Bears",
+          "manager_a": "Thomas",
+          "seed_b": 5,
+          "team_b": "Guntry Club",
+          "manager_b": "Eric",
+          "score_a": 70.15,
+          "score_b": 69.04,
+          "winner": "Thomas"
+        },
+        {
+          "seed_a": 2,
+          "team_a": "This Is How We Do",
+          "manager_a": "Fadi",
+          "seed_b": 3,
+          "team_b": "Futball in the Groin",
+          "manager_b": "Jeff",
+          "score_a": 74.69,
+          "score_b": 111.05,
+          "winner": "Jeff"
+        }
+      ]
+    },
+    {
+      "round": "final",
+      "label": "Championship",
+      "week": 17,
+      "games": [
+        {
+          "seed_a": 1,
+          "team_a": "Fuzzy Bears",
+          "manager_a": "Thomas",
+          "seed_b": 3,
+          "team_b": "Futball in the Groin",
+          "manager_b": "Jeff",
+          "score_a": null,
+          "score_b": null,
+          "winner": null
+        }
+      ]
+    }
+  ],
+  "field": [
+    {
+      "seed": 1,
+      "team": "Fuzzy Bears",
+      "manager": "Thomas",
+      "titles": [
+        2014
+      ],
+      "finals_lost": [
+        {
+          "season": 2004,
+          "to": "Jamie"
+        },
+        {
+          "season": 2022,
+          "to": "Bryan Kearney"
+        }
+      ],
+      "last_title": 2014,
+      "seasons_since_title": 11,
+      "seasons_managed": 23,
+      "appearances": 13,
+      "record": {
+        "wins": 14,
+        "losses": 14
+      }
+    },
+    {
+      "seed": 2,
+      "team": "This Is How We Do",
+      "manager": "Fadi",
+      "titles": [
+        2024
+      ],
+      "finals_lost": [
+        {
+          "season": 2001,
+          "to": "Jamie"
+        },
+        {
+          "season": 2007,
+          "to": "Dominic"
+        },
+        {
+          "season": 2012,
+          "to": "Evan"
+        }
+      ],
+      "last_title": 2024,
+      "seasons_since_title": 1,
+      "seasons_managed": 25,
+      "appearances": 16,
+      "record": {
+        "wins": 12,
+        "losses": 17
+      }
+    },
+    {
+      "seed": 3,
+      "team": "Futball in the Groin",
+      "manager": "Jeff",
+      "titles": [],
+      "finals_lost": [],
+      "last_title": null,
+      "seasons_since_title": null,
+      "seasons_managed": 9,
+      "appearances": 3,
+      "record": {
+        "wins": 4,
+        "losses": 3
+      }
+    },
+    {
+      "seed": 5,
+      "team": "Guntry Club",
+      "manager": "Eric",
+      "titles": [],
+      "finals_lost": [],
+      "last_title": null,
+      "seasons_since_title": null,
+      "seasons_managed": 3,
+      "appearances": 2,
+      "record": {
+        "wins": 2,
+        "losses": 2
+      }
+    }
+  ],
+  "champion_seeds": {
+    "titles_by_seed": {
+      "1": 2,
+      "2": 3,
+      "3": 3,
+      "4": 4,
+      "5": 2,
+      "6": 5,
+      "7": 3,
+      "8": 2
+    },
+    "seasons": 24,
+    "lowest_champion": {
+      "season": 2019,
+      "seed": 8,
+      "manager": "Steve Swanson"
+    },
+    "bye_era": {
+      "first": 2021,
+      "seasons": 4,
+      "champions": [
+        {
+          "season": 2021,
+          "seed": 4,
+          "manager": "Dominic"
+        },
+        {
+          "season": 2022,
+          "seed": 2,
+          "manager": "Bryan Kearney"
+        },
+        {
+          "season": 2023,
+          "seed": 4,
+          "manager": "Dominic"
+        },
+        {
+          "season": 2024,
+          "seed": 6,
+          "manager": "Fadi"
+        }
+      ]
+    }
+  },
+  "archive": {
+    "highest": {
+      "season": 2011,
+      "round": "quarterfinal",
+      "manager": "Dominic",
+      "score": 139.89,
+      "opponent": "Fadi",
+      "opp_score": 56.62
+    },
+    "lowest": {
+      "season": 2002,
+      "round": "semifinal",
+      "manager": "Dale",
+      "score": 28.38,
+      "opponent": "Brian Clark",
+      "opp_score": 52.94
+    },
+    "closest": {
+      "season": 2008,
+      "round": "quarterfinal",
+      "winner": "Evan",
+      "loser": "Kevin Swanson",
+      "margin": 0.02,
+      "seed_w": 8,
+      "seed_l": 1,
+      "score_w": 94.4,
+      "score_l": 94.38
+    },
+    "blowout": {
+      "season": 2011,
+      "round": "quarterfinal",
+      "winner": "Dominic",
+      "loser": "Fadi",
+      "margin": 83.27,
+      "seed_w": 5,
+      "seed_l": 4,
+      "score_w": 139.89,
+      "score_l": 56.62
+    },
+    "upset": {
+      "season": 2020,
+      "round": "quarterfinal",
+      "winner": "Steve Swanson",
+      "loser": "Shawn",
+      "margin": 7.9,
+      "seed_w": 8,
+      "seed_l": 1,
+      "score_w": 74.7,
+      "score_l": 66.8
+    },
+    "closest_final": {
+      "season": 2024,
+      "round": "final",
+      "winner": "Fadi",
+      "loser": "Evan",
+      "margin": 0.12,
+      "seed_w": 6,
+      "seed_l": 2,
+      "score_w": 98.86,
+      "score_l": 98.74
+    },
+    "highest_final": {
+      "season": 2018,
+      "round": "final",
+      "winner": "Brian Clark",
+      "loser": "Nick Blaettler",
+      "margin": 36.13,
+      "seed_w": 5,
+      "seed_l": 2,
+      "score_w": 120.94,
+      "score_l": 84.81
+    }
+  },
+  "cards": [],
+  "week_in_history": {
+    "best": [],
+    "worst": null,
+    "best_losing": null
+  },
+  "career": {},
+  "milestone_watch": [],
+  "test": true
+}

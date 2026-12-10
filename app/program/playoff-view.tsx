@@ -1,5 +1,5 @@
 import {
-  ProgramIssue, PlayoffSpread, PlayoffTeam, PlayoffResume, PlayoffGameRef,
+  ProgramIssue, PlayoffSpread, PlayoffTeam, PlayoffResume, PlayoffGameRef, PlayoffBracketRound,
   site, slugify, managerIconPath, managerIconSmPath,
 } from "@/lib/data";
 import { shortName } from "@/lib/program-names";
@@ -37,9 +37,7 @@ function initials(name: string): string {
   return name.split(" ").map((w) => w[0]).slice(0, 2).join("");
 }
 
-function Bracket({ issue }: { issue: ProgramIssue }) {
-  const rounds = issue.bracket ?? [];
-  const byes = issue.byes ?? [];
+export function Bracket({ rounds, byes = [] }: { rounds: PlayoffBracketRound[]; byes?: PlayoffTeam[] }) {
   return (
     <div className="po-bracket">
       {rounds.map((r) => (
@@ -320,7 +318,7 @@ export function PlayoffView({ issue }: { issue: ProgramIssue }) {
       )}
 
       <h2>The Bracket</h2>
-      <Bracket issue={issue} />
+      <Bracket rounds={issue.bracket ?? []} byes={issue.byes ?? []} />
 
       {(issue.games ?? []).map((g) => <Spread issue={issue} g={g} key={noteKey(g.a.manager, g.b.manager)} />)}
 

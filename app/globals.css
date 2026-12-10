@@ -1074,3 +1074,11 @@ a.atl-now-card:hover { border-color: var(--atl-brass); text-decoration: none; tr
 .po-bar { height: 8px; background: var(--border); border-radius: 3px; overflow: hidden; }
 .po-bar > span { display: block; height: 100%; background: linear-gradient(to right, var(--gold-dim), var(--gold)); }
 .po-consolation { max-width: 520px; margin: 2.4rem auto 0; text-align: center; color: var(--muted); font-size: var(--step--1); line-height: 2; }
+/* Playoff recap: the loser's side dims, the final score is the exhibit. */
+.po-side.lost { opacity: 0.62; }
+.po-final { font-family: var(--display); font-size: var(--step-2); color: var(--bone); letter-spacing: 2px; font-variant-numeric: tabular-nums; margin-top: 0.3rem; }
+.po-outcome { text-align: center; color: var(--text); margin: 1rem auto 0; font-size: 1.05rem; }
+.po-outcome.champion { color: var(--gold-bright); font-weight: 600; font-size: var(--step-1); }
+.po-upset { color: var(--gold-bright); }
+.po-facts { max-width: 560px; margin-left: auto; margin-right: auto; }
+.recap-lines.center { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }

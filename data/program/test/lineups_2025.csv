@@ -1,0 +1,129 @@
+week,team_id,team_name,player_id,player_name,position,slot,points,projected,nfl_team,opponent
+15,2,Bears,32696,Jordan Love,QB,QB,8.97,12.93,GB,@ DEN
+15,7,Guntry Club,40900,Caleb Williams,QB,QB,17.49,12.51,CHI,vs CLE
+15,2,Bears,33394,Jaylen Waddle,WR,WR,2.3,8.76,DEN,vs GB
+15,7,Guntry Club,31896,DK Metcalf,WR,WR,10.25,8.58,PIT,vs MIA
+15,2,Bears,28534,Stefon Diggs,WR,WR,2.8,9.23,WAS,@ NYG
+15,7,Guntry Club,31883,A.J. Brown,WR,WR,9.05,8.45,NE,vs BUF
+15,2,Bears,31905,David Montgomery,RB,RB,7.6,5.75,HOU,vs ARI
+15,7,Guntry Club,41791,Ashton Jeanty,RB,RB,4.1,9.47,LV,@ PHI
+15,2,Bears,30121,Christian McCaffrey,RB,RB,10.85,14.57,SF,vs TEN
+15,7,Guntry Club,33423,Javonte Williams,RB,RB,10.55,10.04,DAL,vs MIN
+15,2,Bears,41001,AJ Barner,TE,TE,2.85,4.82,SEA,vs IND
+15,7,Guntry Club,41003,Theo Johnson,TE,TE,5.1,5.44,NYG,vs WAS
+15,2,Bears,40211,Andrei Iosivas,WR,W/R/T,0.0,4.49,CIN,vs BAL
+15,7,Guntry Club,41972,Devin Neal,RB,W/R/T,8.1,6.28,WAS,@ NYG
+15,2,Bears,33781,Riley Patterson,K,K,5.0,7.77,BAL,@ CIN
+15,7,Guntry Club,34344,Cameron Dicker,K,K,12.0,7.97,LAC,@ KC
+15,2,Bears,,Texans,DEF,DEF,7.0,8.21,HOU,vs ARI
+15,7,Guntry Club,,Jaguars,DEF,DEF,10.0,8.26,JAX,vs NYJ
+15,2,Bears,26699,Keenan Allen,WR,BN,4.3,5.52,SF,vs TEN
+15,7,Guntry Club,40883,Brian Thomas Jr.,WR,BN,11.55,7.65,JAX,vs NYJ
+15,2,Bears,32703,Tee Higgins,WR,BN,0.0,0.0,CIN,vs BAL
+15,7,Guntry Club,34104,Khalil Shakir,WR,BN,5.75,6.59,BUF,@ NE
+15,2,Bears,34357,Bam Knight,RB,BN,-0.1,3.6,ARI,@ HOU
+15,7,Guntry Club,40126,Josh Downs,WR,BN,8.15,4.9,KC,vs LAC
+15,2,Bears,40893,Marvin Harrison Jr.,WR,BN,0.0,0.0,HOU,vs ARI
+15,7,Guntry Club,33514,Chuba Hubbard,RB,BN,2.4,6.09,CAR,@ NO
+15,2,Bears,29269,Hunter Henry,TE,BN,1.4,5.39,NE,vs BUF
+15,7,Guntry Club,,Commanders,DEF,BN,3.0,5.32,WAS,@ NYG
+15,2,Bears,42030,Tez Johnson,WR,BN,0.0,0.95,TB,vs ATL
+15,7,Guntry Club,,Patriots,DEF,BN,-2.0,4.31,NE,vs BUF
+15,2,Bears,30161,Joe Mixon,RB,IR,0.0,0.0,HOU,vs IND
+15,7,Guntry Club,,,,IR,,,,
+15,3,Futball in the Groin,32723,Jalen Hurts,QB,QB,23.45,15.46,PHI,vs LV
+15,10,team old style,32671,Joe Burrow,QB,QB,0.75,17.06,CIN,vs BAL
+15,3,Futball in the Groin,40121,Michael Wilson,WR,WR,11.2,7.84,ARI,@ HOU
+15,10,team old style,40041,Jaxon Smith-Njigba,WR,WR,9.15,12.74,SEA,vs IND
+15,3,Futball in the Groin,33966,Chris Olave,WR,WR,13.25,8.99,NO,vs CAR
+15,10,team old style,32692,Justin Jefferson,WR,WR,2.1,9.15,MIN,@ DAL
+15,3,Futball in the Groin,34120,Kyren Williams,RB,RB,16.9,10.76,LAR,vs DET
+15,10,team old style,33413,Travis Etienne Jr.,RB,RB,24.75,9.54,NO,vs CAR
+15,3,Futball in the Groin,40059,Jahmyr Gibbs,RB,RB,4.9,13.13,DET,@ LAR
+15,10,team old style,40993,Bucky Irving,RB,RB,4.05,10.54,TB,vs ATL
+15,3,Futball in the Groin,30259,George Kittle,TE,TE,14.4,7.85,SF,vs TEN
+15,10,team old style,33113,Juwan Johnson,TE,TE,3.5,5.71,NO,vs CAR
+15,3,Futball in the Groin,31906,Devin Singletary,RB,W/R/T,1.2,5.54,NYG,vs WAS
+15,10,team old style,32705,D'Andre Swift,RB,W/R/T,17.3,7.7,CHI,vs CLE
+15,3,Futball in the Groin,41062,Cam Little,K,K,12.0,9.5,JAX,vs NYJ
+15,10,team old style,28188,Chris Boswell,K,K,4.0,8.92,PIT,vs MIA
+15,3,Futball in the Groin,,Cowboys,DEF,DEF,1.0,7.15,DAL,vs MIN
+15,10,team old style,,Bears,DEF,DEF,18.0,7.32,CHI,vs CLE
+15,3,Futball in the Groin,30994,DJ Moore,WR,BN,17.45,6.16,BUF,@ NE
+15,10,team old style,30123,Patrick Mahomes,QB,BN,8.53,0.0,KC,vs LAC
+15,3,Futball in the Groin,40048,Dalton Kincaid,TE,BN,3.2,5.35,BUF,@ NE
+15,10,team old style,41951,Oronde Gadsden,TE,BN,5.05,4.58,LAC,@ KC
+15,3,Futball in the Groin,40224,Kayshon Boutte,WR,BN,2.0,4.74,HOU,vs ARI
+15,10,team old style,32704,Michael Pittman Jr.,WR,BN,2.8,6.05,PIT,vs MIA
+15,3,Futball in the Groin,30996,Calvin Ridley,WR,BN,0.0,0.0,TEN,@ SF
+15,10,team old style,34047,Rachaad White,RB,BN,1.8,4.23,WAS,@ NYG
+15,3,Futball in the Groin,34218,Brock Purdy,QB,BN,24.1,15.78,SF,vs TEN
+15,10,team old style,31019,Dallas Goedert,TE,BN,18.5,5.33,PHI,vs LV
+15,3,Futball in the Groin,41010,Jaylen Wright,RB,BN,1.05,2.25,MIA,@ PIT
+15,10,team old style,,Colts,DEF,BN,2.0,4.51,IND,@ SEA
+15,3,Futball in the Groin,33965,Garrett Wilson,WR,IR,0.0,0.0,NYJ,@ JAX
+15,10,team old style,27535,Mike Evans,WR,IR,9.6,5.1,SF,vs TEN
+15,5,Goood Times,40881,Drake Maye,QB,QB,15.25,15.11,NE,vs BUF
+15,6,Guinness,41810,Jaxson Dart,QB,QB,18.07,14.99,NYG,vs WAS
+15,5,Goood Times,41804,Emeka Egbuka,WR,WR,5.2,8.0,TB,vs ATL
+15,6,Guinness,34007,George Pickens,WR,WR,3.15,10.73,DAL,vs MIN
+15,5,Goood Times,31868,Deebo Samuel Sr.,WR,WR,3.65,8.51,SF,vs TEN
+15,6,Guinness,33500,Amon-Ra St. Brown,WR,WR,26.7,13.54,DET,@ LAR
+15,5,Goood Times,42025,Kyle Monangai,RB,RB,1.65,5.24,CHI,vs CLE
+15,6,Guinness,40196,Chase Brown,RB,RB,8.0,9.82,CIN,vs BAL
+15,5,Goood Times,41845,RJ Harvey,RB,RB,7.25,9.62,DEN,vs GB
+15,6,Guinness,33100,Rico Dowdle,RB,RB,9.2,6.25,PIT,vs MIA
+15,5,Goood Times,34010,Trey McBride,TE,TE,24.7,8.89,ARI,@ HOU
+15,6,Guinness,40078,Brenton Strange,TE,TE,1.8,6.03,JAX,vs NYJ
+15,5,Goood Times,40892,Ricky Pearsall,WR,W/R/T,7.8,6.65,SF,vs TEN
+15,6,Guinness,33477,Nico Collins,WR,W/R/T,17.75,10.08,HOU,vs ARI
+15,5,Goood Times,41988,Tyler Loop,K,K,6.0,9.01,BAL,@ CIN
+15,6,Guinness,30346,Harrison Butker,K,K,8.0,8.98,KC,vs LAC
+15,5,Goood Times,,Panthers,DEF,DEF,6.0,6.47,CAR,@ NO
+15,6,Guinness,,Browns,DEF,DEF,2.0,5.69,CLE,@ CHI
+15,5,Goood Times,40901,Rome Odunze,WR,BN,0.0,4.06,CHI,vs CLE
+15,6,Guinness,41052,Kimani Vidal,RB,BN,2.9,4.2,LAC,@ KC
+15,5,Goood Times,41900,Bhayshul Tuten,RB,BN,7.65,4.44,JAX,vs NYJ
+15,6,Guinness,34085,Jake Ferguson,TE,BN,1.8,6.41,DAL,vs MIN
+15,5,Goood Times,29369,Dak Prescott,QB,BN,5.98,17.32,DAL,vs MIN
+15,6,Guinness,40039,Zay Flowers,WR,BN,10.9,9.43,BAL,@ CIN
+15,5,Goood Times,41881,Kaleb Johnson,RB,BN,0.2,2.42,GB,@ DEN
+15,6,Guinness,40896,Jayden Daniels,QB,BN,0.0,0.0,WAS,@ NYG
+15,5,Goood Times,40958,Trey Benson,RB,BN,0.0,0.0,ARI,@ HOU
+15,6,Guinness,31838,Daniel Jones,QB,BN,0.0,0.0,ATL,@ TB
+15,5,Goood Times,41824,Luther Burden III,WR,BN,7.2,3.77,CHI,vs CLE
+15,6,Guinness,,,,BN,,,,
+15,5,Goood Times,40899,Malik Nabers,WR,IR,0.0,0.0,NYG,vs WAS
+15,6,Guinness,,,,IR,,,,
+15,8,Mean Machine 22,31002,Lamar Jackson,QB,QB,14.3,17.2,BAL,@ CIN
+15,9,miniDITKAS,32676,Justin Herbert,QB,QB,8.2,13.19,LAC,@ KC
+15,8,Mean Machine 22,41819,Jayden Higgins,WR,WR,0.7,6.73,HOU,vs ARI
+15,9,miniDITKAS,40168,Puka Nacua,WR,WR,13.95,13.57,LAR,vs DET
+15,8,Mean Machine 22,40051,Quentin Johnston,WR,WR,0.0,0.0,LAC,@ KC
+15,9,miniDITKAS,32685,Jerry Jeudy,WR,WR,2.1,5.98,CLE,@ CHI
+15,8,Mean Machine 22,40055,Bijan Robinson,RB,RB,16.75,12.22,ATL,@ TB
+15,9,miniDITKAS,32711,Jonathan Taylor,RB,RB,6.55,10.92,IND,@ SEA
+15,8,Mean Machine 22,34019,James Cook III,RB,RB,24.55,9.95,BUF,@ NE
+15,9,miniDITKAS,33508,Rhamondre Stevenson,RB,RB,5.35,5.76,NE,vs BUF
+15,8,Mean Machine 22,41799,Tyler Warren,TE,TE,2.45,5.59,IND,@ SEA
+15,9,miniDITKAS,31840,T.J. Hockenson,TE,TE,5.3,4.74,MIN,@ DAL
+15,8,Mean Machine 22,41795,Colston Loveland,TE,W/R/T,5.05,4.0,CHI,vs CLE
+15,9,miniDITKAS,30295,Aaron Jones Sr.,RB,W/R/T,4.75,6.71,MIN,@ DAL
+15,8,Mean Machine 22,40819,Brandon Aubrey,K,K,16.3,9.99,DAL,vs MIN
+15,9,miniDITKAS,40835,Jake Bates,K,K,11.0,8.74,DET,@ LAR
+15,8,Mean Machine 22,,Broncos,DEF,DEF,7.0,5.59,DEN,vs GB
+15,9,miniDITKAS,,Steelers,DEF,DEF,7.0,6.71,PIT,vs MIA
+15,8,Mean Machine 22,41902,Woody Marks,RB,BN,8.4,8.55,HOU,vs ARI
+15,9,miniDITKAS,31005,Nick Chubb,RB,BN,0.0,0.0,,vs ARI
+15,8,Mean Machine 22,41823,TreVeyon Henderson,RB,BN,21.05,8.32,NE,vs BUF
+15,9,miniDITKAS,30971,Baker Mayfield,QB,BN,17.59,15.43,TB,vs ATL
+15,8,Mean Machine 22,40911,Keon Coleman,WR,BN,0.0,2.82,BUF,@ NE
+15,9,miniDITKAS,32231,Jakobi Meyers,WR,BN,6.05,5.57,JAX,vs NYJ
+15,8,Mean Machine 22,40877,Xavier Worthy,WR,BN,2.75,6.86,KC,vs LAC
+15,9,miniDITKAS,32003,Darius Slayton,WR,BN,4.65,6.65,,@ SEA
+15,8,Mean Machine 22,34107,Tyler Allgeier,RB,BN,0.9,4.67,ARI,@ HOU
+15,9,miniDITKAS,30197,Chris Godwin Jr.,WR,BN,11.0,6.83,TB,vs ATL
+15,8,Mean Machine 22,,Bills,DEF,BN,4.0,5.63,BUF,@ NE
+15,9,miniDITKAS,33537,Evan McPherson,K,BN,0.0,8.82,CIN,vs BAL
+15,8,Mean Machine 22,32695,Brandon Aiyuk,WR,IR,0.0,0.0,WAS,@ NYG
+15,9,miniDITKAS,,,,IR,,,,

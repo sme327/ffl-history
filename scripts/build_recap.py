@@ -24,7 +24,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from build_program import CURRENT_SEASON, current_results, load_history, load_manager_map, read_csv
+from build_program import (CURRENT_SEASON, FIRST_PLAYOFF_WEEK, current_results, load_history, load_manager_map,
+                           read_csv)
 from photos import headshot, sleeper_id_for, team_logo
 from recap_engine import series_update, week_awards
 
@@ -47,14 +48,36 @@ def ordinal(n: int) -> str:
     return f"{n}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th') }"
 
 
-def build_week(week: int) -> dict:
-    divisions = read_csv("divisions_2026.csv")
-    team_mgr = {r["team_name"]: r["manager"] for r in divisions}
-    team_div = {r["team_name"]: r["division"] for r in divisions}
+def _rows(name: str, season: int) -> list[dict]:
+    """This season's fetched lineups/results: data/ for 2026, data/program/test/ for a test season."""
+    if season == CURRENT_SEASON:
+        return read_csv(f"{name}_{season}.csv")
+    import csv
+    with open(DATA / "program" / "test" / f"{name}_{season}.csv", newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def build_week(week: int, season: int = SEASON) -> dict:
+    results = [r for r in _rows("results", season) if int(r["week"]) == week]
+    if not results:
+        raise SystemExit(f"recap: no results for week {week} — run scripts/fetch_week_lineups.py --week {week}")
+    team2mgr = load_manager_map()
+    if season == CURRENT_SEASON:
+        divisions = read_csv("divisions_2026.csv")
+        team_mgr = {r["team_name"]: r["manager"] for r in divisions}
+        team_div = {r["team_name"]: r["division"] for r in divisions}
+        for team, mgr in team_mgr.items():
+            team2mgr[(str(season), team)] = mgr
+    else:  # a test season: no divisions
+        teams = {t for (s_, t) in team2mgr if s_ == str(season)}  # the whole season, byes included
+        team_mgr = {t: team2mgr[(str(season), t)] for t in teams}
+        team_div = {t: "" for t in teams}
     managers = set(team_mgr.values())
+    if week >= FIRST_PLAYOFF_WEEK:
+        return build_playoff_week(week, season, results, team_mgr, team2mgr)
 
     by_mgr = defaultdict(list)
-    for r in read_csv("lineups_2026.csv"):
+    for r in _rows("lineups", season):
         if int(r["week"]) != week:
             continue
         by_mgr[team_mgr[r["team_name"]]].append({
@@ -67,9 +90,6 @@ def build_week(week: int) -> dict:
             "nfl_team": r.get("nfl_team", ""),
             "opponent": r.get("opponent", ""),
         })
-    results = [r for r in read_csv("results_2026.csv") if int(r["week"]) == week]
-    if not results:
-        raise SystemExit(f"recap: no results for week {week} — run scripts/fetch_week_lineups.py --week {week}")
     games, seen = [], set()
     for r in results:
         a, b = team_mgr[r["team_name"]], team_mgr[r["opponent"]]
@@ -92,9 +112,6 @@ def build_week(week: int) -> dict:
             raise SystemExit(f"recap week {week}: {k} lineup sums to {t['actual']} but Yahoo says {official[k]}")
 
     # Lifetime series before and after — the same games the Week N+1 preview counts
-    team2mgr = load_manager_map()
-    for team, mgr in team_mgr.items():
-        team2mgr[(str(SEASON), team)] = mgr
     history = load_history(team2mgr, managers, before_week=week)
     for g in res["games"]:
         prior = [{"season": x["season"], "week": x["week"], "winner": x["winner"]}
@@ -103,7 +120,7 @@ def build_week(week: int) -> dict:
 
     # Standings through this week, with divisions
     table = defaultdict(lambda: {"wins": 0, "losses": 0, "ties": 0, "points_for": 0.0})
-    for r in current_results(week + 1):
+    for r in current_results(min(week + 1, FIRST_PLAYOFF_WEEK)):  # regular season only
         s = table[team_mgr[r["team_name"]]]
         s[{"Win": "wins", "Loss": "losses", "Tie": "ties"}[r["result"]]] += 1
         s["points_for"] = round(s["points_for"] + float(r["team_score"]), 2)
@@ -142,6 +159,162 @@ def build_week(week: int) -> dict:
     }
 
 
+def _photo(row: dict) -> None:
+    if row["position"] == "DEF":
+        row["photo"] = team_logo(row.get("nfl_team"))
+    else:
+        row["photo"] = headshot(sleeper_id_for(row.get("id", ""), row["name"], row.get("nfl_team", "")))
+
+
+NEXT_ROUND = {"quarterfinal": "the semifinals", "semifinal": "the championship"}
+
+
+def build_playoff_week(week: int, season: int, results: list[dict], team_mgr: dict, team2mgr: dict) -> dict:
+    """A playoff week (commissioner, 2026-12-10): the championship bracket in depth,
+    consolation games one line each. Awards, players and lineups-in-hindsight cover
+    the championship bracket only; consolation games move no series."""
+    from build_playoff_program import (ROUND_LABEL, all_champ_games, bracket_rows, playoff_archive,
+                                       playoff_resume)
+    rows = bracket_rows(season)
+    seed_of, round_of, label_of = {}, {}, {}
+    for r in rows:
+        if r["game_type"] == "bye":
+            continue
+        a, b = team_mgr.get(r["team_1"].strip()), team_mgr.get(r["team_2"].strip())
+        if int(r["week"]) == week and a and b:
+            key = frozenset((a, b))
+            round_of[key] = r["game_type"] if r["bracket"] == "championship" else None
+            label_of[key] = r["game_type"]
+            seed_of[(key, a)], seed_of[(key, b)] = int(r["seed_1"]), int(r["seed_2"])
+
+    score = {team_mgr[r["team_name"]]: float(r["score"]) for r in results}
+    all_games, seen = [], set()
+    for r in results:
+        a, b = team_mgr[r["team_name"]], team_mgr[r["opponent"]]
+        if frozenset((a, b)) not in seen:
+            seen.add(frozenset((a, b)))
+            all_games.append((a, b))
+    champ_games = [g for g in all_games if round_of.get(frozenset(g))]
+    if not champ_games:
+        raise SystemExit(f"recap week {week}: no championship-bracket games — is the bracket file filled in?")
+    champ_mgrs = {m for g in champ_games for m in g}
+
+    by_mgr = defaultdict(list)
+    for r in _rows("lineups", season):
+        if int(r["week"]) != week or team_mgr[r["team_name"]] not in champ_mgrs:
+            continue
+        by_mgr[team_mgr[r["team_name"]]].append({
+            "name": r["player_name"] or None,
+            "positions": [p for p in r["position"].split("/") if p],
+            "slot": r["slot"],
+            "points": float(r["points"]) if r["points"] else 0.0,
+            "projected": float(r["projected"]) if r["projected"] else None,
+            "id": r["player_id"], "nfl_team": r.get("nfl_team", ""), "opponent": r.get("opponent", ""),
+        })
+    res = week_awards([{"key": k, "players": v} for k, v in by_mgr.items()], champ_games, CONFIG)
+    for row in [r for rows_ in res["players_of_week"].values() for r in rows_] + \
+               [r for rows_ in res["bench_best"].values() for r in rows_] + res["dud"]:
+        _photo(row)
+    for k, t in res["teams"].items():
+        if abs(t["actual"] - score[k]) > 0.011:
+            raise SystemExit(f"recap week {week}: {k} lineup sums to {t['actual']} but Yahoo says {score[k]}")
+
+    as_of = (season, week)
+    history = [g for g in load_history(team2mgr, set(team2mgr.values()),
+                                       before_week=week if season == CURRENT_SEASON else None)
+               if (g["season"], g["week"]) < as_of]
+    for g in res["games"]:
+        prior = [{"season": x["season"], "week": x["week"], "winner": x["winner"]}
+                 for x in history if {x["a"], x["b"]} == {g["a"], g["b"]}]
+        g["series"] = series_update(prior, g["a"], g["b"], g["winner"])
+
+    # This week's championship games joined to the all-time bracket, for résumés and records
+    before = all_champ_games(team2mgr, as_of)
+    now = []
+    for a, b in champ_games:
+        key = frozenset((a, b))
+        sa, sb = score[a], score[b]
+        win = a if sa > sb else b
+        now.append({"season": season, "week": week, "round": round_of[key], "a": a, "b": b,
+                    "seed_a": seed_of[(key, a)], "seed_b": seed_of[(key, b)], "score_a": sa, "score_b": sb,
+                    "winner": win, "loser": b if win == a else a,
+                    "seed_w": seed_of[(key, win)], "seed_l": seed_of[(key, b if win == a else a)],
+                    "margin": round(abs(sa - sb), 2)})
+    after = before + now
+
+    pgames = []
+    for g in now:
+        rt = g["round"]
+        res_w = playoff_resume(g["winner"], after, rt, team2mgr, season)
+        res_l = playoff_resume(g["loser"], after, rt, team2mgr, season)
+        prev_w = playoff_resume(g["winner"], before, rt, team2mgr, season)
+        entry = {
+            "a": g["a"], "b": g["b"], "round": rt, "label": ROUND_LABEL.get(rt, rt),
+            "winner": g["winner"], "loser": g["loser"], "seed_w": g["seed_w"], "seed_l": g["seed_l"],
+            "upset": g["seed_w"] > g["seed_l"],
+            "next": NEXT_ROUND.get(rt),
+            "winner_round_record": res_w["round_record"], "loser_round_record": res_l["round_record"],
+            "winner_playoff_record": res_w["record"], "loser_playoff_record": res_l["record"],
+        }
+        if rt == "final":
+            entry["title"] = {"titles": res_w["titles"], "previous_title": prev_w["last_title"],
+                              "seasons_managed": res_w["seasons_managed"],
+                              "loser_finals_lost": len(res_l["finals_lost"])}
+        pgames.append(entry)
+
+    # Where this week's championship scores rank among every playoff game before it
+    sides = [x for g in before for x in (g["score_a"], g["score_b"])]
+    margins = [g["margin"] for g in before]
+    records = []
+    hi = max(now, key=lambda g: max(g["score_a"], g["score_b"]))
+    hs = max(hi["score_a"], hi["score_b"])
+    records.append({"kind": "playoff_high", "team": hi["a"] if hi["score_a"] == hs else hi["b"], "value": hs,
+                    "rank": 1 + sum(x > hs for x in sides), "of": len(sides) + 2 * len(now)})
+    lo = min(now, key=lambda g: min(g["score_a"], g["score_b"]))
+    ls = min(lo["score_a"], lo["score_b"])
+    records.append({"kind": "playoff_low", "team": lo["a"] if lo["score_a"] == ls else lo["b"], "value": ls,
+                    "rank": 1 + sum(x < ls for x in sides), "of": len(sides) + 2 * len(now)})
+    for g in now:
+        records.append({"kind": "playoff_margin", "team": g["winner"], "loser": g["loser"], "value": g["margin"],
+                        "closest_rank": 1 + sum(m < g["margin"] for m in margins),
+                        "biggest_rank": 1 + sum(m > g["margin"] for m in margins), "of": len(margins) + len(now)})
+
+    # The bracket as it stands after this week
+    rounds = []
+    for gt in ("quarterfinal", "semifinal", "final"):
+        rr = [r for r in rows if r["bracket"] == "championship" and r["game_type"] == gt]
+        wk = int(rr[0]["week"]) if rr else None
+        entries = []
+        for r in rr if wk is not None and wk <= week + 1 else []:
+            a, b = team_mgr.get(r["team_1"].strip()), team_mgr.get(r["team_2"].strip())
+            played = wk <= week
+            sa = score.get(a) if wk == week else (float(r["score_1"]) if played and r["score_1"] else None)
+            sb = score.get(b) if wk == week else (float(r["score_2"]) if played and r["score_2"] else None)
+            entries.append({"seed_a": int(r["seed_1"]), "team_a": r["team_1"].strip(), "manager_a": a,
+                            "seed_b": int(r["seed_2"]), "team_b": r["team_2"].strip(), "manager_b": b,
+                            "score_a": sa if played else None, "score_b": sb if played else None,
+                            "winner": (a if sa > sb else b) if played and sa is not None and sb is not None else None})
+        rounds.append({"round": gt, "label": ROUND_LABEL[gt], "week": wk, "games": entries})
+
+    consolation = []
+    for a, b in all_games:
+        if round_of.get(frozenset((a, b))):
+            continue
+        consolation.append({"a": a, "b": b, "score_a": score[a], "score_b": score[b],
+                            "winner": a if score[a] > score[b] else b if score[b] > score[a] else None,
+                            "label": label_of.get(frozenset((a, b)), "")})
+
+    mgr_team = {m: t for t, m in team_mgr.items()}
+    return {
+        "season": season, "week": week, "kind": "playoff",
+        "round": round_of[frozenset(champ_games[0])], "round_label": ROUND_LABEL.get(round_of[frozenset(champ_games[0])]),
+        "managers": {k: {"name": k, "team": mgr_team[k], "division": ""} for k in score},
+        "standings": [], "records": [],
+        "playoff": {"games": pgames, "consolation": consolation, "bracket": rounds, "records": records},
+        **res,
+    }
+
+
 def brief(recap: dict) -> str:
     M = recap["managers"]
     n = lambda k: f"{k} ({M[k]['team']})"
@@ -174,18 +347,38 @@ def brief(recap: dict) -> str:
         lines.append(f"- best bench {pos}: " + "; ".join(f"{r['name']} {r['points']} for {n(r['team'])}" for r in rows))
     lines.append("- dud: " + "; ".join(f"{r['name']} {r['points']} vs proj {r['projected']} for {n(r['team'])}" for r in recap["dud"]))
     lines += ["", "## Records"] + [f"- {r}" for r in recap["records"]]
-    lines += ["", "## Standings"] + [f"- {n(s['manager'])} [{s['division']}]: {s['wins']}-{s['losses']}, PF {s['points_for']}" for s in recap["standings"]]
+    if recap.get("kind") == "playoff":
+        po = recap["playoff"]
+        lines += ["", "## Playoffs"]
+        for g in po["games"]:
+            lines.append(f"- {g['label']}: #{g['seed_w']} {g['winner']} over #{g['seed_l']} {g['loser']}"
+                         + (" (UPSET)" if g["upset"] else "") + (f"; advances to {g['next']}" if g["next"] else ""))
+            for side in ("winner", "loser"):
+                rr, pr = g[f"{side}_round_record"], g[f"{side}_playoff_record"]
+                lines.append(f"  - {g[side]} now {rr['wins']}-{rr['losses']} in {rr['round']}s, "
+                             f"{pr['wins']}-{pr['losses']} in the playoffs")
+            if g.get("title"):
+                t = g["title"]
+                lines.append(f"  - CHAMPION: {g['winner']} titles {t['titles']}; previous title {t['previous_title']}; "
+                             f"{t['seasons_managed']} seasons; {g['loser']} has now lost {t['loser_finals_lost']} finals")
+        lines += [f"- record: {r}" for r in po["records"]]
+        lines += [f"- consolation: {c['a']} {c['score_a']} vs {c['b']} {c['score_b']}" for c in po["consolation"]]
+    lines += [] if not recap["standings"] else ["", "## Standings"] + [f"- {n(s['manager'])} [{s['division']}]: {s['wins']}-{s['losses']}, PF {s['points_for']}" for s in recap["standings"]]
     return "\n".join(lines) + "\n"
 
 
 def emit_site(out: Path) -> None:
     """Merge each recap's facts with its approved copy into build/data/program/."""
+    import os
     src = DATA / "program"
     out.mkdir(parents=True, exist_ok=True)
     weeks = []
-    for path in sorted(src.glob("[0-9]*-week-*-recap.json")):
+    paths = sorted(src.glob("[0-9]*-week-*-recap.json"))
+    if os.environ.get("PROGRAM_TEST") == "1":  # local preview only, never a deploy
+        paths += sorted((src / "test").glob("[0-9]*-week-*-recap.json"))
+    for path in paths:
         recap = json.loads(path.read_text(encoding="utf-8"))
-        copy_path = src / f"{path.stem}-copy.json"
+        copy_path = path.parent / f"{path.stem}-copy.json"
         if copy_path.exists():
             copy = json.loads(copy_path.read_text(encoding="utf-8"))
             if copy.get("draft"):
@@ -203,17 +396,22 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--week", type=int)
     ap.add_argument("--site", action="store_true")
+    ap.add_argument("--season", type=int, default=SEASON)
+    ap.add_argument("--test", action="store_true", help="write to data/program/test/ (local preview only)")
     args = ap.parse_args()
     if args.site:
         emit_site(ROOT / "build" / "data" / "program")
         return
     if args.week is None:
         ap.error("--week N (build a recap's facts) or --site (emit site JSON)")
-    recap = build_week(args.week)
-    slug = f"{SEASON}-week-{args.week:02d}"
-    (DATA / "program" / f"{slug}-recap.json").write_text(json.dumps(recap, indent=2), encoding="utf-8")
-    (DATA / "program" / f"{slug}-recap-brief.md").write_text(brief(recap), encoding="utf-8")
-    print(f"wrote data/program/{slug}-recap.json and -recap-brief.md")
+    recap = build_week(args.week, args.season)
+    if args.test or args.season != SEASON:
+        recap["test"] = True
+    out = DATA / "program" / ("test" if recap.get("test") else "")
+    slug = f"{args.season}-week-{args.week:02d}"
+    (out / f"{slug}-recap.json").write_text(json.dumps(recap, indent=2), encoding="utf-8")
+    (out / f"{slug}-recap-brief.md").write_text(brief(recap), encoding="utf-8")
+    print(f"wrote {out.relative_to(ROOT)}/{slug}-recap.json and -recap-brief.md")
 
 
 if __name__ == "__main__":

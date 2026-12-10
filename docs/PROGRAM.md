@@ -69,11 +69,47 @@ Everything is computed as of the issue's own week, so a back issue reads as preg
    - consolation games take no notes
    - `history_lines` optionally replaces the archive table's rows
    - otherwise the contract is the same as a regular week
-4. After each round is played: fetch the week's results, fill in the scores and winners in
-   `playoffs_2026.csv`, and write the next round's rows. Then build the next week.
+4. Each Tuesday of the playoffs: `fetch_week_lineups.py --week N` fills in that week's bracket
+   scores, then `build_recap.py --week N` builds the playoff recap. Write the next round's rows from
+   Yahoo, remembering that Yahoo reseeds (the 1 seed meets the lowest survivor). Then build the next
+   week's preview.
 5. **Test issues.** `python3 scripts/build_playoff_program.py --season 2025 --week 15 --test` writes
    to `data/program/test/`. These appear only in a local build run with `PROGRAM_TEST=1 npm run
    data`, never in a deploy.
+
+### Playoff recaps
+
+Built 2026-12-10 the same way (`build_recap.py` playoff mode → `app/program/playoff-recap-view.tsx`),
+and tested against 2025 Week 15.
+
+- **Championship games:** the bracket after the week, then one results spread per game:
+  - the score, the seeds, and an upset flag
+  - who advances and whose run ends (the champion banner in Week 17)
+  - two written notes
+  - lineup hindsight: projection, best possible lineup, "coulda won", the one swap that flips it
+  - the series line, and both managers' round and all-time playoff records after the game
+- **Below the spreads:** lineups in hindsight, playoff players of the week and left on the bench,
+  all for **championship teams only**, then For the Record (a playoff score or margin in the
+  all-time top 10).
+- **Consolation games:** one muted line each with the final score. They move no series.
+- **What's left out, and why.** No standings: the regular season is over. No paired League Awards:
+  two or three games are too few to pair them.
+- **Not changed:** `recap_engine.py`, which must stay byte-identical with Dynasty 22's copy.
+  Playoff handling lives in `build_recap.py`.
+
+`fetch_week_lineups.py` in a playoff week skips teams with no matchup (byes) and still checks every
+game. For 2026 it also writes the week's scores and winners into `data/playoffs_2026.csv`; the next
+round's rows are still written by hand from Yahoo.
+
+**Testing against a past season.** `fetch_week_lineups.py --season 2025 --week 15` reads that
+season's league (`LEAGUE_IDS` in `fetch_yahoo_data.py`) and writes to `data/program/test/`, never the
+2026 files. Past-season pages leave out each player's position and NFL team, so the fetcher fills
+them in, in this order:
+1. this season's own 2026 lineups, matched by Yahoo id
+2. Sleeper's player list, matched by Yahoo id
+3. a unique name match in Sleeper's list
+
+Then `build_recap.py --season 2025 --week 15 --test`, and preview with `PROGRAM_TEST=1 npm run data`.
 
 **Counting.** 2026 results from Week 15 on are playoff-week games (`FIRST_PLAYOFF_WEEK` in
 `build_program.py`). They count only when `playoffs_2026.csv` lists them in the championship bracket,
