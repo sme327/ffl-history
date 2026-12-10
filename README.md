@@ -115,12 +115,17 @@ python fetch_yahoo_data.py                        # all years, all sections
 python fetch_yahoo_data.py --year 2010            # single year
 python fetch_yahoo_data.py --year 2005 2010       # range of years
 python fetch_yahoo_data.py --section transactions # specific section only
+python fetch_yahoo_data.py --login                # sign in and save the session only; scrapes nothing
 ```
 
 **Sections:** `standings`, `draft`, `matchups`, `playoffs`, `managers`, `transactions`
 
 **Sessions:** Login is handled interactively on first run and saved to `.yahoo_cookies.json`.
-Subsequent runs reuse the saved session. Delete the file to force a fresh login.
+Subsequent runs reuse the saved session **without checking that it still works**. When it has expired, run
+`python fetch_yahoo_data.py --login` to refresh it. Never refresh by running the scraper bare: on
+2026-11-11 a bare run with an expired session scraped all 25 seasons logged out (blank manager names and
+emails, missing matchup, playoff and trade rows) and overwrote `data/*.csv`. Those files were restored
+from Git on 2026-12-09; the bad scrape is kept in `git stash` as "fetch_yahoo_data.py full re-scrape".
 
 **Rate limiting:** Yahoo blocks after ~40 rapid page loads. The scraper uses a 3.5s delay
 between requests and auto-pauses 5 minutes on "Request denied" responses.

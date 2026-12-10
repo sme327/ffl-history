@@ -63,9 +63,14 @@ LEAGUE_IDS: dict[int, tuple[str, int]] = {
 
 # ─── Auth ────────────────────────────────────────────────────────────────────
 
-async def ensure_logged_in(context, stealth=False):
-    """Load saved cookies; if session is stale, go to login.yahoo.com and wait."""
-    if SESSION_FILE.exists():
+async def ensure_logged_in(context, stealth=False, force_login=False):
+    """Load saved cookies, or (no file, or force_login) go to login.yahoo.com and wait.
+
+    A saved file is NOT checked for staleness: an expired one scrapes logged
+    out, which blanks manager names/emails and drops rows (this overwrote the
+    history on 2026-11-11). Refresh an expired session with --login.
+    """
+    if SESSION_FILE.exists() and not force_login:
         try:
             cookies = json.loads(SESSION_FILE.read_text())
             await context.add_cookies(cookies)
@@ -811,6 +816,8 @@ async def main():
                 break
             sections.append(a)
 
+    login_only = "--login" in args
+
     DATA_DIR.mkdir(exist_ok=True)
 
     async with async_playwright() as p:
@@ -821,7 +828,13 @@ async def main():
             user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
         )
 
-        page = await ensure_logged_in(context, stealth=True)
+        page = await ensure_logged_in(context, stealth=True, force_login=login_only)
+        if login_only:
+            # Sign in and save the session only — never scrape. The week
+            # fetcher (scripts/fetch_week_lineups.py) points here.
+            await browser.close()
+            print(f"Logged in; session saved to {SESSION_FILE.name}. Nothing scraped.")
+            return
 
         summary = {}
         for year in years:

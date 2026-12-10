@@ -107,3 +107,51 @@ week,team_name,score,opponent,opponent_score,projected
 9,Mean Machine 22,86.87,Guntry Club,73.83,86.29
 9,team old style,94.09,“I’ll take Kittle”,62.69,88.41
 9,“I’ll take Kittle”,62.69,team old style,94.09,74.65
+10,small sample size,154.16,This Is How We Do,70.94,87.36
+10,This Is How We Do,70.94,small sample size,154.16,77.97
+10,Bears,66.18,Futball in the Groin,86.51,73.95
+10,Futball in the Groin,86.51,Bears,66.18,72.58
+10,Fuzzy Bears,103.63,miniDITKAS,78.96,86.18
+10,miniDITKAS,78.96,Fuzzy Bears,103.63,83.61
+10,Goood Times,111.17,“I’ll take Kittle”,44.67,86.12
+10,“I’ll take Kittle”,44.67,Goood Times,111.17,74.44
+10,Guinness,119.64,Guntry Club,57.81,82.67
+10,Guntry Club,57.81,Guinness,119.64,73.5
+10,Mean Machine 22,75.15,team old style,97.08,88.46
+10,team old style,97.08,Mean Machine 22,75.15,78.3
+11,small sample size,98.05,Goood Times,75.23,89.73
+11,Goood Times,75.23,small sample size,98.05,84.61
+11,Bears,87.51,miniDITKAS,75.53,79.03
+11,miniDITKAS,75.53,Bears,87.51,78.85
+11,Futball in the Groin,65.05,Fuzzy Bears,61.15,84.52
+11,Fuzzy Bears,61.15,Futball in the Groin,65.05,87.99
+11,Guinness,99.48,team old style,63.78,91.51
+11,team old style,63.78,Guinness,99.48,82.45
+11,Guntry Club,72.22,This Is How We Do,83.42,77.96
+11,This Is How We Do,83.42,Guntry Club,72.22,79.38
+11,Mean Machine 22,86.78,“I’ll take Kittle”,49.8,85.35
+11,“I’ll take Kittle”,49.8,Mean Machine 22,86.78,69.79
+12,small sample size,100.72,team old style,111.35,85.1
+12,team old style,111.35,small sample size,100.72,93.05
+12,Bears,69.46,Mean Machine 22,82.98,78.59
+12,Mean Machine 22,82.98,Bears,69.46,67.03
+12,Futball in the Groin,115.1,miniDITKAS,43.08,68.62
+12,miniDITKAS,43.08,Futball in the Groin,115.1,64.64
+12,Fuzzy Bears,72.52,Guntry Club,89.95,80.8
+12,Guntry Club,89.95,Fuzzy Bears,72.52,75.51
+12,Goood Times,61.32,This Is How We Do,95.41,80.58
+12,This Is How We Do,95.41,Goood Times,61.32,91.25
+12,Guinness,118.67,“I’ll take Kittle”,56.87,87.36
+12,“I’ll take Kittle”,56.87,Guinness,118.67,75.45
+13,small sample size,57.91,Fuzzy Bears,83.02,73.98
+13,Fuzzy Bears,83.02,small sample size,57.91,79.4
+13,Bears,91.08,Goood Times,76.79,72.46
+13,Goood Times,76.79,Bears,91.08,82.3
+13,Futball in the Groin,76.84,Guinness,50.31,93.74
+13,Guinness,50.31,Futball in the Groin,76.84,79.6
+13,Guntry Club,83.73,team old style,80.61,79.63
+13,team old style,80.61,Guntry Club,83.73,91.38
+13,Mean Machine 22,83.8,This Is How We Do,88.86,78.47
+13,This Is How We Do,88.86,Mean Machine 22,83.8,90.44
+13,miniDITKAS,52.25,“I’ll take Kittle”,71.69,70.89
+13,“I’ll take Kittle”,71.69,miniDITKAS,52.25,71.96

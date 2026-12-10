@@ -1,0 +1,52 @@
+{
+  "theme": "Closing Arguments",
+  "cold_open": [
+    "The regular season's last week stays inside the divisions, and all six games are rematches of Week 1. Two series arrive dead level: Shawn and Eric at 3–3, Steve and Fadi at 13–13. And Brian Clark plays Tom as the first manager in league history with 200 wins."
+  ],
+  "notes": {
+    "Eric|Shawn": "Dead even at 3–3, and nobody has ever led this series by more than one. Eric took Week 1, 92.93–81.55, and three of the last five; Shawn won their highest-scoring game, 104.79–82.28 in 2023.",
+    "Brian Clark|Thomas": "Tom leads 14–13 in the regular season and once led the series by four. Clark leads 16–14 overall anyway: 3–0 in the playoffs, plus seven straight from 2016 to 2020.",
+    "Fadi|Steve Swanson": "Level at 13–13. Fadi once won seven straight and led by five; Steve has answered with four in a row, including Week 1's 114.50–97.85, the highest-scoring game in their 26 meetings.",
+    "Douglas|Evan": "Evan leads 9–8 and has won four of the last five, Week 1's 98.73–56.77 included. Doug's counter: both playoff meetings, quarterfinals in 2017 and 2020, and a 48.22-point blowout last year.",
+    "Dominic|Jeff": "Jeff leads 8–7 on a three-game streak that includes Week 1's 115.38–100.35. Dominic holds the one that mattered most: the 2023 semifinal, 105.21–93.04, their only playoff meeting.",
+    "Kevin O'Boyle|Kevin Swanson": "Forty-one meetings, the 2006 title game among them. Swanson won that final, leads 23–18 and is 4–1 in the playoffs. O'Boyle's one playoff win was the series' biggest blowout: 122.97–70.74 in the 2021 quarterfinals."
+  },
+  "history_lines": [
+    {
+      "year": 2024,
+      "text": "Thomas sets the Week 14 standard, against Douglas",
+      "pts": "140.44",
+      "tag": "best ever"
+    },
+    {
+      "year": 2011,
+      "text": "Dominic, 0.55 short, in a quarterfinal rout of Fadi",
+      "pts": "139.89",
+      "tag": "2nd best"
+    },
+    {
+      "year": 2024,
+      "text": "Evan, 13.91 short",
+      "pts": "126.53",
+      "tag": "3rd best"
+    },
+    {
+      "year": 2024,
+      "text": "Douglas scores 110.90 — and loses to Thomas's 140.44",
+      "pts": "110.90",
+      "tag": "best in defeat"
+    },
+    {
+      "year": 2001,
+      "text": "Adam bottoms out in the league's first season",
+      "pts": "23.50",
+      "tag": "worst ever"
+    }
+  ],
+  "milestone": {
+    "value": "200",
+    "label": "Brian Clark · Career Wins",
+    "text": "Brian Clark became the first manager to reach 200 career wins in Week 12, beating Shawn 111.35–100.72. Kevin Swanson, who opened the season on top with 192, is five back at 195. Consolation games don't count."
+  },
+  "kicker": "For the third straight week, all six games are division games, and every one is a rematch of Week 1."
+}

@@ -201,7 +201,7 @@ async def scrape(week: int) -> list[dict]:
                 print(f"  {label}: {err}")
                 await context.close()
         await browser.close()
-    raise SystemExit("No working Yahoo session. Log in with `python3 fetch_yahoo_data.py` (refreshes .yahoo_cookies.json).")
+    raise SystemExit("No working Yahoo session. Log in with `python3 fetch_yahoo_data.py --login` (refreshes .yahoo_cookies.json and scrapes nothing). Never run it without --login just to sign in: an expired session re-scrapes all history logged out and overwrites data/*.csv.")
 
 
 def main() -> None:

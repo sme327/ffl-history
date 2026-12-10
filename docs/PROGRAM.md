@@ -153,3 +153,18 @@ weeks before the issue's own.
 - **Week 10 (2026).** The preview copy ("Lopsided Ledgers") was approved and deployed 2026-11-10
   (Worker `0124b52c`). It ships with no milestone: Week 9 results weren't fetched yet, so the brief's
   wins race (Clark 197, Kevin Swanson 195) was stale. No Week 9 recap exists yet.
+- **Weeks 11–13 (2026).** No previews and no recaps were published. Their results were fetched
+  2026-12-09.
+- **Week 14 (2026).** The preview copy ("Closing Arguments") was approved and deployed 2026-12-09
+  (Worker `0f9922b2`). Its milestone is Brian Clark's 200th career win (Week 12, over Shawn), the first
+  in league history. Before it could be written:
+  - **Corrupted history.** On 2026-11-11 at about 02:20, `fetch_yahoo_data.py` was run bare with an
+    expired `.yahoo_cookies.json`. It doesn't check a saved session, so it re-scraped all 25 seasons
+    logged out: manager names and emails came back blank, matchup, playoff and trade rows were lost,
+    and the result overwrote `data/*.csv` (uncommitted). The first Week 14 build used that data, with
+    career wins wrong by up to 95 and a false "Shawn at 225 wins" milestone. The files were restored
+    from Git; the bad scrape is in `git stash` ("fetch_yahoo_data.py full re-scrape").
+  - **The fix.** `fetch_yahoo_data.py --login` signs in and saves the session without scraping, and
+    `fetch_week_lineups.py`'s "no working session" message now points to it. **When the Yahoo session
+    expires, refresh it with `--login`, never with a bare run.**
+  - **Weeks 10–13 results** were fetched after the sign-in.
