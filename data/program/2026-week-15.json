@@ -1,0 +1,1448 @@
+{
+  "season": 2026,
+  "week": 15,
+  "kind": "playoff",
+  "round": "quarterfinal",
+  "round_label": "Quarterfinal",
+  "games": [
+    {
+      "round": "quarterfinal",
+      "label": "Quarterfinal",
+      "a": {
+        "team": "This Is How We Do",
+        "manager": "Fadi",
+        "seed": 3,
+        "tape": {
+          "wins": 9,
+          "losses": 5,
+          "ties": 0,
+          "points_for": 1168.89,
+          "points_against": 1168.19,
+          "pf_rank": 5,
+          "teams": 12,
+          "average": 83.49,
+          "high": {
+            "week": 14,
+            "score": 110.03,
+            "opponent": "Steve Swanson"
+          },
+          "low": {
+            "week": 8,
+            "score": 60.25,
+            "opponent": "Brian Clark"
+          },
+          "last3": [
+            {
+              "week": 12,
+              "opponent": "Evan",
+              "result": "W",
+              "score": 95.41,
+              "opp_score": 61.32
+            },
+            {
+              "week": 13,
+              "opponent": "Douglas",
+              "result": "W",
+              "score": 88.86,
+              "opp_score": 83.8
+            },
+            {
+              "week": 14,
+              "opponent": "Steve Swanson",
+              "result": "W",
+              "score": 110.03,
+              "opp_score": 79.52
+            }
+          ]
+        },
+        "resume": {
+          "seasons_managed": 26,
+          "first_season": 2001,
+          "appearances": 16,
+          "first_appearance": 2001,
+          "last_appearance": 2025,
+          "record": {
+            "wins": 13,
+            "losses": 17
+          },
+          "round_record": {
+            "round": "quarterfinal",
+            "wins": 6,
+            "losses": 8
+          },
+          "titles": [
+            2024
+          ],
+          "finals_lost": [
+            {
+              "season": 2001,
+              "to": "Jamie"
+            },
+            {
+              "season": 2007,
+              "to": "Dominic"
+            },
+            {
+              "season": 2012,
+              "to": "Evan"
+            }
+          ],
+          "last_title": 2024,
+          "seasons_since_title": 2,
+          "best_game": {
+            "season": 2024,
+            "round": "semifinal",
+            "score": 119.39,
+            "opponent": "Eric"
+          },
+          "heartbreak": {
+            "season": 2015,
+            "round": "quarterfinal",
+            "margin": 0.71,
+            "score": 78.63,
+            "opp_score": 79.34,
+            "opponent": "Kevin O'Boyle"
+          }
+        },
+        "carriers": [
+          {
+            "id": "33389",
+            "name": "Trevor Lawrence",
+            "position": "QB",
+            "nfl_team": "JAX",
+            "points": 184.56,
+            "starts": 11,
+            "photo": "/players/7523.png"
+          },
+          {
+            "id": "33423",
+            "name": "Javonte Williams",
+            "position": "RB",
+            "nfl_team": "DAL",
+            "points": 161.15,
+            "starts": 13,
+            "photo": "/players/7588.png"
+          },
+          {
+            "id": "33537",
+            "name": "Evan McPherson",
+            "position": "K",
+            "nfl_team": "CIN",
+            "points": 124.0,
+            "starts": 13,
+            "photo": "/players/7839.png"
+          }
+        ]
+      },
+      "b": {
+        "team": "Bears",
+        "manager": "Steve Swanson",
+        "seed": 6,
+        "tape": {
+          "wins": 7,
+          "losses": 7,
+          "ties": 0,
+          "points_for": 1119.61,
+          "points_against": 1154.35,
+          "pf_rank": 8,
+          "teams": 12,
+          "average": 79.97,
+          "high": {
+            "week": 1,
+            "score": 114.5,
+            "opponent": "Fadi"
+          },
+          "low": {
+            "week": 4,
+            "score": 59.94,
+            "opponent": "Eric"
+          },
+          "last3": [
+            {
+              "week": 12,
+              "opponent": "Douglas",
+              "result": "L",
+              "score": 69.46,
+              "opp_score": 82.98
+            },
+            {
+              "week": 13,
+              "opponent": "Evan",
+              "result": "W",
+              "score": 91.08,
+              "opp_score": 76.79
+            },
+            {
+              "week": 14,
+              "opponent": "Fadi",
+              "result": "L",
+              "score": 79.52,
+              "opp_score": 110.03
+            }
+          ]
+        },
+        "resume": {
+          "seasons_managed": 20,
+          "first_season": 2007,
+          "appearances": 12,
+          "first_appearance": 2008,
+          "last_appearance": 2025,
+          "record": {
+            "wins": 11,
+            "losses": 13
+          },
+          "round_record": {
+            "round": "quarterfinal",
+            "wins": 6,
+            "losses": 6
+          },
+          "titles": [
+            2019
+          ],
+          "finals_lost": [
+            {
+              "season": 2008,
+              "to": "Dominic"
+            },
+            {
+              "season": 2009,
+              "to": "Brian Clark"
+            },
+            {
+              "season": 2020,
+              "to": "Douglas"
+            }
+          ],
+          "last_title": 2019,
+          "seasons_since_title": 7,
+          "best_game": {
+            "season": 2019,
+            "round": "semifinal",
+            "score": 121.94,
+            "opponent": "Douglas"
+          },
+          "heartbreak": {
+            "season": 2018,
+            "round": "quarterfinal",
+            "margin": 4.98,
+            "score": 71.59,
+            "opp_score": 76.57,
+            "opponent": "Brian Clark"
+          }
+        },
+        "carriers": [
+          {
+            "id": "33989",
+            "name": "Christian Watson",
+            "position": "WR",
+            "nfl_team": "GB",
+            "points": 147.6,
+            "starts": 13,
+            "photo": "/players/8167.png"
+          },
+          {
+            "id": "9265",
+            "name": "Matthew Stafford",
+            "position": "QB",
+            "nfl_team": "LAR",
+            "points": 147.31,
+            "starts": 10,
+            "photo": "/players/421.png"
+          },
+          {
+            "id": "29279",
+            "name": "Derrick Henry",
+            "position": "RB",
+            "nfl_team": "BAL",
+            "points": 137.29,
+            "starts": 13,
+            "photo": "/players/3198.png"
+          }
+        ]
+      },
+      "series": {
+        "form_line": "Steve Swanson has won 4 of the last 5",
+        "games": 27,
+        "first_season": 2007,
+        "record": {
+          "Fadi": 14,
+          "Steve Swanson": 13,
+          "ties": 0
+        },
+        "record_rs": {
+          "Fadi": 13,
+          "Steve Swanson": 12,
+          "ties": 0
+        },
+        "record_po": {
+          "Fadi": 1,
+          "Steve Swanson": 1,
+          "ties": 0
+        },
+        "playoff_meetings": 2,
+        "finals": [],
+        "streak": null,
+        "best_run": {
+          "manager": "Fadi",
+          "length": 7,
+          "start": 2010,
+          "end": 2016
+        },
+        "max_lead": {
+          "manager": "Fadi",
+          "lead": 5
+        },
+        "last": {
+          "season": 2026,
+          "week": 14,
+          "a": "Fadi",
+          "b": "Steve Swanson",
+          "score_a": 110.03,
+          "score_b": 79.52,
+          "winner": "Fadi",
+          "playoff": false
+        },
+        "closest": {
+          "value": 0.21,
+          "season": 2007,
+          "week": 8,
+          "winner": "Steve Swanson",
+          "score_hi": 52.06,
+          "score_lo": 51.85
+        },
+        "biggest": {
+          "value": 61.76,
+          "season": 2015,
+          "week": 9,
+          "winner": "Fadi",
+          "score_hi": 114.48,
+          "score_lo": 52.72
+        },
+        "highest": {
+          "value": 212.35,
+          "season": 2026,
+          "week": 1,
+          "winner": "Steve Swanson",
+          "score_hi": 114.5,
+          "score_lo": 97.85
+        },
+        "lowest": {
+          "value": 103.91,
+          "season": 2007,
+          "week": 8,
+          "winner": "Steve Swanson",
+          "score_hi": 52.06,
+          "score_lo": 51.85
+        }
+      },
+      "playoff_meetings": [
+        {
+          "season": 2008,
+          "round": "quarterfinal",
+          "winner": "Steve Swanson",
+          "score_w": 79.57,
+          "score_l": 66.39,
+          "seed_w": 4,
+          "seed_l": 5
+        },
+        {
+          "season": 2010,
+          "round": "quarterfinal",
+          "winner": "Fadi",
+          "score_w": 94.15,
+          "score_l": 48.04,
+          "seed_w": 1,
+          "seed_l": 8
+        }
+      ],
+      "this_season": [
+        {
+          "week": 1,
+          "winner": "Steve Swanson",
+          "score_w": 114.5,
+          "score_l": 97.85
+        },
+        {
+          "week": 14,
+          "winner": "Fadi",
+          "score_w": 110.03,
+          "score_l": 79.52
+        }
+      ],
+      "seeds": {
+        "pair": {
+          "higher": 3,
+          "lower": 6,
+          "games": 24,
+          "higher_wins": 11,
+          "lower_wins": 13,
+          "last": [
+            {
+              "season": 2023,
+              "winner": "Brian Clark",
+              "seed": 6
+            },
+            {
+              "season": 2024,
+              "winner": "Fadi",
+              "seed": 6
+            },
+            {
+              "season": 2025,
+              "winner": "Jeff",
+              "seed": 3
+            }
+          ]
+        },
+        "round": {
+          "games": 86,
+          "higher_wins": 37
+        }
+      }
+    },
+    {
+      "round": "quarterfinal",
+      "label": "Quarterfinal",
+      "a": {
+        "team": "small sample size",
+        "manager": "Shawn",
+        "seed": 4,
+        "tape": {
+          "wins": 9,
+          "losses": 5,
+          "ties": 0,
+          "points_for": 1234.33,
+          "points_against": 1084.44,
+          "pf_rank": 2,
+          "teams": 12,
+          "average": 88.17,
+          "high": {
+            "week": 10,
+            "score": 154.16,
+            "opponent": "Fadi"
+          },
+          "low": {
+            "week": 6,
+            "score": 57.16,
+            "opponent": "Kevin O'Boyle"
+          },
+          "last3": [
+            {
+              "week": 12,
+              "opponent": "Brian Clark",
+              "result": "L",
+              "score": 100.72,
+              "opp_score": 111.35
+            },
+            {
+              "week": 13,
+              "opponent": "Thomas",
+              "result": "L",
+              "score": 57.91,
+              "opp_score": 83.02
+            },
+            {
+              "week": 14,
+              "opponent": "Eric",
+              "result": "W",
+              "score": 72.87,
+              "opp_score": 62.04
+            }
+          ]
+        },
+        "resume": {
+          "seasons_managed": 26,
+          "first_season": 2001,
+          "appearances": 16,
+          "first_appearance": 2001,
+          "last_appearance": 2022,
+          "record": {
+            "wins": 7,
+            "losses": 18
+          },
+          "round_record": {
+            "round": "quarterfinal",
+            "wins": 4,
+            "losses": 11
+          },
+          "titles": [],
+          "finals_lost": [
+            {
+              "season": 2015,
+              "to": "Kevin O'Boyle"
+            },
+            {
+              "season": 2019,
+              "to": "Steve Swanson"
+            }
+          ],
+          "last_title": null,
+          "seasons_since_title": null,
+          "best_game": {
+            "season": 2015,
+            "round": "quarterfinal",
+            "score": 113.5,
+            "opponent": "Kevin Swanson"
+          },
+          "heartbreak": {
+            "season": 2017,
+            "round": "quarterfinal",
+            "margin": 0.9,
+            "score": 66.62,
+            "opp_score": 67.51999999999998,
+            "opponent": "Kevin Swanson"
+          }
+        },
+        "carriers": [
+          {
+            "id": "29369",
+            "name": "Dak Prescott",
+            "position": "QB",
+            "nfl_team": "DAL",
+            "points": 240.24,
+            "starts": 12,
+            "photo": "/players/3294.png"
+          },
+          {
+            "id": "30121",
+            "name": "Christian McCaffrey",
+            "position": "RB",
+            "nfl_team": "SF",
+            "points": 190.35,
+            "starts": 13,
+            "photo": "/players/4034.png"
+          },
+          {
+            "id": "34010",
+            "name": "Trey McBride",
+            "position": "TE",
+            "nfl_team": "ARI",
+            "points": 129.2,
+            "starts": 13,
+            "photo": "/players/8130.png"
+          }
+        ]
+      },
+      "b": {
+        "team": "Futball in the Groin",
+        "manager": "Jeff",
+        "seed": 5,
+        "tape": {
+          "wins": 8,
+          "losses": 6,
+          "ties": 0,
+          "points_for": 1215.23,
+          "points_against": 1074.04,
+          "pf_rank": 4,
+          "teams": 12,
+          "average": 86.8,
+          "high": {
+            "week": 3,
+            "score": 117.02,
+            "opponent": "Kevin Swanson"
+          },
+          "low": {
+            "week": 8,
+            "score": 63.75,
+            "opponent": "Evan"
+          },
+          "last3": [
+            {
+              "week": 12,
+              "opponent": "Kevin Swanson",
+              "result": "W",
+              "score": 115.1,
+              "opp_score": 43.08
+            },
+            {
+              "week": 13,
+              "opponent": "Kevin O'Boyle",
+              "result": "W",
+              "score": 76.84,
+              "opp_score": 50.31
+            },
+            {
+              "week": 14,
+              "opponent": "Dominic",
+              "result": "W",
+              "score": 80.85,
+              "opp_score": 45.32
+            }
+          ]
+        },
+        "resume": {
+          "seasons_managed": 10,
+          "first_season": 2017,
+          "appearances": 3,
+          "first_appearance": 2022,
+          "last_appearance": 2025,
+          "record": {
+            "wins": 4,
+            "losses": 4
+          },
+          "round_record": {
+            "round": "quarterfinal",
+            "wins": 2,
+            "losses": 0
+          },
+          "titles": [],
+          "finals_lost": [
+            {
+              "season": 2025,
+              "to": "Thomas"
+            }
+          ],
+          "last_title": null,
+          "seasons_since_title": null,
+          "best_game": {
+            "season": 2025,
+            "round": "semifinal",
+            "score": 111.05,
+            "opponent": "Fadi"
+          },
+          "heartbreak": {
+            "season": 2023,
+            "round": "semifinal",
+            "margin": 12.17,
+            "score": 93.04,
+            "opp_score": 105.21,
+            "opponent": "Dominic"
+          }
+        },
+        "carriers": [
+          {
+            "id": "40059",
+            "name": "Jahmyr Gibbs",
+            "position": "RB",
+            "nfl_team": "DET",
+            "points": 231.45,
+            "starts": 12,
+            "photo": "/players/9221.png"
+          },
+          {
+            "id": "33996",
+            "name": "Kenneth Walker",
+            "position": "RB",
+            "nfl_team": "KC",
+            "points": 148.95,
+            "starts": 10,
+            "photo": "/players/8151.png"
+          },
+          {
+            "id": "30259",
+            "name": "George Kittle",
+            "position": "TE",
+            "nfl_team": "SF",
+            "points": 108.1,
+            "starts": 11,
+            "photo": "/players/4217.png"
+          }
+        ]
+      },
+      "series": {
+        "form_line": "Jeff has won 3 of the last 5",
+        "games": 11,
+        "first_season": 2017,
+        "record": {
+          "Shawn": 7,
+          "Jeff": 4,
+          "ties": 0
+        },
+        "record_rs": {
+          "Shawn": 7,
+          "Jeff": 3,
+          "ties": 0
+        },
+        "record_po": {
+          "Shawn": 0,
+          "Jeff": 1,
+          "ties": 0
+        },
+        "playoff_meetings": 1,
+        "finals": [],
+        "streak": null,
+        "best_run": {
+          "manager": "Shawn",
+          "length": 3,
+          "start": 2017,
+          "end": 2019
+        },
+        "max_lead": {
+          "manager": "Shawn",
+          "lead": 4
+        },
+        "last": {
+          "season": 2026,
+          "week": 7,
+          "a": "Jeff",
+          "b": "Shawn",
+          "score_a": 80.87,
+          "score_b": 100.44,
+          "winner": "Shawn",
+          "playoff": false
+        },
+        "closest": {
+          "value": 3.21,
+          "season": 2022,
+          "week": 7,
+          "winner": "Shawn",
+          "score_hi": 63.41,
+          "score_lo": 60.2
+        },
+        "biggest": {
+          "value": 48.29,
+          "season": 2019,
+          "week": 11,
+          "winner": "Shawn",
+          "score_hi": 107.78,
+          "score_lo": 59.49
+        },
+        "highest": {
+          "value": 181.31,
+          "season": 2026,
+          "week": 7,
+          "winner": "Shawn",
+          "score_hi": 100.44,
+          "score_lo": 80.87
+        },
+        "lowest": {
+          "value": 120.42,
+          "season": 2025,
+          "week": 6,
+          "winner": "Jeff",
+          "score_hi": 67.86,
+          "score_lo": 52.56
+        }
+      },
+      "playoff_meetings": [
+        {
+          "season": 2022,
+          "round": "quarterfinal",
+          "winner": "Jeff",
+          "score_w": 92.9,
+          "score_l": 49.11,
+          "seed_w": 4,
+          "seed_l": 5
+        }
+      ],
+      "this_season": [
+        {
+          "week": 7,
+          "winner": "Shawn",
+          "score_w": 100.44,
+          "score_l": 80.87
+        }
+      ],
+      "seeds": {
+        "pair": {
+          "higher": 4,
+          "lower": 5,
+          "games": 24,
+          "higher_wins": 9,
+          "lower_wins": 15,
+          "last": [
+            {
+              "season": 2023,
+              "winner": "Dominic",
+              "seed": 4
+            },
+            {
+              "season": 2024,
+              "winner": "Thomas",
+              "seed": 5
+            },
+            {
+              "season": 2025,
+              "winner": "Eric",
+              "seed": 5
+            }
+          ]
+        },
+        "round": {
+          "games": 86,
+          "higher_wins": 37
+        }
+      }
+    }
+  ],
+  "byes": [
+    {
+      "team": "team old style",
+      "manager": "Brian Clark",
+      "seed": 1,
+      "tape": {
+        "wins": 11,
+        "losses": 3,
+        "ties": 0,
+        "points_for": 1232.47,
+        "points_against": 1063.45,
+        "pf_rank": 3,
+        "teams": 12,
+        "average": 88.03,
+        "high": {
+          "week": 12,
+          "score": 111.35,
+          "opponent": "Shawn"
+        },
+        "low": {
+          "week": 11,
+          "score": 63.78,
+          "opponent": "Kevin O'Boyle"
+        },
+        "last3": [
+          {
+            "week": 12,
+            "opponent": "Shawn",
+            "result": "W",
+            "score": 111.35,
+            "opp_score": 100.72
+          },
+          {
+            "week": 13,
+            "opponent": "Eric",
+            "result": "L",
+            "score": 80.61,
+            "opp_score": 83.73
+          },
+          {
+            "week": 14,
+            "opponent": "Thomas",
+            "result": "W",
+            "score": 87.34,
+            "opp_score": 51.94
+          }
+        ]
+      },
+      "resume": {
+        "seasons_managed": 26,
+        "first_season": 2001,
+        "appearances": 16,
+        "first_appearance": 2002,
+        "last_appearance": 2025,
+        "record": {
+          "wins": 18,
+          "losses": 13
+        },
+        "round_record": {
+          "round": "semifinal",
+          "wins": 6,
+          "losses": 2
+        },
+        "titles": [
+          2009,
+          2010,
+          2016,
+          2018
+        ],
+        "finals_lost": [
+          {
+            "season": 2002,
+            "to": "Jamie"
+          },
+          {
+            "season": 2023,
+            "to": "Dominic"
+          }
+        ],
+        "last_title": 2018,
+        "seasons_since_title": 8,
+        "best_game": {
+          "season": 2010,
+          "round": "final",
+          "score": 122.75,
+          "opponent": "Dominic"
+        },
+        "heartbreak": {
+          "season": 2021,
+          "round": "3rd_place",
+          "margin": 3.41,
+          "score": 79.14,
+          "opp_score": 82.55,
+          "opponent": "Bryan Kearney"
+        }
+      },
+      "carriers": [
+        {
+          "id": "33500",
+          "name": "Amon-Ra St. Brown",
+          "position": "WR",
+          "nfl_team": "DET",
+          "points": 155.5,
+          "starts": 13,
+          "photo": "/players/7547.png"
+        },
+        {
+          "id": "34218",
+          "name": "Brock Purdy",
+          "position": "QB",
+          "nfl_team": "SF",
+          "points": 154.45,
+          "starts": 8,
+          "photo": "/players/8183.png"
+        },
+        {
+          "id": "40993",
+          "name": "Bucky Irving",
+          "position": "RB",
+          "nfl_team": "TB",
+          "points": 153.2,
+          "starts": 13,
+          "photo": "/players/11584.png"
+        }
+      ]
+    },
+    {
+      "team": "Guinness",
+      "manager": "Kevin O'Boyle",
+      "seed": 2,
+      "tape": {
+        "wins": 9,
+        "losses": 5,
+        "ties": 0,
+        "points_for": 1270.69,
+        "points_against": 1034.83,
+        "pf_rank": 1,
+        "teams": 12,
+        "average": 90.76,
+        "high": {
+          "week": 10,
+          "score": 119.64,
+          "opponent": "Eric"
+        },
+        "low": {
+          "week": 13,
+          "score": 50.31,
+          "opponent": "Jeff"
+        },
+        "last3": [
+          {
+            "week": 12,
+            "opponent": "Dominic",
+            "result": "W",
+            "score": 118.67,
+            "opp_score": 56.87
+          },
+          {
+            "week": 13,
+            "opponent": "Jeff",
+            "result": "L",
+            "score": 50.31,
+            "opp_score": 76.84
+          },
+          {
+            "week": 14,
+            "opponent": "Kevin Swanson",
+            "result": "L",
+            "score": 106.18,
+            "opp_score": 110.06
+          }
+        ]
+      },
+      "resume": {
+        "seasons_managed": 25,
+        "first_season": 2002,
+        "appearances": 15,
+        "first_appearance": 2003,
+        "last_appearance": 2021,
+        "record": {
+          "wins": 19,
+          "losses": 16
+        },
+        "round_record": {
+          "round": "semifinal",
+          "wins": 5,
+          "losses": 5
+        },
+        "titles": [
+          2005,
+          2015
+        ],
+        "finals_lost": [
+          {
+            "season": 2006,
+            "to": "Kevin Swanson"
+          },
+          {
+            "season": 2011,
+            "to": "Dominic"
+          },
+          {
+            "season": 2021,
+            "to": "Dominic"
+          }
+        ],
+        "last_title": 2015,
+        "seasons_since_title": 11,
+        "best_game": {
+          "season": 2017,
+          "round": "quarterfinal",
+          "score": 125.27,
+          "opponent": "Nick Blaettler"
+        },
+        "heartbreak": {
+          "season": 2017,
+          "round": "semifinal",
+          "margin": 1.39,
+          "score": 84.45,
+          "opp_score": 85.84000000000002,
+          "opponent": "Kevin Swanson"
+        }
+      },
+      "carriers": [
+        {
+          "id": "33514",
+          "name": "Chuba Hubbard",
+          "position": "RB",
+          "nfl_team": "CAR",
+          "points": 185.9,
+          "starts": 12,
+          "photo": "/players/7594.png"
+        },
+        {
+          "id": "40835",
+          "name": "Jake Bates",
+          "position": "K",
+          "nfl_team": "DET",
+          "points": 121.0,
+          "starts": 13,
+          "photo": "/players/11539.png"
+        },
+        {
+          "id": "31960",
+          "name": "Tony Pollard",
+          "position": "RB",
+          "nfl_team": "TEN",
+          "points": 114.8,
+          "starts": 11,
+          "photo": "/players/5967.png"
+        }
+      ]
+    }
+  ],
+  "consolation": [
+    {
+      "team_a": "Guntry Club",
+      "manager_a": "Eric",
+      "team_b": "miniDITKAS",
+      "manager_b": "Kevin Swanson",
+      "label": "quarterfinal",
+      "record": {
+        "Eric": 1,
+        "Kevin Swanson": 3,
+        "ties": 0
+      },
+      "games": 4
+    },
+    {
+      "team_a": "Goood Times",
+      "manager_a": "Evan",
+      "team_b": "\u201cI\u2019ll take Kittle\u201d",
+      "manager_b": "Dominic",
+      "label": "quarterfinal",
+      "record": {
+        "Evan": 13,
+        "Dominic": 17,
+        "ties": 0
+      },
+      "games": 30
+    }
+  ],
+  "bracket": [
+    {
+      "round": "quarterfinal",
+      "label": "Quarterfinal",
+      "week": 15,
+      "games": [
+        {
+          "seed_a": 4,
+          "team_a": "small sample size",
+          "manager_a": "Shawn",
+          "seed_b": 5,
+          "team_b": "Futball in the Groin",
+          "manager_b": "Jeff",
+          "score_a": null,
+          "score_b": null,
+          "winner": null
+        },
+        {
+          "seed_a": 3,
+          "team_a": "This Is How We Do",
+          "manager_a": "Fadi",
+          "seed_b": 6,
+          "team_b": "Bears",
+          "manager_b": "Steve Swanson",
+          "score_a": null,
+          "score_b": null,
+          "winner": null
+        }
+      ]
+    },
+    {
+      "round": "semifinal",
+      "label": "Semifinal",
+      "games": []
+    },
+    {
+      "round": "final",
+      "label": "Championship",
+      "games": []
+    }
+  ],
+  "field": [
+    {
+      "seed": 1,
+      "team": "team old style",
+      "manager": "Brian Clark",
+      "titles": [
+        2009,
+        2010,
+        2016,
+        2018
+      ],
+      "finals_lost": [
+        {
+          "season": 2002,
+          "to": "Jamie"
+        },
+        {
+          "season": 2023,
+          "to": "Dominic"
+        }
+      ],
+      "last_title": 2018,
+      "seasons_since_title": 8,
+      "seasons_managed": 26,
+      "appearances": 16,
+      "record": {
+        "wins": 18,
+        "losses": 13
+      }
+    },
+    {
+      "seed": 2,
+      "team": "Guinness",
+      "manager": "Kevin O'Boyle",
+      "titles": [
+        2005,
+        2015
+      ],
+      "finals_lost": [
+        {
+          "season": 2006,
+          "to": "Kevin Swanson"
+        },
+        {
+          "season": 2011,
+          "to": "Dominic"
+        },
+        {
+          "season": 2021,
+          "to": "Dominic"
+        }
+      ],
+      "last_title": 2015,
+      "seasons_since_title": 11,
+      "seasons_managed": 25,
+      "appearances": 15,
+      "record": {
+        "wins": 19,
+        "losses": 16
+      }
+    },
+    {
+      "seed": 3,
+      "team": "This Is How We Do",
+      "manager": "Fadi",
+      "titles": [
+        2024
+      ],
+      "finals_lost": [
+        {
+          "season": 2001,
+          "to": "Jamie"
+        },
+        {
+          "season": 2007,
+          "to": "Dominic"
+        },
+        {
+          "season": 2012,
+          "to": "Evan"
+        }
+      ],
+      "last_title": 2024,
+      "seasons_since_title": 2,
+      "seasons_managed": 26,
+      "appearances": 16,
+      "record": {
+        "wins": 13,
+        "losses": 17
+      }
+    },
+    {
+      "seed": 4,
+      "team": "small sample size",
+      "manager": "Shawn",
+      "titles": [],
+      "finals_lost": [
+        {
+          "season": 2015,
+          "to": "Kevin O'Boyle"
+        },
+        {
+          "season": 2019,
+          "to": "Steve Swanson"
+        }
+      ],
+      "last_title": null,
+      "seasons_since_title": null,
+      "seasons_managed": 26,
+      "appearances": 16,
+      "record": {
+        "wins": 7,
+        "losses": 18
+      }
+    },
+    {
+      "seed": 5,
+      "team": "Futball in the Groin",
+      "manager": "Jeff",
+      "titles": [],
+      "finals_lost": [
+        {
+          "season": 2025,
+          "to": "Thomas"
+        }
+      ],
+      "last_title": null,
+      "seasons_since_title": null,
+      "seasons_managed": 10,
+      "appearances": 3,
+      "record": {
+        "wins": 4,
+        "losses": 4
+      }
+    },
+    {
+      "seed": 6,
+      "team": "Bears",
+      "manager": "Steve Swanson",
+      "titles": [
+        2019
+      ],
+      "finals_lost": [
+        {
+          "season": 2008,
+          "to": "Dominic"
+        },
+        {
+          "season": 2009,
+          "to": "Brian Clark"
+        },
+        {
+          "season": 2020,
+          "to": "Douglas"
+        }
+      ],
+      "last_title": 2019,
+      "seasons_since_title": 7,
+      "seasons_managed": 20,
+      "appearances": 12,
+      "record": {
+        "wins": 11,
+        "losses": 13
+      }
+    }
+  ],
+  "champion_seeds": {
+    "titles_by_seed": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 4,
+      "5": 2,
+      "6": 5,
+      "7": 3,
+      "8": 2
+    },
+    "seasons": 25,
+    "lowest_champion": {
+      "season": 2019,
+      "seed": 8,
+      "manager": "Steve Swanson"
+    },
+    "bye_era": {
+      "first": 2021,
+      "seasons": 5,
+      "champions": [
+        {
+          "season": 2021,
+          "seed": 4,
+          "manager": "Dominic"
+        },
+        {
+          "season": 2022,
+          "seed": 2,
+          "manager": "Bryan Kearney"
+        },
+        {
+          "season": 2023,
+          "seed": 4,
+          "manager": "Dominic"
+        },
+        {
+          "season": 2024,
+          "seed": 6,
+          "manager": "Fadi"
+        },
+        {
+          "season": 2025,
+          "seed": 1,
+          "manager": "Thomas"
+        }
+      ]
+    }
+  },
+  "archive": {
+    "highest": {
+      "season": 2011,
+      "round": "quarterfinal",
+      "manager": "Dominic",
+      "score": 139.89,
+      "opponent": "Fadi",
+      "opp_score": 56.62
+    },
+    "lowest": {
+      "season": 2025,
+      "round": "3rd_place",
+      "manager": "Eric",
+      "score": 0.0,
+      "opponent": "Fadi",
+      "opp_score": 68.14
+    },
+    "closest": {
+      "season": 2008,
+      "round": "quarterfinal",
+      "winner": "Evan",
+      "loser": "Kevin Swanson",
+      "margin": 0.02,
+      "seed_w": 8,
+      "seed_l": 1,
+      "score_w": 94.4,
+      "score_l": 94.38
+    },
+    "blowout": {
+      "season": 2011,
+      "round": "quarterfinal",
+      "winner": "Dominic",
+      "loser": "Fadi",
+      "margin": 83.27,
+      "seed_w": 5,
+      "seed_l": 4,
+      "score_w": 139.89,
+      "score_l": 56.62
+    },
+    "upset": {
+      "season": 2020,
+      "round": "quarterfinal",
+      "winner": "Steve Swanson",
+      "loser": "Shawn",
+      "margin": 7.9,
+      "seed_w": 8,
+      "seed_l": 1,
+      "score_w": 74.7,
+      "score_l": 66.8
+    },
+    "closest_final": {
+      "season": 2024,
+      "round": "final",
+      "winner": "Fadi",
+      "loser": "Evan",
+      "margin": 0.12,
+      "seed_w": 6,
+      "seed_l": 2,
+      "score_w": 98.86,
+      "score_l": 98.74
+    },
+    "highest_final": {
+      "season": 2018,
+      "round": "final",
+      "winner": "Brian Clark",
+      "loser": "Nick Blaettler",
+      "margin": 36.13,
+      "seed_w": 5,
+      "seed_l": 2,
+      "score_w": 120.94,
+      "score_l": 84.81
+    }
+  },
+  "cards": [],
+  "week_in_history": {
+    "best": [],
+    "worst": null,
+    "best_losing": null
+  },
+  "career": {
+    "Thomas": {
+      "wins": 162,
+      "losses": 187,
+      "points": 26399.550000000014
+    },
+    "Fadi": {
+      "wins": 183,
+      "losses": 192,
+      "points": 28540.289999999994
+    },
+    "Kevin Swanson": {
+      "wins": 196,
+      "losses": 175,
+      "points": 28891.509999999995
+    },
+    "Eric": {
+      "wins": 33,
+      "losses": 28,
+      "points": 4750.87
+    },
+    "Kevin O'Boyle": {
+      "wins": 187,
+      "losses": 180,
+      "points": 28325.21999999999
+    },
+    "Jeff": {
+      "wins": 63,
+      "losses": 81,
+      "points": 11667.319999999998
+    },
+    "Douglas": {
+      "wins": 84,
+      "losses": 89,
+      "points": 14254.819999999996
+    },
+    "Brian Clark": {
+      "wins": 201,
+      "losses": 176,
+      "points": 29020.499999999964
+    },
+    "Steve Swanson": {
+      "wins": 141,
+      "losses": 149,
+      "points": 23208.15000000001
+    },
+    "Evan": {
+      "wins": 162,
+      "losses": 168,
+      "points": 25933.25000000001
+    },
+    "Dominic": {
+      "wins": 155,
+      "losses": 170,
+      "points": 24518.909999999985
+    },
+    "Shawn": {
+      "wins": 189,
+      "losses": 183,
+      "points": 27870.859999999986
+    }
+  },
+  "milestone_watch": []
+}
