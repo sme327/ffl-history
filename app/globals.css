@@ -1082,3 +1082,19 @@ a.atl-now-card:hover { border-color: var(--atl-brass); text-decoration: none; tr
 .po-upset { color: var(--gold-bright); }
 .po-facts { max-width: 560px; margin-left: auto; margin-right: auto; }
 .recap-lines.center { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+
+/* ── Season review (long read) ──────────────────────────────────────────── */
+.review { max-width: 44rem; margin: 1.5rem auto 0; }
+.review p, .review li { font-size: var(--step-1); line-height: 1.75; color: var(--text); }
+.review p { margin: 0 0 1.1rem; }
+.review-lead { font-family: var(--serif); font-size: 1.3rem !important; line-height: 1.65 !important; }
+.review ul { margin: 0 0 1.25rem; padding-left: 1.25rem; }
+.review li { margin-bottom: 0.4rem; }
+.review hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0 1.5rem; }
+.review strong { color: var(--bone); }
+.review .review-closing { font-family: var(--serif); font-style: italic; color: var(--gold); text-align: center; }
+.review .review-footer { font-size: var(--step-0); color: var(--muted); text-align: center; margin-top: 2rem; }
+@media (max-width: 640px) {
+  .review p, .review li { font-size: var(--step-0); }
+  .review-lead { font-size: 1.15rem !important; }
+}

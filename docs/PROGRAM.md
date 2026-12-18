@@ -275,3 +275,9 @@ weeks before the issue's own.
 - **Regular season complete (Weeks 1–14, 2026).** All 14 regular-season weeks have a preview and a recap, each
   with approved copy (28 copy files, none draft), live as of 2026-12-17. Weeks 15–17 follow the playoff
   runbook above.
+- **2026 regular-season review (2026-12-17).** A long-read recap of Weeks 1–14, "Fourteen Weeks", for the league to
+  receive as a single link: `/seasons/2026/regular-season`. Text in `content/season-review-2026-regular-season.md`
+  (rendered by `app/seasons/2026/regular-season/page.tsx`); sources, inferences and checks in
+  `docs/season-review-2026-notes.md`. Regular season only, by the commissioner's decision. A separate post-season
+  wrap-up follows when the league is finished for the year. Drafted and built; **not yet deployed**, pending the
+  commissioner's read of the text.
