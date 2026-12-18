@@ -43,7 +43,7 @@ npm run data       # rebuild build/data/*.json from data/*.csv (also validates a
 npm run dev        # local dev server (vinext dev)
 npm run build      # npm run data, then production build
 npm run typecheck  # tsc --noEmit
-npm run deploy     # build, then wrangler deploy
+npm run deploy     # build, then scripts/verify-weekly-deploy-lineups.mjs (the show-release gate; fails closed), then wrangler deploy
 ```
 
 `build/` is gitignored — it's generated, not source. Run `npm run data` any time
@@ -127,6 +127,12 @@ Subsequent runs reuse the saved session **without checking that it still works**
 2026-11-11 a bare run with an expired session scraped all 25 seasons logged out (blank manager names and
 emails, missing matchup, playoff and trade rows) and overwrote `data/*.csv`. Those files were restored
 from Git on 2026-12-09; the bad scrape is kept in `git stash` as "fetch_yahoo_data.py full re-scrape".
+
+**Guards (added 2026-12-18):** every write now goes to a temp file and is swapped in with
+`os.replace`; a section is refused, and the run stops, if the new rows for a season are fewer than the
+rows already stored for it or if a `season_managers` row has a blank manager name or email. A real
+reduction can be accepted with `FFL_ALLOW_SHRINK=1` after reading the diff. The scraper does not itself
+verify that the session is logged in; the guards catch the symptoms. The session file is saved mode 600.
 
 **Rate limiting:** Yahoo blocks after ~40 rapid page loads. The scraper uses a 3.5s delay
 between requests and auto-pauses 5 minutes on "Request denied" responses.

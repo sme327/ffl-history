@@ -1,6 +1,12 @@
 # Yahoo session — never commit
 .yahoo_cookies.json
 
+# Saved Yahoo pages from debugging (may hold names, emails, tokens), and local secrets
+debug_*.html
+.dev.vars
+.env
+.env.*
+
 # Claude project memory
 .claude/
 

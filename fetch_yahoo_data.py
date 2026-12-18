@@ -15,6 +15,7 @@ Usage:
 import asyncio
 import csv
 import json
+import os
 import re
 import sys
 import time
@@ -75,8 +76,9 @@ async def ensure_logged_in(context, stealth=False, force_login=False):
             cookies = json.loads(SESSION_FILE.read_text())
             await context.add_cookies(cookies)
             print("Loaded saved Yahoo session.\n")
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"WARNING: could not load {SESSION_FILE.name} ({type(e).__name__}); scraping logged out. "
+                  "Stop and run --login.\n")
     else:
         # No saved session — open yahoo login (not the fantasy URL, to avoid bot detection)
         page = await context.new_page()
@@ -91,6 +93,7 @@ async def ensure_logged_in(context, stealth=False, force_login=False):
         await asyncio.sleep(1)
         cookies = await context.cookies()
         SESSION_FILE.write_text(json.dumps(cookies))
+        os.chmod(SESSION_FILE, 0o600)  # session cookies: owner-only
         print("Session saved.\n")
         await page.close()
 
@@ -165,11 +168,47 @@ def append_rows(filename, fieldnames, new_rows):
     print(f"  → Wrote {len(new_rows)} rows to {path.name}")
 
 
+class RefusedWrite(RuntimeError):
+    """Raised when a scrape looks like a logged-out or partial page, so the CSV is left alone."""
+
+
 def overwrite_csv(filename, fieldnames, all_rows):
-    """Write all rows to CSV (used when replacing a year's data)."""
+    """Replace the seasons in all_rows inside the CSV, failing closed.
+
+    Added after the 2026-11-11 incident (a bare run on an expired Yahoo session
+    scraped every season logged out and overwrote data/*.csv). Refuses to write when:
+      - the new rows for a season are fewer than the rows already stored for it
+        (a logged-out or truncated page drops rows). Set FFL_ALLOW_SHRINK=1 to
+        accept a real reduction, after checking the diff;
+      - a season_managers row has a blank manager_name or email, the
+        signature of a logged-out scrape.
+    The write goes to a temp file and is swapped in with os.replace, so a crash
+    cannot leave a half-written CSV.
+    """
     path = csv_path(filename)
-    write_header = not path.exists()
     existing_keys, existing_rows = load_existing_rows(filename, ["season"] if "season" in fieldnames else [fieldnames[0]])
+
+    if filename == "season_managers":
+        blank = [r for r in all_rows
+                 if not str(r.get("manager_name", "")).strip() or not str(r.get("email", "")).strip()]
+        if blank:
+            raise RefusedWrite(
+                f"{len(blank)} season_managers row(s) have a blank manager name or email, "
+                "which means the page was scraped logged out. Run "
+                "'python fetch_yahoo_data.py --login' and try again. Nothing was written.")
+
+    if "season" in fieldnames and existing_rows and os.environ.get("FFL_ALLOW_SHRINK") != "1":
+        new_counts, old_counts = {}, {}
+        for r in all_rows:
+            new_counts[str(r["season"])] = new_counts.get(str(r["season"]), 0) + 1
+        for r in existing_rows:
+            old_counts[str(r.get("season", ""))] = old_counts.get(str(r.get("season", "")), 0) + 1
+        shrunk = {s: (old_counts[s], n) for s, n in new_counts.items() if n < old_counts.get(s, 0)}
+        if shrunk:
+            detail = ", ".join(f"{s}: {o} -> {n}" for s, (o, n) in sorted(shrunk.items()))
+            raise RefusedWrite(
+                f"{filename}.csv would lose rows ({detail}). Likely a logged-out or partial scrape. "
+                "Run --login, or set FFL_ALLOW_SHRINK=1 if the reduction is real. Nothing was written.")
 
     # Drop existing rows for the seasons in new_rows, then add new
     seasons_in_new = {str(r["season"]) for r in all_rows}
@@ -177,10 +216,12 @@ def overwrite_csv(filename, fieldnames, all_rows):
     combined = kept + all_rows
     combined.sort(key=lambda r: (str(r.get("season", "")), str(r.get("week", "")).zfill(2), str(r.get("rank", "")).zfill(3), str(r.get("round", "")).zfill(2), str(r.get("overall_pick", "")).zfill(3)))
 
-    with open(path, "w", newline="", encoding="utf-8") as f:
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(combined)
+    os.replace(tmp, path)
     print(f"  → Saved {len(all_rows)} new rows for this season to {path.name} ({len(combined)} total)")
 
 
@@ -841,6 +882,10 @@ async def main():
             try:
                 result = await fetch_year(page, year, sections)
                 summary[year] = result
+            except RefusedWrite as e:
+                print(f"\n  STOPPED at {year}: {e}")
+                summary[year] = {"refused": str(e)}
+                break
             except Exception as e:
                 print(f"\n  ERROR for {year}: {e}")
                 summary[year] = {"error": str(e)}
