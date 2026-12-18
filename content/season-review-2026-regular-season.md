@@ -165,13 +165,13 @@ Nine of the twenty skill-position players below came off the board in the first 
 | 3 | Seahawks | 111.00 | 107.00 | Round 10, pick 118 | DEF4 | Kevin O'Boyle |
 <!-- scorers:end -->
 
-**Quarterbacks.** Joe Burrow, the fourth quarterback drafted, finished first. Josh Allen, the first one drafted, finished third. Brock Purdy went in round 12 and scored 256.00, but Brian Clark started him for 154.45 of it. Steve Swanson drafted Jordan Love in round 13, and the league's fifth-best quarterback scored 236.70 and was in his lineup for 29.15 of it.
+**Quarterbacks.** Joe Burrow, the fourth quarterback drafted, finished first. Josh Allen, the first one drafted, finished third. Brock Purdy went in round 12 and scored 255.98, but Brian Clark started him for 154.45 of it. Steve Swanson drafted Jordan Love in round 13, and the league's fifth-best quarterback scored 236.74 and was in his lineup for 29.19 of it.
 
 **Running backs.** Chuba Hubbard, the 29th running back drafted, was the second-best one in the league, and Kevin O'Boyle started 185.90 of his 203.75 points. The first pick of the entire draft, Bijan Robinson, scored 153.80 and finished sixth at his position.
 
 **Receivers.** The top receiver was the top receiver drafted: Jaxon Smith-Njigba, taken fifth overall and 210.63 points later, with Kevin Swanson and then Fadi. Christian Watson, the 29th receiver drafted, finished fourth. Matthew Golden, picked in the 15th round, scored 140.90, just outside the top five.
 
-**Tight ends.** Isaiah Likely, drafted in round 12, led the position by half a point over Trey McBride, drafted in round 2. Brock Bowers, the first tight end drafted, finished fifth.
+**Tight ends.** Isaiah Likely, drafted in round 12, led the position by 0.45 points over Trey McBride, drafted in round 2. Brock Bowers, the first tight end drafted, finished fifth.
 
 **Kickers and defenses.** No kicker was drafted before round 11. Brandon Aubrey, the first one taken, finished sixth; Ka'imi Fairbairn, taken in round 14, finished first. Evan McPherson went undrafted and was fourth. The Vikings, picked in round 13, were the league's top defense.
 
