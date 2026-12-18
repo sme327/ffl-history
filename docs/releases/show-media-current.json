@@ -1,8 +1,16 @@
 {
   "schemaVersion": 1,
   "releaseId": "weekly-slate-2026-week-10-v003",
-  "stage": "staged-awaiting-deploy",
-  "deployment": null,
+  "stage": "published-live-verified",
+  "deployment": {
+    "worker": "the-long-game",
+    "workerVersion": "7b3f584d-3741-4c64-b95c-bb1e5f7470fd",
+    "deployedSourceCommit": "see git log: 'Upload gate for Week 10 V003'",
+    "deployedAt": "2026-12-17 PT",
+    "finalUploadCheck": "weekly-slate-2026-week-10-v003-final-upload-check.json",
+    "statusMetadataUpdatedAfterBuild": true,
+    "remainingFailures": []
+  },
   "previousDeployment": {
     "worker": "the-long-game",
     "workerVersion": "715111b2-db21-4ec4-ab8b-e3f2ad846c8c",
@@ -163,6 +171,6 @@
   ],
   "releaseApproved": true,
   "deploymentApproved": true,
-  "deployed": false,
+  "deployed": true,
   "retrospectiveAndSchedulePreviewOnly": false
 }
