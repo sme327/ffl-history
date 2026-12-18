@@ -279,8 +279,8 @@ weeks before the issue's own.
   receive as a single link: `/seasons/2026/regular-season`. Text in `content/season-review-2026-regular-season.md`
   (rendered by `app/seasons/2026/regular-season/page.tsx`); sources, inferences and checks in
   `docs/season-review-2026-notes.md`. Regular season only, by the commissioner's decision. A separate post-season
-  wrap-up follows when the league is finished for the year. Drafted and built; **not yet deployed**, pending the
-  commissioner's read of the text.
+  wrap-up follows when the league is finished for the year. Deployed 2026-12-17 (Worker `61039db4`) after the
+  commissioner approved the text.
   The review closes with "The best of the year, and what they cost": top scorers per position set against draft slot,
   built by `scripts/build_season_scorers.py --write` from `data/lineups_2026.csv` and `data/draft_picks_2026.csv`
   (`scripts/fetch_draft_2026.py`, a read-only fetch of the league's Yahoo draft page, 180 picks, 12 keepers).
