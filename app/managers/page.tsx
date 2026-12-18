@@ -35,11 +35,11 @@ export default function ManagersPage() {
                 <div className="muted">
                   {m.firstSeason}–{m.active ? "Present" : m.lastSeason}
                 </div>
-                <div className="gold">
-                  {m.championships > 0
-                    ? <Trophies count={m.championships} />
-                    : "No titles yet"}
-                </div>
+                {m.championships > 0 && (
+                  <div className="gold">
+                    <Trophies count={m.championships} />
+                  </div>
+                )}
               </a>
             ))}
           </div>
