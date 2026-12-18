@@ -267,3 +267,8 @@ weeks before the issue's own.
     `fetch_week_lineups.py`'s "no working session" message now points to it. **When the Yahoo session
     expires, refresh it with `--login`, never with a bare run.**
   - **Weeks 10–13 results** were fetched after the sign-in.
+- **Week 14 recap and Weeks 7–13 recaps (2026).** Recap copy approved and deployed 2026-12-16 ("Nothing Left on the Bench",
+  Worker `7215bcff`) and 2026-12-17 for Weeks 7–13 (Worker `599751df`): "The Lowest Score Ever", "Two-Tenths of a Point",
+  "One Hundredth Short", "The Highest Score Ever", "Perfect, and Still Beaten", "Left on the Bench", "No Hundreds".
+  Every week 1–14 now has a preview and a recap with copy. The Weeks 7–13 kicker lines are plain best-kicker facts
+  (no milestones in those briefs).
