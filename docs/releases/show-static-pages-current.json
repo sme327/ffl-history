@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-18T04:22:12.581Z",
+  "builtAt": "2026-12-18T04:24:19.480Z",
   "scope": "current-manifest-show-pages-only",
   "releaseId": "weekly-slate-2026-week-10-v003",
   "mediaManifestSHA256": "52c6570c05f173012ae5e7a03c978ba16a8cab7c98161fa563cbb3772fc1c619",
@@ -7,42 +7,42 @@
     {
       "route": "/show",
       "bytes": 26843,
-      "sha256": "1e12bc6df5d0d2f390632f1e715a680ec696d89cdff55aa29976e938c648eaef"
+      "sha256": "4b087875705992ed08bdd567bfd84469b7665a5b39ed594adfdc314878f50185"
     },
     {
       "route": "/show/previews/week-10",
       "bytes": 22471,
-      "sha256": "524c31729488658b9dd409049ddc8a2f6a8ed314339b48324dd53b11a377ebb8"
+      "sha256": "fd9461610531e49e28aad19b51cce18b9ff9615ccc2896fedc8363c4c5f6a193"
     },
     {
       "route": "/show/episodes/2",
       "bytes": 28002,
-      "sha256": "4a650b1c50aef473bb4d786983c8b396f9aa2feae13b4d85a0a4f188c458c0f1"
+      "sha256": "03930be41bbb94d30283c98b1dd4bc42355a2f19bb73a67f012ed84467ca00af"
     },
     {
       "route": "/show/previews/week-7",
       "bytes": 22389,
-      "sha256": "edf700a176ebb2aaf454b9440fb4299941bc2a84b38be8632f6761953fefe3fc"
+      "sha256": "25ffd382a0c535b7e781480a324417d3d73c730061bffc99995a1414943c1d44"
     },
     {
       "route": "/show/previews/week-6",
       "bytes": 22367,
-      "sha256": "bc2e120efbd5ab1d3f8bc6b7f7e914dc08fec0525f3530b56c9b73e691a351d9"
+      "sha256": "d63902ccf96c820e1a8e1ea8655f02bd1edcd38dca4d8a5cf104109a45e810dc"
     },
     {
       "route": "/show/previews/week-5",
       "bytes": 22748,
-      "sha256": "ab4156a231d5e6167be6c745bd3d61daf3886598b77da4ff66a5aa4414024ece"
+      "sha256": "f7ff9f113d863cf4ce4c39d62be74e2da3a9179aee8b2ceba905612836f3bfc4"
     },
     {
       "route": "/show/pilot",
       "bytes": 24942,
-      "sha256": "b503fe73500b77067c71ca4aeae889edfa90365405bd65f75dd43b2972175dd6"
+      "sha256": "6cfd049300f0379e8732ec5a669b2ce8522eb9e0f6cc3965933fec054118690f"
     },
     {
       "route": "/show/episodes/1",
       "bytes": 26373,
-      "sha256": "929515e7e76fb305d6d6b8b75cc827429fa9da3bdd7da829d695078681a799e9"
+      "sha256": "c29ea0507824fdc23d57737f2efdb4bbbad10ac6cd6d8eb281e69dc2c81225c0"
     }
   ]
 }
