@@ -11,7 +11,7 @@ export const metadata = {
     description: "Real scores. Questionable decisions. Graham Keeper and Kate Hedges recap Weeks 1–3.",
     url: "https://iwnh.sme327.com/show/episodes/1",
     type: "video.episode",
-    images: [{ url: "https://iwnh.sme327.com/show/studio-poster-v001.webp", width: 1920, height: 1080 }],
+    images: [{ url: "https://iwnh.sme327.com/show/posters/episode-1.webp", width: 1280, height: 640 }],
   },
 };
 

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ week: str
       description: p.dek,
       url,
       type: "video.other",
-      images: p.poster ? [{ url: `https://iwnh.sme327.com${p.poster}`, width: 1920, height: 1080 }] : [],
+      images: p.poster ? [{ url: `https://iwnh.sme327.com${p.poster}`, width: 1280, height: 640 }] : [],
     },
   };
 }

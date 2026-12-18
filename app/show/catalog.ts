@@ -30,6 +30,7 @@ type ItemBase = {
   video?: string;
   /** A separate WebVTT track. Leave unset when captions are burned into the video, or they show twice. */
   captions?: string;
+  /** The card and link-preview image: a real frame from the video (scripts/extract_show_poster.py). */
   poster?: string;
   version?: string;
   summary?: string;
@@ -67,7 +68,7 @@ export const EPISODES: ShowEpisode[] = [
     runtime: "7:45",
     video: "/show/pilot-review.mp4",
     // Correction candidate V034 has burned-in captions; do not duplicate them.
-    poster: "/show/studio-poster-v001.webp",
+    poster: "/show/posters/episode-1.webp",
     version: "20261014-v034-consolation-720p",
     correction: "Corrected Oct 14: head-to-head history excludes consolation games.",
     summary:
@@ -90,7 +91,7 @@ export const EPISODES: ShowEpisode[] = [
     released: "2026-10-28",
     runtime: "8:38",
     video: "/show/episodes/ep02.mp4",
-    poster: "/show/studio-poster-v001.webp",
+    poster: "/show/posters/episode-2.webp",
     version: "20261029-episode02-v004",
     correction: "Updated Oct 29: the historical roll call now builds on one board. Audio and runtime are unchanged.",
     summary:
@@ -119,7 +120,7 @@ export const PREVIEWS: ShowPreview[] = [
     status: "published",
     released: "2026-10-16",
     video: "/show/previews/2026-week-06.mp4",
-    poster: "/show/studio-poster-v001.webp",
+    poster: "/show/posters/week-06.webp",
     version: "20261016-slate-v004",
     runtime: "4:48",
     summary:
@@ -134,7 +135,7 @@ export const PREVIEWS: ShowPreview[] = [
     status: "published",
     released: "2026-10-25",
     video: "/show/previews/2026-week-07.mp4",
-    poster: "/show/studio-poster-v001.webp",
+    poster: "/show/posters/week-07.webp",
     version: "20261025-slate-v003",
     runtime: "5:38",
     summary:
@@ -152,7 +153,7 @@ export const PREVIEWS: ShowPreview[] = [
     status: "published",
     released: "2026-12-17",
     video: "/show/previews/2026-week-10.mp4",
-    poster: "/show/studio-poster-v001.webp",
+    poster: "/show/posters/week-10.webp",
     version: "20261217-slate-v003",
     runtime: "5:06",
     summary:
@@ -168,7 +169,7 @@ export const PREVIEWS: ShowPreview[] = [
     released: "2026-10-08",
     video: "/show/previews/2026-week-05.mp4",
     // Captions are burned into the approved release; do not show them twice.
-    poster: "/show/studio-poster-v001.webp",
+    poster: "/show/posters/week-05.webp",
     version: "20261014-slate2-v008-consolation",
     runtime: "4:39",
     correction: "Corrected Oct 14: series, streaks and last meetings exclude consolation games; Game 3 historical scores corrected.",

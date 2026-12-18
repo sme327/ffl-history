@@ -44,21 +44,28 @@ function FeatureCard({ slot, item }: { slot: string; item: ShowItem }) {
   );
 }
 
-/** One video on a shelf. Episodes and weekly previews use the same card. */
+/** One video on a shelf. Episodes are the large cards; weekly previews are the small ones. */
 function ShelfCard({ item }: { item: ShowItem }) {
   const planned = item.status === "planned";
+  const compact = item.kind === "preview";
   const title = item.kind === "episode" ? `Episode ${item.number}` : `Week ${item.week} Preview`;
-  const sub = item.kind === "episode" ? (planned ? "" : item.title) : "";
+  const sub = item.kind === "episode" && !planned ? item.title : "";
   const meta = planned
     ? ""
     : item.kind === "episode"
       ? [weeksLabel(item), item.runtime].filter(Boolean).join(" · ")
-      : [item.dek, item.runtime].filter(Boolean).join(" · ");
+      : item.runtime ?? "";
   const inner = (
     <>
-      <div className="atl-card-thumb">
-        <img src={item.poster ?? "/show/studio-poster-v001.webp"} alt="" loading="lazy" />
-        {planned ? <span className="atl-soon">Coming soon</span> : <span className="atl-play" aria-hidden="true">▶</span>}
+      <div className={`atl-card-thumb${planned ? " is-soon" : ""}`}>
+        {planned ? (
+          <span className="atl-soon">Coming soon</span>
+        ) : (
+          <>
+            {item.poster && <img src={item.poster} alt="" loading="lazy" />}
+            <span className="atl-play" aria-hidden="true">▶</span>
+          </>
+        )}
       </div>
       <div className="atl-card-body">
         <h3>{title}</h3>
@@ -67,7 +74,8 @@ function ShelfCard({ item }: { item: ShowItem }) {
       </div>
     </>
   );
-  return planned ? <div className="atl-card">{inner}</div> : <a className="atl-card" href={itemHref(item)}>{inner}</a>;
+  const cls = `atl-card${compact ? " is-compact" : ""}`;
+  return planned ? <div className={cls}>{inner}</div> : <a className={cls} href={itemHref(item)}>{inner}</a>;
 }
 
 export default function ShowHubPage() {
@@ -106,7 +114,7 @@ export default function ShowHubPage() {
         <div className="atl-section-heading">
           <h2 id="previews-title">Weekly previews</h2>
         </div>
-        <div className="atl-shelf-grid">
+        <div className="atl-shelf-grid is-compact">
           {previews.map((p) => <ShelfCard key={p.week} item={p} />)}
         </div>
       </section>

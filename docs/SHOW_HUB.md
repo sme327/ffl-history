@@ -2,6 +2,8 @@
 
 ## Hub redesign — December 17
 
+Posters: each episode and weekly preview now has its own still from its video in `public/show/posters/` (made with `scripts/extract_show_poster.py`). Episodes are the large cards on the hub; weekly previews are small cards. "Coming soon" cards have no picture.
+
 The hub now has one feature card and two always-visible shelves (Episodes, Weekly previews) in the same card layout; "Weekly Slate" became "Weekly Preview" in titles; video pages lead with the title and end with previous / all / next; and the museum navigation stays visible on Show pages. `docs/reviews/SHOW-REVIEW-2026-12-17.md` has the reasoning. The release verifiers (`verify-corrected-show-release.mjs`, `verify-show-browser.py`) and `scripts/test-show-catalog.mjs` were updated to the new hub.
 
 ## Week 10 V003 — LIVE and verified, December 17
@@ -164,7 +166,7 @@ Everything is server-rendered. There is no client JS. The show pages keep the mu
 
 1. **Video.** Put the file at `public/show/previews/2026-week-NN.mp4`. **It must be under 25 MiB**, the Cloudflare Worker static-asset limit. A 2–3 minute preview at 720p fits easily.
 2. **Captions.** If the captions are burned into the video, leave `captions` unset; a separate track would show them twice. If they're not, add `public/show/previews/2026-week-NN.vtt` and set `captions`.
-3. **Poster (optional).** Use a frame from the preview, or reuse `/show/studio-poster-v001.webp`.
+3. **Poster (required).** Every video has its own poster, a real frame from the video, so the hub never shows the same picture twice. Browse twelve candidate frames with `python3 scripts/extract_show_poster.py public/show/previews/2026-week-NN.mp4 --sheet /tmp/sheet.jpg`, pick a time, then save it with `--at SECONDS --out public/show/posters/week-NN.webp`. The tool crops off the burned-in caption bar and keeps the full width (1280×640, which also suits link previews). Look for a clean scene, such as a From the Vault frame, with no text clipped. Set `poster` in the catalog.
 4. **Catalog.** In `catalog.ts`, update that week's `PREVIEWS` entry:
    - `status: "published"`
    - `released: "YYYY-MM-DD"`
@@ -202,7 +204,7 @@ Week 5 release QA remains historical evidence, not a mutable gate for future rel
 Same as a preview, with these changes:
 - Use `public/show/episodes/epNN.mp4`. Episode 1 is still served from `public/show/pilot-review.mp4`.
 - Fill in `number`, `weeks`, `title`, `dek`, `summary`, and `segments` (the rundown cards).
-- Set `status: "published"`. It becomes **Latest episode**, and its season-track dot fills in.
+- Set `status: "published"`. It becomes **Latest episode**, and its "Coming soon" card on the Episodes shelf turns into a normal one. Make its poster with `scripts/extract_show_poster.py`, saved as `public/show/posters/episode-N.webp`.
 
 **Episodes and the 25 MiB limit:** a 7–8 minute episode at 720p sits right at the limit. If one won't fit, host it in Cloudflare R2 instead and point `video` at the R2 URL. The hub and pages don't care where the file lives.
 
