@@ -1,5 +1,13 @@
 # Across the Line: show hub
 
+## Week 10 V003 — LIVE and verified, December 17
+
+[Watch Week 10](https://iwnh.sme327.com/show/previews/week-10). Shawn approved the V002 review cut on December 17 (**"week 10 approved to publish"**), five weeks after it was finished and after Week 10 was played. Under the owner's December 17 rule, approval of the exact cut is also the deploy go. V003 removes **only** the review banner: audio byte-identical to V002, picture matching it below the banner at twelve sampled frames (FFL Show `weekly/2026-week-10/RENDER_V003.json`). **19,309,864 bytes / 5:06 / 720p**, SHA-256 `496cb1a5d5efe376250ed8c5204bc97584aaa534b7fba952a6bf785f1637c6eb`, version `20261217-slate-v003`.
+
+Because Week 10's recap already exists, the preview went straight into **Past weekly previews** with its recap link; **This week** stays empty. Its cards keep their true November 12 capture stamps; no lineup re-check applies to a played week.
+
+**Built from `origin/main` plus the three recap-copy files already live**, not from local `main`: local `main`'s `8780f72` also holds the 2026 regular-season review page, which is not deployed, and it stays unpublished (verified 404 after this deploy). Worker **7b3f584d-3741-4c64-b95c-bb1e5f7470fd**; the rollback target is **715111b2-db21-4ec4-ab8b-e3f2ad846c8c**, the Program deploy live before it. The upload gate has a Week 10 branch (exact hashes, banner-only change, five other movies unchanged). Live checks: seven pages 200, exact movie hash and `video/mp4`, a tail byte-range 206 with the exact remainder, Week 7 and Episode 2 byte-identical, Week 10 recap wording intact.
+
 ## Episode 2 V004 — LIVE and verified, October 29
 
 [Watch Episode 2](https://iwnh.sme327.com/show/episodes/2). Published with `npm run deploy` from **03808ba**, Worker **8e90cdfc-8659-4b9c-91e3-bf5ac2459e1f**; twelve changed assets uploaded. Live checks pass 21 repeated pages, five exact movie hashes/types, fifteen valid HTTP 206 ranges/five invalid-range 416s and browser playback/seek/resume on all six routes. Initial unchanged Week 5 seek timeout resolved on strict serial retry after the parallel full-file HTTP run; cause unconfirmed, no assertions relaxed. `episode02-v004-qa-attempts.json` records both attempts. No remaining release failure. See `episode02-v004-published.json`, `episode02-v004-live-qa.json`, `episode02-v004-live-browser-qa.json`. Registry deployment metadata was updated after build; build-time hashes remain in `show-static-pages-current.json`. V003 Worker **49423fc1-0e2d-4d64-a407-4c7beff52ce7** is retained for rollback.

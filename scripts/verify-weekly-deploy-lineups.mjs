@@ -7,6 +7,28 @@ import {createHash} from 'node:crypto';
 // The V007 branch below is retained as historical code. The active Week 6
 // release has independent approvals, source hashes and roster/count conditions.
 const current=JSON.parse(fs.readFileSync('docs/releases/show-media-current.json','utf8'));
+if(current.releaseId==='weekly-slate-2026-week-10-v003'){
+ // Owner approved V002 on 2026-12-17; V003 removes only the review banner. Week 10 was
+ // played before publication, so there is no lineup condition to re-check.
+ const show=process.env.FFL_SHOW_ROOT??'/Users/sme/Documents/Projects/Sports/Fantasy Football Leagues/FFL Show';
+ const qa=JSON.parse(fs.readFileSync(path.join(show,'weekly/2026-week-10/RENDER_V003.json'),'utf8'));
+ const reviewed=JSON.parse(fs.readFileSync(path.join(show,'weekly/2026-week-10/RENDER_V002.json'),'utf8'));
+ assert(current.releaseApproved&&current.deploymentApproved&&current.ownerApproval?.releaseApproved&&current.ownerApproval?.deploymentApproved,'Explicit owner go required');
+ assert.equal(current.ownerApproval.message,'week 10 approved to publish');
+ const item=current.media.find(m=>m.id===current.releaseId);assert(item&&item.releaseApproved&&item.deploymentApproved);
+ assert.equal(item.sha256,qa.sha256);assert.equal(qa.approval.approvedSHA256,reviewed.sha256);assert.equal(item.approvedReviewSHA256,reviewed.sha256);assert.equal(current.ownerApproval.approvedReviewSHA256,reviewed.sha256);
+ assert.equal(qa.reviewBanner,false);assert(qa.encodedAudioIdenticalToV002&&qa.technicalFullDecode&&qa.fastStart&&qa.under25MiB);assert.equal(qa.frames,9194);
+ assert(qa.pictureChecks.length>=12&&qa.pictureChecks.every(c=>c.meanAbsDiffBelowBanner<1.5),'Picture must match approved V002 below the banner');
+ const previous=JSON.parse(fs.readFileSync('docs/releases/show-media-before-week10-v003.json','utf8'));
+ for(const media of current.media){
+  const bytes=fs.readFileSync(path.join('public',media.video));assert(bytes.length<25*1024**2);assert.equal(bytes.length,media.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),media.sha256,'Changed movie: '+media.id);
+  if(media.id!==current.releaseId)assert.deepEqual(media,previous.media.find(m=>m.id===media.id),'Prior media metadata changed: '+media.id);
+ }
+ const report={releaseId:current.releaseId,sha256:item.sha256,checkedAt:new Date().toISOString(),pass:true,exactMediaHashesVerified:true,approvedReviewSHA256:reviewed.sha256,changesFromApprovedReview:item.changesFromApprovedReview,otherMoviesUnchanged:true,lineupCheck:'not applicable: Week 10 played before publication'};
+ fs.writeFileSync('docs/releases/weekly-slate-2026-week-10-v003-final-upload-check.json',JSON.stringify(report,null,2)+'\n');
+ console.log('Week 10 V003 upload gate passed: owner go, banner-only change from approved V002, all five other movies intact.');
+ process.exit(0);
+}
 if(current.releaseId==='episode02-halftime-adjustments-v004'){
  const show=process.env.FFL_SHOW_ROOT??'/Users/sme/Documents/Projects/Sports/Fantasy Football Leagues/FFL Show';
  const folder=path.join(show,'episodes/002-cross-division-check-in');

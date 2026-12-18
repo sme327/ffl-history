@@ -144,6 +144,23 @@ export const PREVIEWS: ShowPreview[] = [
   { kind: "preview", week: 8, title: "Week 8 Weekly Slate", dek: "Week 7 review · Week 8 preview", status: "draft" },
   {
     kind: "preview",
+    week: 10,
+    title: "Week 10 Weekly Slate",
+    dek: "Week 9 review · Week 10 preview",
+    // Owner-approved V002 published as clean V003 on 2026-12-17, after Week 10 was played,
+    // so it goes straight to the archive with its link to the Week 10 recap.
+    status: "published",
+    released: "2026-12-17",
+    video: "/show/previews/2026-week-10.mp4",
+    poster: "/show/studio-poster-v001.webp",
+    version: "20261217-slate-v003",
+    runtime: "5:06",
+    summary:
+      "Six Week 9 results, the Box Score, the cross-division board and Ramirez, six Week 10 previews with Kittle Watch, and From the Vault: Eleven Straight.",
+    programSlug: "2026-week-10",
+  },
+  {
+    kind: "preview",
     week: 5,
     title: "Week 5 Weekly Slate",
     dek: "Week 4 review · Week 5 preview",
