@@ -67,7 +67,7 @@ round = 15
 overall_pick = (14 × 12) + pick_in_round = 169–180
 ```
 
-This keeps the analysis consistent: round 15 = keeper round for the entire 2003–2013 era. You can safely look at round 1 picks for any year and trust they are real first-round selections — except 2003, which has no round 1 at all.
+This keeps the analysis consistent: round 15 = keeper round for the entire 2003–2013 era. Round 1 picks are real first-round selections in every year **except 2003, 2011 and 2013, which have no round 1 at all**: in those three drafts Yahoo filed the 12 keepers as the round-1 picks, so the real draft runs rounds 2–15. Those keepers were moved to round 15 with `overall_pick` 169–180, which are also the numbers of the genuine round-15 picks, so each of those seasons has 12 duplicated `overall_pick` values and no picks numbered 1–12 (QC finding DI-02, 2026-12-17). Any logic that finds "the first pick of the draft" by lowest `overall_pick` must ignore `is_keeper` rows or it will return pick 13 for those years.
 
 ### `--empty--` Rows
 

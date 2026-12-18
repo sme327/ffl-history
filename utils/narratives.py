@@ -215,7 +215,7 @@ KEEPER_LORE: dict[str, str] = {
     "Alvin Kamara": (
         "The engine of Brian Clark's keeper dynasty. Kamara's combination of rushing and receiving "
         "made him the perfect fantasy weapon in the modern era — and the fact that Clark kept him "
-        "year after year turned a great pick into a multi-championship foundation."
+        "year after year turned a great pick into the foundation of a five-year run."
     ),
     "Chris Johnson": (
         "CJ2K entered this league on the back of the most dominant rushing season in modern NFL history. "
@@ -228,8 +228,8 @@ KEEPER_LORE: dict[str, str] = {
         "A symbol of the modern keeper strategy: find a TE early, keep him forever."
     ),
     "Le'Veon Bell": (
-        "Bell's combination of vision, patience, and receiving ability made him one of the most kept "
-        "backs of his era. Before the Pittsburgh holdout changed everything, he was the definition "
+        "Bell's combination of vision, patience, and receiving ability made him a first-round pick in "
+        "six straight drafts, 2014 through 2019. Before the Pittsburgh holdout changed everything, he was the definition "
         "of what a modern fantasy running back could be."
     ),
     "Antonio Brown": (
@@ -249,7 +249,7 @@ KEEPER_LORE: dict[str, str] = {
     ),
     "Shaun Alexander": (
         "The workhorse era's original franchise player. Alexander's MVP season in 2005 — 1,880 yards and "
-        "27 touchdowns — arrived the same year this league introduced keepers. Whoever had him at that "
+        "27 touchdowns — arrived in the league's third keeper season. Whoever had him at that "
         "moment understood exactly what they were holding. Five straight keeps. The right call."
     ),
     "David Johnson": (
@@ -353,7 +353,7 @@ MANAGER_IDENTITY: dict[str, str] = {
     "Brian Clark":     "The keeper architect. Patient, systematic, and ruthlessly consistent.",
     "Jamie":           "Never wastes a trip to the playoffs. One of the most efficient champions in league history.",
     "Fadi":            "A perennial force who made them wait — then closed it by 0.12 points. Three runner-ups and one title, settled in the closest final in league history.",
-    "Kevin Swanson":   "The iron man. Eighteen seasons of showing up, competing, and refusing to rebuild.",
+    "Kevin Swanson":   "The iron man. Every season since joining in 2002 — showing up, competing, and refusing to rebuild.",
     "Kevin O'Boyle":   "The quiet contender. Always in the mix, rarely out of playoff contention.",
     "Evan":            "High ceiling, high variance. When Evan peaks, he wins it all.",
     "Thomas":          "Methodical and multi-dimensional. Built for long-term success.",
@@ -371,7 +371,7 @@ SEASON_HOOKS: dict[int, str] = {
     2002: "Year two. The rituals were forming. The rivalries were real.",
     2003: "LaDainian Tomlinson. Need anything else?",
     2004: "The dynasty conversation was getting louder.",
-    2005: "Everything changed when the keepers came.",
+    2005: "The third year of keepers, and Shaun Alexander's MVP season.",
     2006: "The workhorse era. One back to rule them all.",
     2007: "The most stat-packed NFL season in history. The fantasy points were everywhere.",
     2008: "Chaos year. Nobody saw what was coming.",
@@ -407,8 +407,8 @@ RIVALRY_PLAQUES: dict[tuple[str, str], str] = {
     ("Brian Clark", "Dominic"): (
         "Brian Clark owned Dominic in the regular season, winning 21 of 29 matchups — "
         "the most dominant long-running RS record in league history. But when January "
-        "arrived, Dominic owned Clark. Three playoff eliminations. Two championship game "
-        "victories. The rivalry that proves regular season supremacy means nothing when "
+        "arrived, Dominic owned Clark. Three playoff eliminations. Two championship "
+        "games, one apiece: Clark in 2010, Dominic in 2023. The rivalry that proves regular season supremacy means nothing when "
         "the stakes are highest."
     ),
     ("Dominic", "Kevin O'Boyle"): (
@@ -423,8 +423,8 @@ RIVALRY_PLAQUES: dict[tuple[str, str], str] = {
         "The closest final in league history. One trophy each. Completely unresolved."
     ),
     ("Brian Clark", "Kevin O'Boyle"): (
-        "Thirty regular season meetings. Five playoff matchups. Fifteen wins each across "
-        "both formats. They have contested some of the most important games in league "
+        "Thirty regular season meetings, fifteen wins each. Five playoff matchups, three "
+        "of them won by O'Boyle. They have contested some of the most important games in league "
         "history — yet they have never met in a championship game. "
         "The rivalry that climbed higher every season but never quite reached the summit."
     ),
@@ -473,8 +473,8 @@ RIVALRY_PLAQUES: dict[tuple[str, str], str] = {
         "championship meeting between them. Dominic won that one too."
     ),
     ("Evan", "Shawn"): (
-        "Fifteen wins each in twenty-nine meetings. Two playoff appearances together. "
-        "A rivalry built on mutual respect and identical records — one of the most "
+        "Fifteen wins to fourteen in twenty-nine regular-season meetings, through 2025. Two playoff "
+        "appearances together. A rivalry built on mutual respect and near-identical records — one of the most "
         "balanced long-term matchups the league has ever produced."
     ),
 }

@@ -23444,7 +23444,7 @@
         },
         "identity": {
           "type": "scalar",
-          "value": "The iron man. Eighteen seasons of showing up, competing, and refusing to rebuild."
+          "value": "The iron man. Every season since joining in 2002 — showing up, competing, and refusing to rebuild."
         },
         "seasons": {
           "type": "list",
