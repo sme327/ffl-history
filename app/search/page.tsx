@@ -7,7 +7,6 @@ export default function SearchPage() {
   return (
     <>
       <div className="room-title">
-        <div className="eyebrow">Know the name but not the room?</div>
         <h1>SEARCH</h1>
       </div>
       <SearchBox entries={searchIndex()} />

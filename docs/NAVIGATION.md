@@ -6,19 +6,19 @@ How a visitor finds things in the museum. Decided 2026-12-17 by the commissioner
 
 Four wings, each with a few rooms. **The model lives in one file, `lib/nav.ts`.** The top bar, the second bar, the footer, Home and Search all read from it, so a room has one name everywhere.
 
-| Wing | Question | Rooms |
-|---|---|---|
-| **This Season** (`/seasons/2026`) | What's happening now? | Overview · This Week (`/program`) · Season Review · All Issues · The Show |
-| **The Story** (`/timeline`) | What happened? | Timeline · Season Archive · League History · Champions |
-| **The People** (`/managers`) | Who are these people? | Managers · Franchises · Rivalries |
-| **The Draft Room** (`/draft`) | How were teams built? | Draft Center · Keeper Hall |
+| Wing | Rooms |
+|---|---|
+| **This Season** (`/seasons/2026`) | Overview · This Week (`/program`) · Season Review · All Issues · The Show |
+| **The Story** (`/timeline`) | Timeline · Season Archive · League History · Champions |
+| **The People** (`/managers`) | Managers · Franchises · Rivalries |
+| **The Draft Room** (`/draft`) | Draft Center · Keeper Hall |
 
 The logo is Home. Player pages belong to The Draft Room; the 2026 season pages (`/seasons/2026…`) belong to This Season, every other season to The Story.
 
 ## The pieces
 
 - **Top bar:** four wings and a search icon (`NavLinks`). Short labels on phones, so there is no menu to open.
-- **Second bar:** the current wing's rooms (`SubNav`), the same place on every page. Both bars are sticky.
+- **Second bar:** the current wing's rooms (`SubNav`), right-aligned under the wings, the same place on every page. No label in front of it. Both bars are sticky.
 - **Breadcrumb:** on a detail page (a manager, a season, a head-to-head), a "Wing › Room" trail back (`Crumbs`).
 - **Footer:** "Next in this wing", the other wings, and a full site map (`WingNext`, the sitemap in `app/layout.tsx`).
 - **"On this page":** a jump list on the long rooms (Keepers, Champions, Draft, History, Rivalries), `app/components/jump-nav.tsx`. Each section heading carries an `id`.

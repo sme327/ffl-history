@@ -37,7 +37,6 @@ export function SubNav() {
   return (
     <div className="subnav">
       <div className="subnav-inner">
-        <span className="subnav-question">{wing.question}</span>
         <div className="subnav-rooms">
           {wing.rooms.map((r) => (
             <a key={r.href} href={r.href} className={room?.href === r.href ? "active" : undefined} aria-current={room?.href === r.href ? "page" : undefined}>

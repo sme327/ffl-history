@@ -13,7 +13,6 @@ export type Wing = {
   id: "season" | "story" | "people" | "draft";
   label: string; // top bar, wide screens
   short: string; // top bar, phones
-  question: string; // what the visitor is trying to do
   blurb: string;
   landing: string;
   rooms: Room[];
@@ -24,7 +23,6 @@ export const WINGS: Wing[] = [
     id: "season",
     label: "This Season",
     short: "Season",
-    question: "What's happening now?",
     blurb: "The weekly Program, the season review, and the show. The live part of the museum.",
     landing: "/seasons/2026",
     rooms: [
@@ -39,7 +37,6 @@ export const WINGS: Wing[] = [
     id: "story",
     label: "The Story",
     short: "Story",
-    question: "What happened?",
     blurb: "Twenty-five years: every title, every season, every turning point.",
     landing: "/timeline",
     rooms: [
@@ -53,7 +50,6 @@ export const WINGS: Wing[] = [
     id: "people",
     label: "The People",
     short: "People",
-    question: "Who are these people?",
     blurb: "The managers, the seats they held, and who still hates whom.",
     landing: "/managers",
     rooms: [
@@ -66,7 +62,6 @@ export const WINGS: Wing[] = [
     id: "draft",
     label: "The Draft Room",
     short: "Draft",
-    question: "How were teams built?",
     blurb: "Draft habits, keeper loyalty, and the players nobody could let go.",
     landing: "/draft",
     rooms: [

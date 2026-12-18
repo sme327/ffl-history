@@ -209,7 +209,6 @@ export default function HomePage() {
       <div className="grid cols-2 wing-cards">
         {WINGS.map((w) => (
           <div className="card wing-card" key={w.id}>
-            <div className="eyebrow">{w.question}</div>
             <h3><a href={w.landing}>{w.label}</a></h3>
             <p>{w.blurb}</p>
             <ul className="wing-rooms">

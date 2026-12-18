@@ -9,7 +9,6 @@ export default function AllIssuesPage() {
   return (
     <>
       <div className="room-title">
-        <div className="eyebrow">Every week, in one place</div>
         <h1>ALL ISSUES</h1>
         <p>A preview before the games, a recap after. Open either.</p>
       </div>
