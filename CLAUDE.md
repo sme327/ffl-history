@@ -101,6 +101,12 @@ Raw data should support the story, not dominate it.
 
 ⸻
 
+Navigation
+
+The site is organized into four wings (This Season, The Story, The People, The Draft Room), each with a few rooms. The model lives in `lib/nav.ts`; see `docs/NAVIGATION.md` before adding or renaming a page.
+
+⸻
+
 Page Ownership
 
 Home

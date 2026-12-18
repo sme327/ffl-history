@@ -23,7 +23,7 @@ repo and its own deploy). Same layout as the other league folders.
 | `app/`, `lib/`, `public/`, `worker/` | History site source |
 | `data/` | Scraped and curated league data (see `docs/DATA_GUIDE.md`) |
 | `scripts/`, `*.py` at root | Yahoo scraper and data-build scripts (documented below) |
-| `docs/` | `docs/DATA_GUIDE.md` plus `reviews/` — dated product, site, and visual-asset reviews and plans |
+| `docs/` | `docs/DATA_GUIDE.md`, `docs/NAVIGATION.md` (the four-wing model and how to add a room), plus `reviews/` — dated product, site, and visual-asset reviews and plans |
 | `archive/` | Retired Streamlit site and one-off fix scripts |
 
 ## Running the site

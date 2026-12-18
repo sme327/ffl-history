@@ -1,4 +1,4 @@
-import { Recap, RecapPlayoff, slugify, managerIconPath, managerIconSmPath } from "@/lib/data";
+import { Recap, RecapPlayoff, slugify, managerIconPath, managerIconSmPath, pairHref } from "@/lib/data";
 import { gameFacts, ordinal, pts, seriesLine } from "@/lib/recap";
 import { shortName } from "@/lib/program-names";
 import { ProgramIssuePills, ProgramTabs } from "./program-tabs";
@@ -132,7 +132,7 @@ export function PlayoffRecapView({ recap }: { recap: Recap }) {
             )}
 
             <h3 className="po-h">The Ledger</h3>
-            <p className="po-small">{seriesLine(recap, g)} lifetime.</p>
+            <p className="po-small">{seriesLine(recap, g)} lifetime.{pairHref(g.a, g.b) && <> <a href={pairHref(g.a, g.b)!}>Full series →</a></>}</p>
             <div className="po-two">
               {([["winner", pg.winner], ["loser", pg.loser]] as const).map(([side, m]) => {
                 const rr = side === "winner" ? pg.winner_round_record : pg.loser_round_record;

@@ -1,4 +1,4 @@
-import { ProgramIssue, ProgramCard, site, slugify, managerIconSmPath } from "@/lib/data";
+import { ProgramIssue, ProgramCard, site, slugify, managerIconSmPath, pairHref } from "@/lib/data";
 import { shortName, shortenNames } from "@/lib/program-names";
 import { ProgramTabs, ProgramIssuePills } from "./program-tabs";
 import { PlayoffView } from "./playoff-view";
@@ -109,6 +109,7 @@ export function IssueView({ issue }: { issue: ProgramIssue }) {
               {card.facts.record_po[card.manager_a] + card.facts.record_po[card.manager_b] > 0 && (
                 <> · {card.facts.record_po[card.manager_a]}–{card.facts.record_po[card.manager_b]} playoffs</>
               )}
+              {pairHref(card.manager_a, card.manager_b) && <> · <a href={pairHref(card.manager_a, card.manager_b)!}>full series</a></>}
             </div>
             {card.facts.record[card.manager_a] + card.facts.record[card.manager_b] > 0 && (
               <div

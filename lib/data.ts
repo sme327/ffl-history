@@ -802,3 +802,36 @@ export function playerHistory(slug: string): PlayerHistory | null {
     chains: keeperHall.immortals.filter((c) => c.player_name === name),
   };
 }
+
+// ── Head-to-head pages (/rivalries/[slug]) ───────────────────────────────────
+// Emitted by scripts/build_site_data.py for every pair that has ever met.
+
+export type RivalryDetail = {
+  summary: RivalrySummary & {
+    rs_a_pct: number; balance: number; recent_games: number;
+    pl_a_wins: number; pl_b_wins: number;
+    final_games: number; final_a_wins: number; final_b_wins: number;
+    a_biggest_win: number; b_biggest_win: number; closest_game: number | null;
+  };
+  detail: {
+    rs: { rows: { season: number; week: number; winner: string; a_score: number; b_score: number; margin: number }[] };
+    playoffs: { rows: { season: number; game_type: string; winner_mgr: string; a_score: number; b_score: number; margin: number }[] };
+  };
+};
+
+export function rivalryDetail(slug: string): RivalryDetail | null {
+  return readMaybe<RivalryDetail>(`rivalries/${slug}`);
+}
+
+/** Mirrors pair_slug() in scripts/build_site_data.py. */
+export function pairSlug(a: string, b: string): string {
+  return [slugify(a), slugify(b)].sort().join("-vs-");
+}
+
+const rivalrySlugs = new Set(rivalryIndex.map((r) => r.slug));
+
+/** The head-to-head page for two managers, or null if they have never met. */
+export function pairHref(a: string, b: string): string | null {
+  const slug = pairSlug(a, b);
+  return rivalrySlugs.has(slug) ? `/rivalries/${slug}` : null;
+}

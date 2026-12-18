@@ -1,4 +1,5 @@
 import { franchiseIndex, franchiseRivalries, programIndex, rivalriesView, rivalryIndex, slugify, managerIconPath, managerIconSmPath, franchiseBadgePath } from "@/lib/data";
+import { JumpNav } from "@/app/components/jump-nav";
 
 export const metadata = { title: "Rivalries · {insert witty name here} Museum" };
 
@@ -41,7 +42,16 @@ export default function RivalriesPage() {
         ))}
       </div>
 
-      <h2>Top Rivalries</h2>
+      <JumpNav items={[
+        ["Top Rivalries", "top-rivalries"],
+        ["Championship Game Record", "championship-game-record"],
+        ["Playoff Executioners", "playoff-executioners"],
+        ["Hall of Pain", "hall-of-pain"],
+        ["Franchise Rivalries", "franchise-rivalries"],
+        ["Every Matchup", "every-matchup"],
+      ]} />
+
+      <h2 id="top-rivalries">Top Rivalries</h2>
       <div className="grid cols-2">
         {top.map((r) => (
           <div className="card" key={r.slug}>
@@ -58,11 +68,14 @@ export default function RivalriesPage() {
               {r.close_games} game{r.close_games === 1 ? "" : "s"} decided by under a score ·{" "}
               {r.first_meeting}–{r.last_meeting}
             </div>
+            <div style={{ marginTop: "0.5rem" }}>
+              <a href={`/rivalries/${r.slug}`}>The full series →</a>
+            </div>
           </div>
         ))}
       </div>
 
-      <h2>Championship Game Record</h2>
+      <h2 id="championship-game-record">Championship Game Record</h2>
       <div className="scroll-x">
         <table>
           <thead>
@@ -81,7 +94,7 @@ export default function RivalriesPage() {
         </table>
       </div>
 
-      <h2>Playoff Executioners</h2>
+      <h2 id="playoff-executioners">Playoff Executioners</h2>
       <div className="grid cols-2">
         <div className="card">
           <div className="eyebrow">Most Eliminations Delivered</div>
@@ -103,7 +116,7 @@ export default function RivalriesPage() {
         </div>
       </div>
 
-      <h2>Hall of Pain</h2>
+      <h2 id="hall-of-pain">Hall of Pain</h2>
       <div className="grid cols-2">
         <div className="card">
           <div className="eyebrow">Worst Head-to-Head</div>
@@ -132,7 +145,7 @@ export default function RivalriesPage() {
           </p>
         </div>
       </div>
-      <h2>Franchise Rivalries</h2>
+      <h2 id="franchise-rivalries">Franchise Rivalries</h2>
       <p style={{ marginTop: "-0.5rem" }}>
         Franchises are institutions — these are the seats that have met most
         often, whoever was holding them.
@@ -167,7 +180,7 @@ export default function RivalriesPage() {
         </table>
       </div>
 
-      <h2>Every Matchup</h2>
+      <h2 id="every-matchup">Every Matchup</h2>
       <p style={{ marginTop: "-0.5rem" }}>
         All {totals.pairs} manager pairings, ranked by rivalry score. The
         Streamlit explorer was a pair of dropdowns; here every matchup is on the
@@ -179,7 +192,7 @@ export default function RivalriesPage() {
             <tr>
               <th>Matchup</th><th className="num">Games</th><th>Record</th>
               <th className="num">Playoffs</th><th className="num">Close</th>
-              <th className="num">Span</th><th className="num">Score</th>
+              <th className="num">Span</th><th className="num">Score</th><th>Series</th>
             </tr>
           </thead>
           <tbody>
@@ -196,6 +209,7 @@ export default function RivalriesPage() {
                 <td className="num">{r.close_games}</td>
                 <td className="num muted">{r.first_meeting}–{r.last_meeting}</td>
                 <td className="num gold">{r.rivalry_score}</td>
+                <td><a href={`/rivalries/${r.slug}`}>Open →</a></td>
               </tr>
             ))}
           </tbody>

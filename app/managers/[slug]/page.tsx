@@ -1,5 +1,5 @@
 import { SeasonTrends } from "@/app/components/charts";
-import { managerIndex, managerProfile, slugify, managerIconPath, managerIconSmPath } from "@/lib/data";
+import { managerIndex, managerProfile, slugify, managerIconPath, managerIconSmPath, pairHref } from "@/lib/data";
 import { Trophy } from "@/app/components/icons";
 
 export function generateStaticParams() {
@@ -126,7 +126,7 @@ export default async function ManagerPage({
           <thead>
             <tr>
               <th>Opponent</th><th className="num">GP</th><th>W-L</th>
-              <th className="num">Win%</th><th className="num">PF</th><th className="num">PA</th>
+              <th className="num">Win%</th><th className="num">PF</th><th className="num">PA</th><th>Series</th>
             </tr>
           </thead>
           <tbody>
@@ -141,6 +141,7 @@ export default async function ManagerPage({
                 <td className="num">{Math.round(h.win_pct * 100)}%</td>
                 <td className="num">{h.pf.toLocaleString()}</td>
                 <td className="num muted">{h.pa.toLocaleString()}</td>
+                <td>{pairHref(profile.name, h.opp_manager) ? <a href={pairHref(profile.name, h.opp_manager)!}>Open →</a> : <span className="muted">—</span>}</td>
               </tr>
             ))}
           </tbody>

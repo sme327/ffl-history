@@ -1,4 +1,4 @@
-import { Recap, RecapPlayer, site, slugify, managerIconPath, managerIconSmPath } from "@/lib/data";
+import { Recap, RecapPlayer, site, slugify, managerIconPath, managerIconSmPath, pairHref } from "@/lib/data";
 import { awardPairs, bestWorst, gameFacts, ordinal, performanceRows, pts, recordLines, seriesLine, type AwardCard } from "@/lib/recap";
 import { shortName } from "@/lib/program-names";
 import { ProgramIssuePills, ProgramTabs } from "./program-tabs";
@@ -202,7 +202,7 @@ export function RecapView({ recap }: { recap: Recap }) {
               <div className="program-record">
                 {pts(tw.actual)}–{pts(tl.actual)}
               </div>
-              <div className="program-record-label">{seriesLine(recap, g)} lifetime</div>
+              <div className="program-record-label">{seriesLine(recap, g)} lifetime{pairHref(w, l) && <> · <a href={pairHref(w, l)!}>full series</a></>}</div>
               <div className="recap-lines">
                 <span>
                   {shortName(w)}: proj {pts(tw.projected)} · best {pts(tw.optimal)}

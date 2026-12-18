@@ -39,27 +39,31 @@ export function programLanding(): { kind: "preview" | "recap"; slug: string } | 
   return { kind: "recap", slug: recap.slug };
 }
 
-/** Every issue so far, newest first; each pill opens that week's newest tab. */
+/** Every issue so far, one row per week. Each week links to its newest tab. */
+export function allIssues(): { slug: string; season: number; week: number; preview: boolean; recap: boolean }[] {
+  const bySlug = new Map<string, { slug: string; season: number; week: number; preview: boolean; recap: boolean }>();
+  for (const i of programIndex) bySlug.set(i.slug, { slug: i.slug, season: i.season, week: i.week, preview: true, recap: false });
+  for (const i of recapIndex) {
+    const cur = bySlug.get(i.slug);
+    bySlug.set(i.slug, { slug: i.slug, season: i.season, week: i.week, preview: cur?.preview ?? false, recap: true });
+  }
+  return [...bySlug.values()].sort((a, b) => b.season - a.season || b.week - a.week);
+}
+
+/** The end of an issue: the week before, the week after, and the full list.
+ * (This used to be a row of every issue as a pill; the list is its own page now.) */
 export function ProgramIssuePills({ slug }: { slug: string }) {
-  const bySlug = new Map<string, { season: number; week: number; recap: boolean }>();
-  for (const i of programIndex) bySlug.set(i.slug, { season: i.season, week: i.week, recap: false });
-  for (const i of recapIndex) bySlug.set(i.slug, { season: i.season, week: i.week, recap: true });
-  const issues = [...bySlug.entries()].sort((a, b) => b[1].season - a[1].season || b[1].week - a[1].week);
-  if (issues.length < 2) return null;
+  const issues = allIssues();
+  const i = issues.findIndex((x) => x.slug === slug);
+  if (issues.length < 2 || i < 0) return null;
+  const newer = issues[i - 1];
+  const older = issues[i + 1];
+  const href = (x: { slug: string; recap: boolean }) => (x.recap ? `/program/${x.slug}/recap` : `/program/${x.slug}`);
   return (
-    <>
-      <h2>Back Issues</h2>
-      <div className="chron-years">
-        {issues.map(([s, i]) => (
-          <a
-            className={`year-pill${s === slug ? " gold-pill" : ""}`}
-            key={s}
-            href={i.recap ? `/program/${s}/recap` : `/program/${s}`}
-          >
-            {i.season} wk {i.week}
-          </a>
-        ))}
-      </div>
-    </>
+    <nav className="issue-nav" aria-label="Other issues">
+      {older ? <a href={href(older)}>← Week {older.week}</a> : <span />}
+      <a className="issue-nav-all" href="/program/issues">All issues</a>
+      {newer ? <a href={href(newer)}>Week {newer.week} →</a> : <span />}
+    </nav>
   );
 }

@@ -10,7 +10,8 @@ commissioner can send to the league.
 
 `/program` opens on the newest published tab: the finished week's Recap from Tuesday until the next
 week's preview exists *with its copy*, then that preview. The logic is `programLanding()` in
-`app/program/program-tabs.tsx`. Back Issues pills link every week's newest tab.
+`app/program/program-tabs.tsx`. Each issue ends with previous / next week links and a link to
+`/program/issues`, the one-row-per-week list (see `docs/NAVIGATION.md`).
 
 Decided 2026-09-15 by the commissioner:
 - a Recap for both museum leagues (this one and Dynasty 22)

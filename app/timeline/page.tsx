@@ -11,7 +11,7 @@ export default function TimelinePage() {
       <div className="room-scrim" />
       <div className="room-title">
         <div className="eyebrow">What happened?</div>
-        <h1>LEAGUE TIMELINE</h1>
+        <h1>TIMELINE</h1>
         <p>The historical spine of the league — every era, every turning point.</p>
       </div>
 

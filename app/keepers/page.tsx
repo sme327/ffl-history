@@ -1,6 +1,7 @@
 import { PositionShareBar } from "@/app/components/charts";
 import { keeperHall, slugify, managerIconPath, managerIconSmPath } from "@/lib/data";
 import { Trophies } from "@/app/components/icons";
+import { JumpNav } from "@/app/components/jump-nav";
 
 const POSITION_COLORS: Record<string, string> = {
   RB: "#22C55E", WR: "#3B82F6", QB: "#EF4444",
@@ -43,7 +44,20 @@ export default function KeeperHallPage() {
       </div>
 
       {/* Entry points: find yourself, or find a player. */}
-      <h2>Find Your Keepers</h2>
+      <JumpNav items={[
+        ["Find Your Keepers", "find-your-keepers"],
+        ["Keeper Lore", "keeper-lore"],
+        ["Keeper Rule Evolution", "keeper-rule-evolution"],
+        ["The Immortals", "the-immortals"],
+        ["Players on Championship Rosters", "players-on-championship-rosters"],
+        ["Keeper Position Analysis", "keeper-position-analysis"],
+        ["When Great Keeper Runs Ended", "when-great-keeper-runs-ended"],
+        ["Keeper Records & Superlatives", "keeper-records-and-superlatives"],
+        ["Player Keeper Timelines", "player-keeper-timelines"],
+        ["Most Kept", "most-kept"],
+      ]} />
+
+      <h2 id="find-your-keepers">Find Your Keepers</h2>
       <div className="grid cols-4">
         {dna.map((d) => (
           <a className="card" key={d.manager} href={`/keepers/${slugify(d.manager)}`}>
@@ -57,7 +71,7 @@ export default function KeeperHallPage() {
         ))}
       </div>
 
-      <h2>Keeper Lore</h2>
+      <h2 id="keeper-lore">Keeper Lore</h2>
       <p style={{ marginTop: "-0.5rem" }}>
         The players who became institutions — written down, not computed.
       </p>
@@ -78,7 +92,7 @@ export default function KeeperHallPage() {
         ))}
       </div>
 
-      <h2>Keeper Rule Evolution</h2>
+      <h2 id="keeper-rule-evolution">Keeper Rule Evolution</h2>
       <div className="card">
         <p style={{ marginTop: 0 }}>
           Keepers per season since the rule arrived. The league went from no
@@ -106,7 +120,7 @@ export default function KeeperHallPage() {
         </div>
       </div>
 
-      <h2>The Immortals</h2>
+      <h2 id="the-immortals">The Immortals</h2>
       <div className="grid cols-2">
         {chains.slice(0, 8).map((chain) => (
           <div className="card" key={`${chain.player_name}-${chain.seasons[0]}`}>
@@ -127,7 +141,7 @@ export default function KeeperHallPage() {
         ))}
       </div>
 
-      <h2>Players on Championship Rosters</h2>
+      <h2 id="players-on-championship-rosters">Players on Championship Rosters</h2>
       <p style={{ marginTop: "-0.5rem" }}>
         Every player kept on a title-winning roster — the common thread in
         championship runs.
@@ -152,7 +166,7 @@ export default function KeeperHallPage() {
         ))}
       </div>
 
-      <h2>Keeper Position Analysis</h2>
+      <h2 id="keeper-position-analysis">Keeper Position Analysis</h2>
       <p style={{ marginTop: "-0.5rem" }}>
         What each manager protects, by position.
       </p>
@@ -169,7 +183,7 @@ export default function KeeperHallPage() {
         ))}
       </div>
 
-      <h2>When Great Keeper Runs Ended</h2>
+      <h2 id="when-great-keeper-runs-ended">When Great Keeper Runs Ended</h2>
       <p style={{ marginTop: "-0.5rem" }}>
         Every multi-season run that has already finished — and the year the
         manager finally let go.
@@ -201,7 +215,7 @@ export default function KeeperHallPage() {
           ))}
       </div>
 
-      <h2>Keeper Records &amp; Superlatives</h2>
+      <h2 id="keeper-records-and-superlatives">Keeper Records &amp; Superlatives</h2>
       <div className="grid cols-3">
         {[
           ["Longest Single Streak", `${chains[0].streak_len} seasons`,
@@ -222,7 +236,7 @@ export default function KeeperHallPage() {
         ))}
       </div>
 
-      <h2>Player Keeper Timelines</h2>
+      <h2 id="player-keeper-timelines">Player Keeper Timelines</h2>
       <p style={{ marginTop: "-0.5rem" }}>
         The most-kept players and the seasons they were protected.
       </p>
@@ -246,7 +260,7 @@ export default function KeeperHallPage() {
         })}
       </div>
 
-      <h2>Most Kept</h2>
+      <h2 id="most-kept">Most Kept</h2>
       <div className="scroll-x">
         <table>
           <thead>

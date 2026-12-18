@@ -1,8 +1,15 @@
-import { home, site, slugify, managerIconPath } from "@/lib/data";
+import { home, site, slugify, managerIconPath, programIssue, programRecap } from "@/lib/data";
 import { Trophies } from "@/app/components/icons";
+import { programLanding } from "@/app/program/program-tabs";
+import { WINGS } from "@/lib/nav";
 
 export default function HomePage() {
   const { stats, current_champion: champ, legends, drought, storylines } = home;
+  const landing = programLanding();
+  const landingRecap = landing?.kind === "recap" ? programRecap(landing.slug) : null;
+  const landingIssue = landing?.kind === "preview" ? programIssue(landing.slug) : null;
+  const week = landingRecap?.week ?? landingIssue?.week;
+  const weekTitle = landingRecap?.copy?.theme ?? landingIssue?.copy?.theme ?? landingIssue?.round_label ?? null;
 
   return (
     <>
@@ -26,6 +33,25 @@ export default function HomePage() {
         </div>
       </header>
       <hr className="divider" />
+
+      <form className="home-search" role="search" action="/search" method="get">
+        <input className="search-input" type="search" name="q" placeholder="Find a manager, a season, a player, a rivalry…" aria-label="Search the museum" />
+      </form>
+
+      {landing && week != null && (
+        <div className="grid cols-2 home-now">
+          <a className="card" href={landing.kind === "recap" ? `/program/${landing.slug}/recap` : `/program/${landing.slug}`}>
+            <div className="eyebrow">This week · The Program</div>
+            <h3 className="gold">Week {week} {landing.kind === "recap" ? "Recap" : "Preview"}{weekTitle ? ` · ${weekTitle}` : ""}</h3>
+            <div className="muted">The newest issue, for the league group chat.</div>
+          </a>
+          <a className="card" href="/seasons/2026">
+            <div className="eyebrow">The 2026 season</div>
+            <h3 className="gold">Standings, the season review, the show</h3>
+            <div className="muted">Everything about this year, in one place.</div>
+          </a>
+        </div>
+      )}
 
       {champ && (
         <>
@@ -176,27 +202,22 @@ export default function HomePage() {
         </div>
       </div>
       <div className="section-centre">
-        <div className="eyebrow">Museum Destinations</div>
-        <h2>Explore the Exhibits</h2>
-        <p style={{ marginTop: 0 }}>Every section is a destination. Start anywhere.</p>
+        <div className="eyebrow">Four wings</div>
+        <h2>Explore the Museum</h2>
+        <p style={{ marginTop: 0 }}>Pick a wing, then a room. Or just search.</p>
       </div>
-      <div className="grid three-up">
-        {[
-          ["trophy-room", "Trophy Room", "Every champion. Every dynasty. The immortal record of who won and how.", "/champions"],
-          ["timeline", "Timeline", "The historical spine of the league — every era, every turning point.", "/timeline"],
-          ["keeper-hall", "Keeper Hall", "25 years of attachment, loyalty, and the players nobody could let go.", "/keepers"],
-          ["draft-legends", "Draft Legends", "The obsessions, the archetypes, and the players everyone had to have.", "/draft"],
-          ["manager-files", "Manager Files", "Career plaques, rivalries, and records for every competitor.", "/managers"],
-          ["franchise-files", "Franchise Files", "Lineages, stewardship eras, and the franchises that built this league.", "/franchises"],
-        ].map(([icon, title, desc, href]) => (
-          <a className="card nav-card" key={href} href={href}>
-            <div className="eyebrow">Exhibit</div>
-            <div className="nav-card-icon">
-              <img src={`/museum/icons/exhibits/${icon}.svg`} alt="" />
-            </div>
-            <div className="nav-card-title">{title}</div>
-            <div className="nav-card-desc">{desc}</div>
-          </a>
+      <div className="grid cols-2 wing-cards">
+        {WINGS.map((w) => (
+          <div className="card wing-card" key={w.id}>
+            <div className="eyebrow">{w.question}</div>
+            <h3><a href={w.landing}>{w.label}</a></h3>
+            <p>{w.blurb}</p>
+            <ul className="wing-rooms">
+              {w.rooms.map((r) => (
+                <li key={r.href}><a href={r.href}>{r.label}</a></li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
 

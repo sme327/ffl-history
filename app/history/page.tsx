@@ -1,6 +1,7 @@
 import { ScoringEvolution, TitleBars } from "@/app/components/charts";
 import { leagueHistory, managerIndex, slugify, eraIconPath, managerIconPath, managerIconSmPath } from "@/lib/data";
 import { Trophies } from "@/app/components/icons";
+import { JumpNav } from "@/app/components/jump-nav";
 
 export const metadata = { title: "League History · {insert witty name here} Museum" };
 
@@ -56,14 +57,22 @@ export default function HistoryPage() {
       <div className="room-scrim" />
       <div className="room-title">
         <div className="eyebrow">How did the league evolve?</div>
-        <h1>THE EVOLUTION OF THE LEAGUE</h1>
+        <h1>LEAGUE HISTORY</h1>
         <p>
           This is not a statistics page. It’s a history page. The numbers exist to
           support the story of how this league changed over 25 years.
         </p>
       </div>
 
-      <h2>The Four Eras</h2>
+      <JumpNav items={[
+        ["The Four Eras", "the-four-eras"],
+        ["Scoring Evolution", "scoring-evolution"],
+        ["Competitive Balance", "competitive-balance"],
+        ["By the Numbers", "by-the-numbers"],
+        ["All-Time Manager Stats", "all-time-manager-stats"],
+      ]} />
+
+      <h2 id="the-four-eras">The Four Eras</h2>
       {eras.map((era) => (
         <div
           className="card"
@@ -105,7 +114,7 @@ export default function HistoryPage() {
         </div>
       ))}
 
-      <h2>Scoring Evolution</h2>
+      <h2 id="scoring-evolution">Scoring Evolution</h2>
       <div className="card">
         <ScoringEvolution
           points={scoring.by_season}
@@ -136,7 +145,7 @@ export default function HistoryPage() {
         </div>
       </div>
 
-      <h2>Competitive Balance</h2>
+      <h2 id="competitive-balance">Competitive Balance</h2>
       <div className="grid cols-4">
         {[
           [balance.unique_champions, "Unique Champions"],
@@ -160,7 +169,7 @@ export default function HistoryPage() {
         </p>
       </div>
 
-      <h2>By the Numbers</h2>
+      <h2 id="by-the-numbers">By the Numbers</h2>
       <div className="grid cols-3">
         {[
           ["Single-Week Record", `${records.week_high.points} pts`,
@@ -183,7 +192,7 @@ export default function HistoryPage() {
           </div>
         ))}
       </div>
-      <h2>All-Time Manager Stats</h2>
+      <h2 id="all-time-manager-stats">All-Time Manager Stats</h2>
       <p style={{ marginTop: "-0.5rem" }}>
         Career record is regular season plus championship-bracket playoffs.
         Consolation games don&rsquo;t count. They never did. Sorted by career wins.

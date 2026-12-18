@@ -1,4 +1,5 @@
 import { championsView, slugify, managerIconPath, managerIconSmPath } from "@/lib/data";
+import { JumpNav } from "@/app/components/jump-nav";
 
 export const metadata = { title: "Champions · {insert witty name here} Museum" };
 
@@ -18,7 +19,16 @@ export default function ChampionsPage() {
         </p>
       </div>
 
-      <h2>Championship Leaders</h2>
+      <JumpNav items={[
+        ["Championship Leaders", "championship-leaders"],
+        ["Championship Timeline", "championship-timeline"],
+        ["Dynasties", "dynasties"],
+        ["Championship Trivia", "championship-trivia"],
+        ["Championship Pain", "championship-pain"],
+        ["Every Final", "every-final"],
+      ]} />
+
+      <h2 id="championship-leaders">Championship Leaders</h2>
       <div className="grid cols-3">
         {leaders.map((m) => (
           <div className="card" key={m.manager}>
@@ -37,7 +47,7 @@ export default function ChampionsPage() {
         ))}
       </div>
 
-      <h2>Championship Timeline</h2>
+      <h2 id="championship-timeline">Championship Timeline</h2>
       <div className="card">
         {championsView.chronological.map((entry) => (
           <div key={entry.manager} className="chron-row">
@@ -63,7 +73,7 @@ export default function ChampionsPage() {
         ))}
       </div>
 
-      <h2>Dynasties</h2>
+      <h2 id="dynasties">Dynasties</h2>
       <div className="grid cols-2">
         {/* Only the league's defining dynasty gets the ornate artifact frame —
             seven gilt frames in one grid was the exact "gold everywhere"
@@ -89,7 +99,7 @@ export default function ChampionsPage() {
         ))}
       </div>
 
-      <h2>Championship Trivia</h2>
+      <h2 id="championship-trivia">Championship Trivia</h2>
       <div className="grid cols-3">
         {[
           ["Biggest Blowout", String(trivia.biggest_blowout.season),
@@ -121,7 +131,7 @@ export default function ChampionsPage() {
         ))}
       </div>
 
-      <h2>Championship Pain</h2>
+      <h2 id="championship-pain">Championship Pain</h2>
       <div className="grid cols-3">
         <div className="card">
           <div className="eyebrow">Most Runner-Up Finishes</div>
@@ -153,7 +163,7 @@ export default function ChampionsPage() {
         </div>
       </div>
 
-      <h2>Every Final</h2>
+      <h2 id="every-final">Every Final</h2>
       <div className="scroll-x">
         <table>
           <thead>

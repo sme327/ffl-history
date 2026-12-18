@@ -1,6 +1,7 @@
 import { PositionShareBar, PositionTrends } from "@/app/components/charts";
 import { draftCenter, draftExtras, slugify, managerIconPath, managerIconSmPath } from "@/lib/data";
 import { Trophies } from "@/app/components/icons";
+import { JumpNav } from "@/app/components/jump-nav";
 
 export const metadata = { title: "Draft Center · {insert witty name here} Museum" };
 
@@ -37,7 +38,16 @@ export default function DraftPage() {
         ))}
       </div>
 
-      <h2>The Ones They Couldn’t Quit</h2>
+      <JumpNav items={[
+        ["The Ones They Couldn’t Quit", "the-ones-they-couldn-t-quit"],
+        ["Draft DNA", "draft-dna"],
+        ["Position Trends", "position-trends"],
+        ["First Picks", "first-picks"],
+        ["Draft Records", "draft-records"],
+        ["Draft Hall of Fame & Shame", "draft-hall-of-fame-and-shame"],
+      ]} />
+
+      <h2 id="the-ones-they-couldn-t-quit">The Ones They Couldn’t Quit</h2>
       <div className="grid cols-2">
         {legends.slice(0, 8).map((player) => (
           <div
@@ -72,7 +82,7 @@ export default function DraftPage() {
         ))}
       </div>
 
-      <h2>Draft DNA</h2>
+      <h2 id="draft-dna">Draft DNA</h2>
       <p>
         Every manager has tells. This is 25 years of first-pick evidence — the
         player each manager took with their earliest live selection. In 2003,
@@ -106,7 +116,7 @@ export default function DraftPage() {
         ))}
       </div>
 
-      <h2>Position Trends</h2>
+      <h2 id="position-trends">Position Trends</h2>
       <p style={{ marginTop: "-0.5rem" }}>
         How first-round strategy shifted: the rise of zero-RB, the TE premium,
         the quarterback golden age.
@@ -115,7 +125,7 @@ export default function DraftPage() {
         <PositionTrends rows={positionTrends} colors={POSITION_COLORS} />
       </div>
 
-      <h2>First Picks</h2>
+      <h2 id="first-picks">First Picks</h2>
       <div className="grid cols-2">
         <div className="card">
           <div className="eyebrow">Most Taken With a First Pick</div>
@@ -145,7 +155,7 @@ export default function DraftPage() {
           </table>
         </div>
       </div>
-      <h2>Draft Records</h2>
+      <h2 id="draft-records">Draft Records</h2>
       <div className="grid cols-3">
         {[
           ["Most Drafted Players", records.most_drafted_players],
@@ -170,7 +180,7 @@ export default function DraftPage() {
         ))}
       </div>
 
-      <h2>Draft Hall of Fame &amp; Shame</h2>
+      <h2 id="draft-hall-of-fame-and-shame">Draft Hall of Fame &amp; Shame</h2>
       <div className="grid cols-2">
         {[
           ["Earliest QB Ever Taken", records.earliest_qb?.[0]],

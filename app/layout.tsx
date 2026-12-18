@@ -1,6 +1,7 @@
 import "./globals.css";
 import { site } from "@/lib/data";
-import { NavLinks } from "@/app/components/nav-links";
+import { NavLinks, SubNav, WingNext, Crumbs } from "@/app/components/nav-links";
+import { WINGS } from "@/lib/nav";
 
 export const metadata = {
   title: "{insert witty name here} Museum",
@@ -41,22 +42,37 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 className="nav-mono"
               />
             </a>
-            <input type="checkbox" id="nav-toggle" className="nav-toggle" hidden />
-            <label className="nav-burger" htmlFor="nav-toggle" aria-label="Toggle navigation">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke="currentColor" strokeWidth="2" strokeLinecap="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </label>
             <NavLinks />
           </div>
+          <SubNav />
         </nav>
-        <main className="wrap">{children}</main>
+        <main className="wrap">
+          <Crumbs />
+          {children}
+        </main>
         {/* Real HTML, not a picture of text: the SVG plaque set its line in a
             font that can never load inside an <img>, so every visitor got
             Arial — and the text was unselectable besides. */}
         <footer className="site-footer">
-          <div className="footer-plaque">
-            Est. {site.founded} · A private collection · Report a misfiled exhibit
+          <div className="footer-inner">
+            <WingNext />
+            <nav className="sitemap" aria-label="Site map">
+              {WINGS.map((w) => (
+                <div key={w.id} className="sitemap-col">
+                  <a className="sitemap-head" href={w.landing}>{w.label}</a>
+                  {w.rooms.map((r) => (
+                    <a key={r.href} href={r.href}>{r.label}</a>
+                  ))}
+                </div>
+              ))}
+              <div className="sitemap-col">
+                <a className="sitemap-head" href="/search">Search</a>
+                <a href="/">Home</a>
+              </div>
+            </nav>
+            <div className="footer-plaque">
+              Est. {site.founded} · A private collection · Report a misfiled exhibit
+            </div>
           </div>
         </footer>
         {/* Cloudflare Web Analytics */}

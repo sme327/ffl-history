@@ -13,7 +13,13 @@ export default function SeasonsPage() {
         <p>Every season is its own chapter. Start anywhere.</p>
       </div>
 
-      <div className="grid cols-3" style={{ marginTop: "1.5rem" }}>
+      <a className="card" style={{ marginTop: "1.5rem", display: "block" }} href="/seasons/2026">
+        <div className="eyebrow">2026 · In progress</div>
+        <h3 className="gold">The 2026 Season</h3>
+        <div className="muted">The live season: the weekly Program, the season review, and the standings.</div>
+      </a>
+
+      <div className="grid cols-3" style={{ marginTop: "1.25rem" }}>
         {[...seasonIndex].reverse().map((s) => (
           <a className="card" key={s.season} href={`/seasons/${s.season}`}>
             <div className="eyebrow">{s.season}</div>
