@@ -6,6 +6,16 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 // The V007 branch below is retained as historical code. The active Week 6
 // release has independent approvals, source hashes and roster/count conditions.
+
+// Upload-check reports are tracked records. Rewrite one only when something other than
+// the timestamp changed, so a repeat deploy of the same release leaves the tree clean.
+function writeReport(file,content){
+ try{
+  const strip=t=>JSON.stringify(JSON.parse(t),(k,v)=>k==='checkedAt'?undefined:v);
+  if(strip(fs.readFileSync(file,'utf8'))===strip(content))return;
+ }catch{}
+ fs.writeFileSync(file,content);
+}
 const current=JSON.parse(fs.readFileSync('docs/releases/show-media-current.json','utf8'));
 if(current.releaseId==='weekly-slate-2026-week-10-v003'){
  // Owner approved V002 on 2026-12-17; V003 removes only the review banner. Week 10 was
@@ -25,7 +35,7 @@ if(current.releaseId==='weekly-slate-2026-week-10-v003'){
   if(media.id!==current.releaseId)assert.deepEqual(media,previous.media.find(m=>m.id===media.id),'Prior media metadata changed: '+media.id);
  }
  const report={releaseId:current.releaseId,sha256:item.sha256,checkedAt:new Date().toISOString(),pass:true,exactMediaHashesVerified:true,approvedReviewSHA256:reviewed.sha256,changesFromApprovedReview:item.changesFromApprovedReview,otherMoviesUnchanged:true,lineupCheck:'not applicable: Week 10 played before publication'};
- fs.writeFileSync('docs/releases/weekly-slate-2026-week-10-v003-final-upload-check.json',JSON.stringify(report,null,2)+'\n');
+ writeReport('docs/releases/weekly-slate-2026-week-10-v003-final-upload-check.json',JSON.stringify(report,null,2)+'\n');
  console.log('Week 10 V003 upload gate passed: owner go, banner-only change from approved V002, all five other movies intact.');
  process.exit(0);
 }
@@ -47,7 +57,7 @@ if(current.releaseId==='episode02-halftime-adjustments-v004'){
   if(media.id!==current.releaseId)assert.deepEqual(media,previous.media.find(m=>m.id===media.id),'Prior media metadata changed');
  }
  const report={releaseId:current.releaseId,sha256:item.sha256,checkedAt:new Date().toISOString(),pass:true,exactMediaHashesVerified:true,exactApprovedReviewUsed:true,otherMoviesUnchanged:true,ownerApproval:'FFL Show/episodes/002-cross-division-check-in/OWNER_APPROVAL_V004.json',newLineupCheckRequired:false,reason:'Picture-only historical roll-call revision to the approved retrospective; no audio, caption, timing or lineup claim changed.'};
- fs.writeFileSync('docs/releases/episode02-v004-final-upload-check.json',JSON.stringify(report,null,2)+'\n');
+ writeReport('docs/releases/episode02-v004-final-upload-check.json',JSON.stringify(report,null,2)+'\n');
  console.log('V004 upload gate passed: exact approved movie, unchanged audio/timing, four prior movies intact.');
  process.exit(0);
 }
@@ -65,7 +75,7 @@ if(current.releaseId==='episode02-halftime-adjustments-v003'){
  assert(qa.approvedReviewComparisons.length>=30);assert(qa.v001AndV002AndReviewV003Preserved);
  for(const media of current.media){const bytes=fs.readFileSync(path.join('public',media.video));assert(bytes.length<25*1024**2);assert.equal(bytes.length,media.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),media.sha256,'Changed movie: '+media.id);}
  const report={releaseId:current.releaseId,sha256:item.sha256,checkedAt:new Date().toISOString(),pass:true,exactMediaHashesVerified:true,ownerApproval:'FFL Show/episodes/002-cross-division-check-in/OWNER_APPROVAL_V003.json',newLineupCheckRequired:false,reason:'Approved retrospective through Week 7 and schedule-led Week 8 preview; no current starter/bench or projection-dependent exchange.'};
- fs.writeFileSync('docs/releases/episode02-v003-final-upload-check.json',JSON.stringify(report,null,2)+'\n');
+ writeReport('docs/releases/episode02-v003-final-upload-check.json',JSON.stringify(report,null,2)+'\n');
  console.log('Episode 2 upload gate passed: owner go, clean approved content, unchanged audio/timing, all exact movie hashes.');
  process.exit(0);
 }
@@ -85,7 +95,7 @@ if(current.releaseId==='weekly-slate-2026-week-07-v003'){
  assert.equal(qa.reviewBanner,false);assert.equal(qa.selectedTakes,52);assert.equal(qa.approvedReviewComparisons.length,70);
  assert.equal(qa.captionTextMatchesApprovedSources,true);assert.equal(qa.alignmentChecks.length,52);
  const report={releaseId:current.releaseId,sha256:item.sha256,checkedAt:new Date().toISOString(),pass:true,exactMediaHashesVerified:true,ownerApproval:'FFL Show/weekly/2026-week-07/OWNER_APPROVAL_V002.json',lineupRecheckWaived:true,lineupRecheckWaiverMessage:approval.lineupRecheckWaiverMessage,currentLineupsCertified:false,cardDataRemainsAsOf:'2026-10-24 ~20:35 PDT',note:'Owner explicitly directed publication without another lineup check. No fresh Yahoo capture is claimed; approved audio/cards and Saturday stamps remain unchanged.'};
- fs.writeFileSync('docs/releases/weekly-slate-2026-week-07-final-upload-check.json',JSON.stringify(report,null,2)+'\n');
+ writeReport('docs/releases/weekly-slate-2026-week-07-final-upload-check.json',JSON.stringify(report,null,2)+'\n');
  console.log('Week 7 upload gate passed: approved clean cut, exact hashes, technical QA and explicit owner waiver of further lineup verification. No Yahoo check requested.');
  process.exit(0);
 }
@@ -111,11 +121,26 @@ if(current.releaseId==='weekly-slate-2026-week-06-v004'){
  for(const [key,value]of Object.entries(check.conditions))assert.equal(value,key!=='V2_revY','STOP: spoken condition changed: '+key);
  const cards=JSON.parse(fs.readFileSync(path.join(show,'weekly/2026-week-06/release-card-data-v004.json'),'utf8'));
  const report={releaseId:current.releaseId,sha256:item.sha256,checkedAt:new Date().toISOString(),capture:output,capturedAtPacific:check.capturedAtPacific,conditions:check.conditions,pass:true,projectionGapIsNotSpoken:true,cardDataRemainsAsOf:cards.kittle.capturedAt,cardStampsNotRelabelled:true,currentValues:{kittleTransactions:check.kittleTransactionCount,tihwdMoves:check.tihwdMoves,rodgersProjection:check.decisionPlayers.Rodgers.projected,youngProjection:check.decisionPlayers.Young.projected},note:'Current values are logged, not substituted into the owner-approved movie. Its clearly stamped historical card values remain unchanged.'};
- fs.writeFileSync('docs/releases/weekly-slate-2026-week-06-final-upload-check.json',JSON.stringify(report,null,2)+'\n');
+ writeReport('docs/releases/weekly-slate-2026-week-06-final-upload-check.json',JSON.stringify(report,null,2)+'\n');
  console.log('Week 6 upload gate passed: exact approved hashes, explicit deploy go and fresh spoken roster/count conditions.');
  process.exit(0);
 }
-if(process.env.FFL_VERIFY_WEEK5_LINEUPS!=='1')process.exit(0);
+if(process.env.FFL_VERIFY_WEEK5_LINEUPS!=='1'){
+ // No release-specific branch matched. Fail closed: a new show release must add its own
+ // branch above. Until then, require recorded owner approval and exact media integrity.
+ const problems=[];
+ if(!(current.releaseApproved&&current.deploymentApproved))problems.push('show-media-current.json does not record releaseApproved and deploymentApproved for '+current.releaseId);
+ for(const media of current.media??[]){
+  try{
+   const bytes=fs.readFileSync(path.join('public',media.video));
+   if(bytes.length>=25*1024**2)problems.push('Over the 25 MiB Workers asset limit: '+media.id);
+   if(bytes.length!==media.bytes||createHash('sha256').update(bytes).digest('hex')!==media.sha256)problems.push('Movie does not match its recorded hash: '+media.id);
+  }catch(e){problems.push('Cannot read movie for '+media.id+': '+e.message)}
+ }
+ if(problems.length){console.error('STOP: deploy gate failed for release "'+current.releaseId+'" (no release-specific branch):\n - '+problems.join('\n - '));process.exit(1)}
+ console.log('Deploy gate: no release-specific branch for "'+current.releaseId+'"; owner approval is recorded and all '+(current.media??[]).length+' movies match their hashes.');
+ process.exit(0);
+}
 const show=process.env.FFL_SHOW_ROOT??'/Users/sme/Documents/Projects/Sports/Fantasy Football Leagues/FFL Show';
 const manifest=JSON.parse(fs.readFileSync('docs/releases/weekly-slate-2026-week-05.json','utf8'));
 assert.equal(manifest.deploymentApproved,true);assert.equal(manifest.releaseVersion,'v007');
@@ -141,5 +166,5 @@ const checks=targets.map(([team,players])=>({team,players:players.map(([name,exp
  return {name,state,projected:row.projected};
 })}));
 const report={capturedAt:snapshot.capturedAt,checkedAt:new Date().toISOString(),checks,pass:true,projectionGapIsNotSpoken:true,projectionGapTestApplied:false,cardDataRemainsAsOf:manifest.lineupCheckedAt,cardStampNotRelabelledAsNewer:true,releaseSHA256:manifest.sha256};
-fs.writeFileSync('docs/releases/weekly-slate-2026-week-05-final-lineup-check.json',JSON.stringify(report,null,2)+'\n');
+writeReport('docs/releases/weekly-slate-2026-week-05-final-lineup-check.json',JSON.stringify(report,null,2)+'\n');
 console.log('Final lineup gate passed: all three spoken starter/bench configurations match. No projection-gap assertion remains.');
