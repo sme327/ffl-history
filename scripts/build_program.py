@@ -480,6 +480,17 @@ def emit_site(out: Path) -> None:
     (out / "index.json").write_text(json.dumps(issues), encoding="utf-8")
     print(f"emitted {len(issues)} program issue(s) to {out}")
 
+    # Every manager's career record as the Program counts it: regular season plus
+    # championship-bracket playoffs, this season's played weeks included. The Managers
+    # page reads it so its cards agree with the Program's milestone watch.
+    team2mgr = load_manager_map()
+    for r in read_csv("divisions_2026.csv"):
+        team2mgr[(str(CURRENT_SEASON), r["team_name"])] = r["manager"]
+    career = career_totals(team2mgr, set(team2mgr.values()), before_week=FIRST_PLAYOFF_WEEK)
+    (out / "career.json").write_text(json.dumps(
+        {m: {"wins": v["wins"], "losses": v["losses"]} for m, v in sorted(career.items())}), encoding="utf-8")
+    print(f"emitted career records for {len(career)} managers")
+
 
 def main() -> None:
     ap = argparse.ArgumentParser()

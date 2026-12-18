@@ -670,6 +670,10 @@ export const franchiseRivalries = read<
 // `npm run data`); readMaybe so a build with no issues yet still compiles.
 export const programIndex = readMaybe<ProgramIndexEntry[]>("program/index") ?? [];
 
+/** Career wins and losses per manager as the Program counts them (regular season plus
+ * championship-bracket playoffs, 2026 included). Emitted by build_program.py --site. */
+export const careerRecords = readMaybe<Record<string, { wins: number; losses: number }>>("program/career") ?? {};
+
 export function programIssue(slug: string): ProgramIssue | null {
   return readMaybe<ProgramIssue>(`program/${slug}`);
 }

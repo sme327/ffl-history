@@ -1,4 +1,4 @@
-import { managerIndex, managerIconPath, managerProfile } from "@/lib/data";
+import { managerIndex, managerIconPath, careerRecords } from "@/lib/data";
 import { Trophies } from "@/app/components/icons";
 
 export const metadata = { title: "Managers · {insert witty name here} Museum" };
@@ -33,16 +33,13 @@ export default function ManagersPage() {
                 </div>
                 <h3>{m.displayName}</h3>
                 <div className="muted">
-                  {m.firstSeason}–{m.active ? "Present" : m.lastSeason}
+                  {m.active ? `Since ${m.firstSeason}` : `${m.firstSeason}–${m.lastSeason}`}
                 </div>
-                {(() => {
-                  const metrics = managerProfile(m.slug)?.metrics;
-                  return metrics ? (
-                    <div className="muted">
-                      {metrics.record.replace(/-/g, "–")} · {Math.round(metrics.win_pct * 100)}%
-                    </div>
-                  ) : null;
-                })()}
+                {careerRecords[m.name] && (
+                  <div className="muted">
+                    {careerRecords[m.name].wins}–{careerRecords[m.name].losses} · {Math.round((100 * careerRecords[m.name].wins) / (careerRecords[m.name].wins + careerRecords[m.name].losses))}%
+                  </div>
+                )}
                 {m.championships > 0 && (
                   <div className="gold">
                     <Trophies count={m.championships} />
