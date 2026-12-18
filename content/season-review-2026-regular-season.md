@@ -191,5 +191,3 @@ Droughts and dynasties:
 Nobody in the field is the defending champion. Thomas, who won it last year, is out, and so is Dominic, who has won it five times.
 
 ---
-
-*Consolation games don't count. They never did.*

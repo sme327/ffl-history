@@ -1102,3 +1102,18 @@ a.atl-now-card:hover { border-color: var(--atl-brass); text-decoration: none; tr
 .review .review-table { margin-bottom: 1.25rem; }
 .review .review-table table { font-size: var(--step--1); }
 .review .review-table td, .review .review-table th { white-space: nowrap; }
+
+/* The review's masthead: a framed plate carrying the library photo, so the text below
+   never runs over the picture (the fixed room-photo used on other pages did). */
+.review-hero {
+  max-width: 62rem; margin: 0.5rem auto 0; padding: 4.5rem 1.5rem 3.5rem; text-align: center;
+  border: 1px solid var(--gold-dim); border-radius: 2px;
+  background:
+    linear-gradient(180deg, rgba(8, 17, 32, 0.35) 0%, rgba(8, 17, 32, 0.78) 100%),
+    url(/museum/rooms/chronicle-vault.webp) center 20% / cover no-repeat;
+}
+.review-hero h1 { margin-bottom: 0.6rem; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9); }
+.review-hero .eyebrow { color: var(--gold); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9); }
+.review-hero .identity { margin: 0; color: var(--text); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9); }
+@media (max-width: 640px) { .review-hero { padding: 2.5rem 1rem 2rem; } .review-hero h1 { font-size: 2.4rem; letter-spacing: 4px; } }
+.review { margin-top: 2.25rem; }

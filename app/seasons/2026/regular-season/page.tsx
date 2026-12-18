@@ -83,13 +83,11 @@ export default function RegularSeasonReview() {
 
   return (
     <>
-      <div className="room-photo" style={{ backgroundImage: "url(/museum/rooms/chronicle-vault.webp)" }} />
-      <div className="room-scrim" />
-      <div className="room-title">
+      <header className="review-hero">
         <div className="eyebrow">2026 Season · Regular Season in Review</div>
         <h1>{title && "text" in title ? title.text : "Fourteen Weeks"}</h1>
-        {subtitle && "text" in subtitle && <p className="identity" style={{ marginTop: 0 }}>{subtitle.text}</p>}
-      </div>
+        {subtitle && "text" in subtitle && <p className="identity">{subtitle.text}</p>}
+      </header>
 
       <article className="review">
         {body.map((b, i) => {
