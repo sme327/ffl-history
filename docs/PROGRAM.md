@@ -199,7 +199,7 @@ the career win totals and every other museum page.
   "playoffs", check its bracket in `playoff_games.csv`; the facts JSON's `playoff` flag now means
   championship bracket.
 
-The Managers page cards show each manager's career record from the same count: `build_program.py --site` writes `program/career.json` (every manager, regular season plus championship-bracket playoffs, this season's played weeks included), read through `careerRecords` in `lib/data.ts`. The manager detail pages still show the regular-season-only record through 2025, and say so.
+The Managers page cards show each manager's career record from the same count: `build_program.py --site` writes `program/career.json` (every manager, regular season plus championship-bracket playoffs, this season's played weeks included), read through `careerRecords` in `lib/data.ts`. The manager detail pages use it for Career Record and Win Percentage too, so a card and its page agree.
 
 `build_program.load_history(team2mgr, managers, before_week)` serves both tabs. It only ever counts
 weeks before the issue's own.

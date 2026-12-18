@@ -1,5 +1,5 @@
 import { SeasonTrends } from "@/app/components/charts";
-import { managerIndex, managerProfile, slugify, managerIconPath, managerIconSmPath, pairHref } from "@/lib/data";
+import { managerIndex, managerProfile, slugify, managerIconPath, managerIconSmPath, pairHref, careerRecords } from "@/lib/data";
 import { Trophy } from "@/app/components/icons";
 
 export function generateStaticParams() {
@@ -16,6 +16,9 @@ export default async function ManagerPage({
   if (!profile) return <h1>Manager not found</h1>;
 
   const m = profile.metrics;
+  // Career record as the Program counts it (regular season plus title-bracket playoffs, 2026 included).
+  const career = careerRecords[profile.name];
+  const careerGames = career ? career.wins + career.losses : 0;
 
   return (
     <>
@@ -40,8 +43,8 @@ export default async function ManagerPage({
           [m.runner_ups, "Runner-Up Finishes"],
           [m.playoff_apps, "Playoff Appearances"],
           [`${Math.round(m.playoff_rate * 100)}%`, "Playoff Rate"],
-          [m.record, "Regular Season Record"],
-          [m.win_pct.toFixed(3), "Win Percentage"],
+          [career ? `${career.wins}–${career.losses}` : m.record, "Career Record"],
+          [careerGames ? (career.wins / careerGames).toFixed(3) : m.win_pct.toFixed(3), "Win Percentage"],
         ].map(([value, label]) => (
           <div className="card metric" key={String(label)}>
             <div className="metric-value">{value}</div>
