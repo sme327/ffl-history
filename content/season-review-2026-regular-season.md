@@ -42,7 +42,7 @@ And then, seven weeks later, the same team scored 121.72 against Douglas, the th
 
 **Kevin O'Boyle** scored more points than anyone: 1,270.69, the sixth-highest season total in league history. He opened 2–3, then won seven straight, from Week 6 through Week 12. He lost his last two. In Week 13 he scored 50.31, the week's lowest, and lost to Jeff. In Week 14, he started the best possible lineup, scored 106.18 and lost to Kevin Swanson by 3.88. He's the second seed, and the strongest team by points, with a bye.
 
-**Jeff** was 2–6 after Week 8. He had scored more points than any team in the league to that point. He won his next six, including 115.10–43.08 over Swanson and 80.85–45.32 over Dominic in the last week, finished 8–6 and took the fifth seed. Jahmyr Gibbs, with 231.4 points, was the league's top running back.
+**Jeff** was 2–6 after Week 8. He had scored more points than any team in the league to that point. He won his next six, including 115.10–43.08 over Swanson and 80.85–45.32 over Dominic in the last week, finished 8–6 and took the fifth seed. Jahmyr Gibbs, with 231.45 points, was the league's top running back.
 
 **Fadi** was 5–5 after Week 10 and won his last four to earn the third seed. He was also the league's most efficient manager: his lineups captured 93.3% of the points available to them, and no one left less on the bench (84.1 all season). He beat his projections by a combined 81.4 points, more than any other team.
 
@@ -100,6 +100,80 @@ Five managers now stand above 27,500 career points: Clark (29,021), Swanson (28,
 The all-time wins list, after 14 weeks of 2026: Clark 201, Swanson 196, Shawn 189, O'Boyle 187, Fadi 183.
 
 By the numbers: 81.4 points per team per game. Thirty scores of 100 or more, up from 16 last year. Six scores under 50. Twelve perfect lineups. Three games decided by 1.01 points or less.
+
+## The best of the year, and what they cost
+
+The best fantasy scorers at every position through Week 14, set against what each one cost: where he was drafted. "Points" is everything a player scored while on any league roster, bench included; "In lineup" is what his manager actually started. "Drafted as" ranks him among players drafted at his position, so QB4 means the fourth quarterback off the board. A † marks a keeper, shown in the round it cost.
+
+Nine of the twenty skill-position players below came off the board in the first two rounds. Nine more were found in round 5 or later.
+
+<!-- scorers:start -->
+### Quarterbacks
+
+| Finish | Player | Points | In lineup | Drafted | Drafted as | Rostered by |
+|---|---|---|---|---|---|---|
+| 1 | Joe Burrow | 274.13 | 274.13 | Round 5, pick 57 | QB4 | Thomas |
+| 2 | Brock Purdy | 255.98 | 154.45 | Round 12, pick 137 | QB15 | Brian Clark |
+| 3 | Josh Allen | 250.77 | 250.77 | Round 2, pick 19 | QB1 | Evan |
+| 4 | Dak Prescott | 248.56 | 240.24 | Round 6, pick 71 | QB8 | Shawn |
+| 5 | Jordan Love | 236.74 | 29.19 | Round 13, pick 151 | QB19 | Steve Swanson |
+
+### Running backs
+
+| Finish | Player | Points | In lineup | Drafted | Drafted as | Rostered by |
+|---|---|---|---|---|---|---|
+| 1 | Jahmyr Gibbs | 231.45 | 231.45 | Round 1, pick 10 † | RB7 | Jeff |
+| 2 | Chuba Hubbard | 203.75 | 185.90 | Round 7, pick 75 | RB29 | Kevin O'Boyle |
+| 3 | Christian McCaffrey | 190.35 | 190.35 | Round 1, pick 2 | RB2 | Shawn |
+| 4 | James Cook III | 163.90 | 163.90 | Round 1, pick 6 | RB4 | Evan |
+| 5 | Javonte Williams | 161.15 | 161.15 | Round 3, pick 35 | RB14 | Fadi |
+
+### Receivers
+
+| Finish | Player | Points | In lineup | Drafted | Drafted as | Rostered by |
+|---|---|---|---|---|---|---|
+| 1 | Jaxon Smith-Njigba | 210.63 | 210.63 | Round 1, pick 5 | WR2 | Kevin Swanson → Fadi |
+| 2 | CeeDee Lamb | 176.75 | 176.75 | Round 2, pick 13 | WR5 | Eric |
+| 3 | Amon-Ra St. Brown | 155.50 | 155.50 | Round 1, pick 8 | WR3 | Brian Clark |
+| 4 | Christian Watson | 147.60 | 147.60 | Round 6, pick 66 | WR29 | Steve Swanson |
+| 5 | Ja'Marr Chase | 145.30 | 145.30 | Round 3, pick 33 † | WR16 | Thomas |
+
+### Tight ends
+
+| Finish | Player | Points | In lineup | Drafted | Drafted as | Rostered by |
+|---|---|---|---|---|---|---|
+| 1 | Isaiah Likely | 129.65 | 74.95 | Round 12, pick 139 | TE15 | Evan |
+| 2 | Trey McBride | 129.20 | 129.20 | Round 2, pick 23 | TE2 | Shawn |
+| 3 | George Kittle | 121.70 | 108.10 | Round 12, pick 135 | TE14 | Jeff |
+| 4 | Travis Kelce | 104.10 | 104.10 | Round 8, pick 92 | TE8 | Kevin Swanson |
+| 5 | Brock Bowers | 95.15 | 78.35 | Round 2, pick 22 | TE1 | Kevin O'Boyle |
+
+### Kickers
+
+| Finish | Player | Points | In lineup | Drafted | Drafted as | Rostered by |
+|---|---|---|---|---|---|---|
+| 1 | Ka'imi Fairbairn | 143.00 | 143.00 | Round 14, pick 161 | K3 | Brian Clark |
+| 2 | Cam Little | 139.00 | 139.00 | Round 14, pick 163 | K4 | Evan |
+| 3 | Will Reichard | 132.00 | 132.00 | Round 14, pick 160 | K2 | Thomas → Steve Swanson |
+
+### Defenses
+
+| Finish | Player | Points | In lineup | Drafted | Drafted as | Rostered by |
+|---|---|---|---|---|---|---|
+| 1 | Vikings | 125.00 | 108.00 | Round 13, pick 152 | DEF10 | Brian Clark |
+| 2 | Steelers | 117.00 | 72.00 | Round 10, pick 120 | DEF6 | Douglas → Kevin O'Boyle |
+| 3 | Seahawks | 111.00 | 107.00 | Round 10, pick 118 | DEF4 | Kevin O'Boyle |
+<!-- scorers:end -->
+
+**Quarterbacks.** Joe Burrow, the fourth quarterback drafted, finished first. Josh Allen, the first one drafted, finished third. Brock Purdy went in round 12 and scored 256.00, but Brian Clark started him for 154.45 of it. Steve Swanson drafted Jordan Love in round 13, and the league's fifth-best quarterback scored 236.70 and was in his lineup for 29.15 of it.
+
+**Running backs.** Chuba Hubbard, the 29th running back drafted, was the second-best one in the league, and Kevin O'Boyle started 185.90 of his 203.75 points. The first pick of the entire draft, Bijan Robinson, scored 153.80 and finished sixth at his position.
+
+**Receivers.** The top receiver was the top receiver drafted: Jaxon Smith-Njigba, taken fifth overall and 210.63 points later, with Kevin Swanson and then Fadi. Christian Watson, the 29th receiver drafted, finished fourth. Matthew Golden, picked in the 15th round, scored 140.90, just outside the top five.
+
+**Tight ends.** Isaiah Likely, drafted in round 12, led the position by half a point over Trey McBride, drafted in round 2. Brock Bowers, the first tight end drafted, finished fifth.
+
+**Kickers and defenses.** No kicker was drafted before round 11. Brandon Aubrey, the first one taken, finished sixth; Ka'imi Fairbairn, taken in round 14, finished first. Evan McPherson went undrafted and was fourth. The Vikings, picked in round 13, were the league's top defense.
 
 ## The field
 

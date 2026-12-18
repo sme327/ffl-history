@@ -1,0 +1,181 @@
+season,round,pick_in_round,overall_pick,team_name,player_name,player_id,is_keeper
+2026,1,1,1,Mean Machine 22,Bijan Robinson,40055,False
+2026,1,2,2,small sample size,Christian McCaffrey,30121,False
+2026,1,3,3,Guinness,Puka Nacua,40168,False
+2026,1,4,4,“I’ll take Kittle”,Jonathan Taylor,32711,False
+2026,1,5,5,miniDITKAS,Jaxon Smith-Njigba,40041,False
+2026,1,6,6,Goood Times,James Cook III,34019,False
+2026,1,7,7,Bears,Derrick Henry,29279,False
+2026,1,8,8,team old style,Amon-Ra St. Brown,33500,False
+2026,1,9,9,Goood Times,Chase Brown,40196,False
+2026,1,10,10,Futball in the Groin,Jahmyr Gibbs,40059,True
+2026,1,11,11,This Is How We Do,A.J. Brown,31883,False
+2026,1,12,12,Guntry Club,Saquon Barkley,30972,False
+2026,2,1,13,Guntry Club,CeeDee Lamb,32687,False
+2026,2,2,14,This Is How We Do,Omarion Hampton,41807,False
+2026,2,3,15,Futball in the Groin,Kenneth Walker III,33996,False
+2026,2,4,16,Fuzzy Bears,Justin Jefferson,32692,False
+2026,2,5,17,team old style,DeVonta Smith,33398,False
+2026,2,6,18,Bears,Ashton Jeanty,41791,False
+2026,2,7,19,Goood Times,Josh Allen,30977,False
+2026,2,8,20,miniDITKAS,Jeremiyah Love,42625,False
+2026,2,9,21,“I’ll take Kittle”,Rashee Rice,40084,False
+2026,2,10,22,Guinness,Brock Bowers,40878,False
+2026,2,11,23,small sample size,Trey McBride,34010,False
+2026,2,12,24,Mean Machine 22,Drake London,33963,False
+2026,3,1,25,Mean Machine 22,Malik Nabers,40899,False
+2026,3,2,26,small sample size,Zay Flowers,40039,False
+2026,3,3,27,Guinness,George Pickens,34007,False
+2026,3,4,28,“I’ll take Kittle”,Chris Olave,33966,False
+2026,3,5,29,miniDITKAS,Garrett Wilson,33965,False
+2026,3,6,30,Goood Times,Tetairoa McMillan,41793,False
+2026,3,7,31,Bears,Matthew Stafford,9265,False
+2026,3,8,32,team old style,Kyren Williams,34120,False
+2026,3,9,33,Fuzzy Bears,Ja'Marr Chase,33393,True
+2026,3,10,34,Futball in the Groin,Ladd McConkey,40908,False
+2026,3,11,35,This Is How We Do,Javonte Williams,33423,False
+2026,3,12,36,Guntry Club,Josh Jacobs,31856,False
+2026,4,1,37,Guntry Club,Drake Maye,40881,False
+2026,4,2,38,This Is How We Do,Davante Adams,27581,False
+2026,4,3,39,Futball in the Groin,Luther Burden III,41824,False
+2026,4,4,40,Goood Times,DJ Moore,30994,False
+2026,4,5,41,team old style,Travis Etienne Jr.,33413,False
+2026,4,6,42,Bears,D'Andre Swift,32705,False
+2026,4,7,43,Goood Times,Jadarian Price,42654,False
+2026,4,8,44,miniDITKAS,Tee Higgins,32703,False
+2026,4,9,45,“I’ll take Kittle”,Terry McLaurin,31908,False
+2026,4,10,46,Guinness,David Montgomery,31905,False
+2026,4,11,47,small sample size,Quinshon Judkins,41821,False
+2026,4,12,48,Mean Machine 22,Rome Odunze,40901,False
+2026,5,1,49,Mean Machine 22,Bhayshul Tuten,41900,False
+2026,5,2,50,small sample size,Parker Washington,40234,False
+2026,5,3,51,Guinness,Tony Pollard,31960,False
+2026,5,4,52,“I’ll take Kittle”,TreVeyon Henderson,41823,False
+2026,5,5,53,miniDITKAS,Jameson Williams,33967,False
+2026,5,6,54,Goood Times,Tyler Warren,41799,False
+2026,5,7,55,Bears,Jaylen Waddle,33394,True
+2026,5,8,56,team old style,Mike Evans,27535,False
+2026,5,9,57,Fuzzy Bears,Joe Burrow,32671,False
+2026,5,10,58,Futball in the Groin,Lamar Jackson,31002,False
+2026,5,11,59,This Is How We Do,Tucker Kraft,40102,False
+2026,5,12,60,Guntry Club,Alec Pierce,34008,False
+2026,6,1,61,Guntry Club,Kyle Pitts Sr.,33392,False
+2026,6,2,62,This Is How We Do,Trevor Lawrence,33389,False
+2026,6,3,63,Futball in the Groin,Rhamondre Stevenson,33508,False
+2026,6,4,64,Fuzzy Bears,Jaylen Warren,34447,False
+2026,6,5,65,team old style,Jalen Hurts,32723,False
+2026,6,6,66,Bears,Christian Watson,33989,False
+2026,6,7,67,Fuzzy Bears,Sam LaPorta,40064,False
+2026,6,8,68,miniDITKAS,J.K. Dobbins,32725,False
+2026,6,9,69,“I’ll take Kittle”,Breece Hall,33991,True
+2026,6,10,70,Guinness,Brian Thomas Jr.,40883,False
+2026,6,11,71,small sample size,Dak Prescott,29369,False
+2026,6,12,72,Mean Machine 22,Jayden Daniels,40896,False
+2026,7,1,73,Mean Machine 22,Marvin Harrison Jr.,40893,False
+2026,7,2,74,Goood Times,Jonathon Brooks,40926,False
+2026,7,3,75,Guinness,Chuba Hubbard,33514,False
+2026,7,4,76,“I’ll take Kittle”,Jaxson Dart,41810,False
+2026,7,5,77,miniDITKAS,Kyle Monangai,42025,False
+2026,7,6,78,Goood Times,Emeka Egbuka,41804,True
+2026,7,7,79,Bears,Carnell Tate,42626,False
+2026,7,8,80,team old style,Harold Fannin Jr.,41877,False
+2026,7,9,81,Fuzzy Bears,DK Metcalf,31896,False
+2026,7,10,82,Futball in the Groin,Stefon Diggs,28534,False
+2026,7,11,83,This Is How We Do,De'Von Achane,40118,True
+2026,7,12,84,Guntry Club,Rico Dowdle,33100,False
+2026,8,1,85,Guntry Club,Chris Godwin Jr.,30197,False
+2026,8,2,86,This Is How We Do,Quentin Johnston,40051,False
+2026,8,3,87,Futball in the Groin,RJ Harvey,41845,False
+2026,8,4,88,Fuzzy Bears,Courtland Sutton,31010,False
+2026,8,5,89,team old style,Jordan Mason,34320,False
+2026,8,6,90,Bears,Michael Wilson,40121,False
+2026,8,7,91,Fuzzy Bears,Aaron Jones Sr.,30295,False
+2026,8,8,92,miniDITKAS,Travis Kelce,26686,False
+2026,8,9,93,“I’ll take Kittle”,Kenny Gainwell,33538,False
+2026,8,10,94,Guinness,Nico Collins,33477,True
+2026,8,11,95,small sample size,Cam Skattebo,41922,True
+2026,8,12,96,Mean Machine 22,Colston Loveland,41795,True
+2026,9,1,97,Mean Machine 22,Jacory Croskey-Merritt,42010,False
+2026,9,2,98,small sample size,Jordan Addison,40042,False
+2026,9,3,99,Guinness,Chris Rodriguez Jr.,40231,False
+2026,9,4,100,“I’ll take Kittle”,Dallas Goedert,31019,False
+2026,9,5,101,miniDITKAS,Blake Corum,40962,False
+2026,9,6,102,Goood Times,De'Zhaun Stribling,42655,False
+2026,9,7,103,Bears,Jake Ferguson,34085,False
+2026,9,8,104,team old style,Michael Pittman Jr.,32704,False
+2026,9,9,105,Fuzzy Bears,Tre Tucker,40114,False
+2026,9,10,106,Futball in the Groin,Mark Andrews,31056,False
+2026,9,11,107,This Is How We Do,Texans,,False
+2026,9,12,108,Guntry Club,Broncos,,False
+2026,10,1,109,Guntry Club,Caleb Williams,40900,True
+2026,10,2,110,This Is How We Do,Jaguars,,False
+2026,10,3,111,Futball in the Groin,Jayden Reed,40063,False
+2026,10,4,112,Fuzzy Bears,MarShawn Lloyd,40971,False
+2026,10,5,113,team old style,Dalton Kincaid,40048,False
+2026,10,6,114,Bears,Rachaad White,34047,False
+2026,10,7,115,small sample size,Woody Marks,41902,False
+2026,10,8,116,miniDITKAS,Justin Herbert,32676,True
+2026,10,9,117,“I’ll take Kittle”,Makai Lemon,42642,False
+2026,10,10,118,Guinness,Seahawks,,False
+2026,10,11,119,small sample size,Rams,,False
+2026,10,12,120,Mean Machine 22,Steelers,,False
+2026,11,1,121,Mean Machine 22,Brandon Aubrey,40819,False
+2026,11,2,122,small sample size,Wan'Dale Robinson,33998,False
+2026,11,3,123,Guinness,Kyler Murray,31833,False
+2026,11,4,124,“I’ll take Kittle”,Tyler Allgeier,34107,False
+2026,11,5,125,miniDITKAS,Patrick Mahomes,30123,False
+2026,11,6,126,Goood Times,Jordyn Tyson,42630,False
+2026,11,7,127,Bears,Eagles,,False
+2026,11,8,128,team old style,Bucky Irving,40993,True
+2026,11,9,129,Fuzzy Bears,Jalen Nailor,34147,False
+2026,11,10,130,Futball in the Groin,KC Concepcion Jr.,42646,False
+2026,11,11,131,This Is How We Do,Jonah Coleman,42730,False
+2026,11,12,132,Guntry Club,Keaton Mitchell,40641,False
+2026,12,1,133,Guntry Club,Jalen Coker,41293,False
+2026,12,2,134,This Is How We Do,Zach Charbonnet,40075,False
+2026,12,3,135,Futball in the Groin,George Kittle,30259,False
+2026,12,4,136,Fuzzy Bears,Jerry Jeudy,32685,False
+2026,12,5,137,team old style,Brock Purdy,34218,False
+2026,12,6,138,Bears,Romeo Doubs,34088,False
+2026,12,7,139,Goood Times,Isaiah Likely,34095,False
+2026,12,8,140,miniDITKAS,Jakobi Meyers,32231,False
+2026,12,9,141,“I’ll take Kittle”,Chargers,,False
+2026,12,10,142,Guinness,Khalil Shakir,34104,False
+2026,12,11,143,small sample size,Hunter Henry,29269,False
+2026,12,12,144,Mean Machine 22,Bo Nix,40875,False
+2026,13,1,145,Mean Machine 22,Juwan Johnson,33113,False
+2026,13,2,146,small sample size,Jared Goff,29235,False
+2026,13,3,147,Guinness,Tyler Shough,41825,False
+2026,13,4,148,“I’ll take Kittle”,Kenyon Sadiq,42638,False
+2026,13,5,149,miniDITKAS,Patriots,,False
+2026,13,6,150,Goood Times,Mike Washington Jr.,42744,False
+2026,13,7,151,Bears,Jordan Love,32696,False
+2026,13,8,152,team old style,Vikings,,False
+2026,13,9,153,Fuzzy Bears,49ers,,False
+2026,13,10,154,Futball in the Groin,Josh Downs,40126,False
+2026,13,11,155,This Is How We Do,Baker Mayfield,30971,False
+2026,13,12,156,Guntry Club,Brenton Strange,40078,False
+2026,14,1,157,Guntry Club,Denzel Boston,42661,False
+2026,14,2,158,This Is How We Do,Terrance Ferguson,41831,False
+2026,14,3,159,Futball in the Groin,Lions,,False
+2026,14,4,160,Fuzzy Bears,Will Reichard,41093,False
+2026,14,5,161,team old style,Ka'imi Fairbairn,29792,False
+2026,14,6,162,Bears,Jordan James,41933,False
+2026,14,7,163,Goood Times,Cam Little,41062,False
+2026,14,8,164,miniDITKAS,Jason Myers,28378,False
+2026,14,9,165,“I’ll take Kittle”,Cameron Dicker,34344,False
+2026,14,10,166,Guinness,Jake Bates,40835,False
+2026,14,11,167,small sample size,Harrison Mevis,41312,False
+2026,14,12,168,Mean Machine 22,Emmett Johnson,42796,False
+2026,15,1,169,Mean Machine 22,Brian Robinson Jr.,34054,False
+2026,15,2,170,small sample size,Isiah Pacheco,34207,False
+2026,15,3,171,Guinness,Xavier Worthy,40877,False
+2026,15,4,172,“I’ll take Kittle”,Kayshon Boutte,40224,False
+2026,15,5,173,miniDITKAS,Matthew Golden,41808,False
+2026,15,6,174,Goood Times,Ravens,,False
+2026,15,7,175,Bears,Cairo Santos,28227,False
+2026,15,8,176,team old style,Tank Bigsby,40095,False
+2026,15,9,177,Fuzzy Bears,Alvin Kamara,30180,False
+2026,15,10,178,Futball in the Groin,Tyler Loop,41988,False
+2026,15,11,179,This Is How We Do,Ja'Kobi Lane,42702,False
+2026,15,12,180,Guntry Club,Tyler Bass,32858,False

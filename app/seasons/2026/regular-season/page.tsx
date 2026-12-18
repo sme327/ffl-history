@@ -33,23 +33,34 @@ function inline(text: string): ReactNode[] {
 type Block =
   | { kind: "h1" | "h2" | "h3" | "p" | "closing"; text: string }
   | { kind: "list"; items: string[] }
+  | { kind: "table"; head: string[]; rows: string[][] }
   | { kind: "rule" };
 
 function parse(md: string): Block[] {
   const blocks: Block[] = [];
   let list: string[] | null = null;
+  let table: string[][] | null = null;
   const flush = () => {
     if (list) blocks.push({ kind: "list", items: list });
     list = null;
+    if (table) {
+      const [head, , ...rows] = table; // second row is the |---| rule
+      blocks.push({ kind: "table", head, rows });
+    }
+    table = null;
   };
   for (const raw of md.split("\n")) {
     const line = raw.trimEnd();
+    if (line.startsWith("|")) {
+      (table ??= []).push(line.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      continue;
+    }
     if (line.startsWith("- ")) {
       (list ??= []).push(line.slice(2));
       continue;
     }
     flush();
-    if (!line.trim()) continue;
+    if (!line.trim() || line.startsWith("<!--")) continue;
     if (line === "---") blocks.push({ kind: "rule" });
     else if (line.startsWith("### ")) blocks.push({ kind: "h3", text: line.slice(4) });
     else if (line.startsWith("## ")) blocks.push({ kind: "h2", text: line.slice(3) });
@@ -87,6 +98,25 @@ export default function RegularSeasonReview() {
               return <h2 key={i}>{b.text}</h2>;
             case "p":
               return <p key={i} className={i === leadIndex ? "review-lead" : undefined}>{inline(b.text)}</p>;
+            case "h3":
+              return <h3 key={i} className="review-h3">{b.text}</h3>;
+            case "table":
+              return (
+                <div key={i} className="scroll-x review-table">
+                  <table>
+                    <thead>
+                      <tr>{b.head.map((h, j) => <th key={j} className={j === 2 || j === 3 ? "num" : undefined}>{h}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {b.rows.map((row, r) => (
+                        <tr key={r}>
+                          {row.map((cell, j) => <td key={j} className={j === 2 || j === 3 ? "num" : j === 0 ? "muted" : undefined}>{cell}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
             case "list":
               return (
                 <ul key={i}>

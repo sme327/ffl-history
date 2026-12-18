@@ -281,3 +281,6 @@ weeks before the issue's own.
   `docs/season-review-2026-notes.md`. Regular season only, by the commissioner's decision. A separate post-season
   wrap-up follows when the league is finished for the year. Drafted and built; **not yet deployed**, pending the
   commissioner's read of the text.
+  The review closes with "The best of the year, and what they cost": top scorers per position set against draft slot,
+  built by `scripts/build_season_scorers.py --write` from `data/lineups_2026.csv` and `data/draft_picks_2026.csv`
+  (`scripts/fetch_draft_2026.py`, a read-only fetch of the league's Yahoo draft page, 180 picks, 12 keepers).
