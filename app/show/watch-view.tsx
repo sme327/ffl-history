@@ -1,8 +1,7 @@
 import {
   ShowItem,
-  latestEpisode,
-  currentPreview,
   itemHref,
+  neighbors,
   previewPlayed,
   publishedEpisodes,
   releasedLabel,
@@ -11,22 +10,23 @@ import {
 } from "./catalog";
 import { programIndex, recapIndex } from "@/lib/data";
 
-/** Shared chrome for every show page: back links and the show masthead strip. */
-export function ShowTopbar() {
+/** The show's strip, on every show page: where you are, and the two shelves. The
+ * museum's own navigation sits above it. */
+export function ShowTopbar({ active }: { active: "all" | "episodes" | "previews" }) {
+  const tabs: [string, string, "all" | "episodes" | "previews"][] = [
+    ["All", "/show", "all"],
+    ["Episodes", "/show#episodes", "episodes"],
+    ["Weekly Previews", "/show#previews", "previews"],
+  ];
   return (
-    <nav className="atl-topbar" aria-label="Show navigation">
-      <a className="atl-home" href="/">← Back to the league museum</a>
-      <a className="atl-production" href="/show">Across the Line · all episodes</a>
+    <nav className="atl-topbar" aria-label="Across the Line">
+      <div className="atl-tabs">
+        {tabs.map(([label, href, id]) => (
+          <a key={id} href={href} aria-current={active === id ? "page" : undefined}>{label}</a>
+        ))}
+      </div>
+      <a className="atl-production" href="/show">Across the Line</a>
     </nav>
-  );
-}
-
-export function ShowFooter() {
-  return (
-    <footer className="atl-footer">
-      <span>Across the Line <small> / A SME327 production</small></span>
-      <a href="/program">The Program: this week in the league →</a>
-    </footer>
   );
 }
 
@@ -56,8 +56,8 @@ export function ShowPlayer({ item, priority = false }: { item: ShowItem; priorit
       <div className="atl-lower-third">
         <div className="atl-episode-label">{label} <span>{sub}</span></div>
         <div className="atl-episode-title">
-          <span>{item.dek ? item.title : "Across the Line"}</span>
-          <h2>{item.dek ?? item.title}</h2>
+          <h2>{item.title}</h2>
+          {item.dek && <small className="atl-dek">{item.dek}</small>}
         </div>
         <div className="atl-host-credit">At the desk<strong>Graham Keeper <span>&amp;</span> Kate Hedges</strong></div>
       </div>
@@ -68,21 +68,18 @@ export function ShowPlayer({ item, priority = false }: { item: ShowItem; priorit
 /** A full page for one episode or preview: player, rundown, links, and what's next. */
 export function WatchView({ item }: { item: ShowItem }) {
   const src = withVersion(item.video, item.version);
-  const latest = latestEpisode();
-  const preview = currentPreview();
   const played = item.kind === "preview" && previewPlayed(item);
   const pairedProgramAvailable = item.programSlug && programIndex.some((issue) => issue.slug === item.programSlug);
   const recapAvailable = item.programSlug && recapIndex.some((issue) => issue.slug === item.programSlug);
   const coveringEpisode = item.kind === "preview" ? publishedEpisodes().find((e) => e.weeks && e.weeks[0] <= item.week && e.weeks[1] >= item.week) : null;
-  const next = [
-    preview && preview !== item ? preview : null,
-    latest && latest !== item ? latest : null,
-  ].filter(Boolean) as ShowItem[];
+  const { prev, next } = neighbors(item);
+  const shelf = item.kind === "episode" ? { label: "All episodes", href: "/show#episodes" } : { label: "All weekly previews", href: "/show#previews" };
+  const name = (x: ShowItem) => (x.kind === "episode" ? `Episode ${x.number}` : `Week ${x.week} Preview`);
 
   return (
     <div className="atl-page">
       <a className="atl-skip" href="#watch">Skip to video</a>
-      <ShowTopbar />
+      <ShowTopbar active={item.kind === "episode" ? "episodes" : "previews"} />
 
       {played && (
         <p className="atl-stale-note">
@@ -96,6 +93,16 @@ export function WatchView({ item }: { item: ShowItem }) {
 
       {item.summary && <p className="atl-summary">{item.summary}</p>}
       {item.correction && <p className="atl-correction">{item.correction}</p>}
+
+      <p className="atl-meta-links">
+        {pairedProgramAvailable && item.programSlug && (
+          <>
+            <a href={`/program/${item.programSlug}`}>The Program, Week {item.programSlug.split("-").pop()?.replace(/^0/, "")}</a>
+            <span aria-hidden="true"> · </span>
+          </>
+        )}
+        {src && <a href={src} download>Download the video ↓</a>}
+      </p>
 
       {item.segments && item.segments.length > 0 && (
         <section className="atl-rundown" aria-labelledby="rundown-title">
@@ -115,35 +122,11 @@ export function WatchView({ item }: { item: ShowItem }) {
         </section>
       )}
 
-      <section className="atl-review-note" aria-label="More">
-        <div>
-          {pairedProgramAvailable && item.programSlug && (
-            <p>
-              Pairs with <a href={`/program/${item.programSlug}`}>The Program, Week {item.programSlug.split("-").pop()?.replace(/^0/, "")}</a>.
-            </p>
-          )}
-          {item.captions ? <p>Captions are available from the player’s CC button.</p> : <p>Captions are built into the video.</p>}
-        </div>
-        <div className="atl-review-actions">
-          {src && <a href={src} download className="atl-download">Download video <span aria-hidden="true">↓</span></a>}
-          <span>Best viewed with sound on.</span>
-        </div>
-      </section>
-
-      {next.length > 0 && (
-        <section className="atl-up-next" aria-label="Also on Across the Line">
-          {next.map((n) => (
-            <a key={itemHref(n)} className="atl-up-next-link" href={itemHref(n)}>
-              <span>{n.kind === "preview" ? "This week" : "Latest episode"}</span>
-              {n.title}
-              {n.dek && <small> · {n.dek}</small>}
-            </a>
-          ))}
-          <a className="atl-up-next-link" href="/show"><span>Everything</span>All episodes and previews</a>
-        </section>
-      )}
-
-      <ShowFooter />
+      <nav className="atl-pager" aria-label="More from Across the Line">
+        {prev ? <a href={itemHref(prev)}><span>← Previous</span>{name(prev)}{prev.kind === "episode" ? ` · ${prev.title}` : ""}</a> : <span />}
+        <a className="atl-pager-all" href={shelf.href}>{shelf.label}</a>
+        {next ? <a href={itemHref(next)}><span>Next →</span>{name(next)}{next.kind === "episode" ? ` · ${next.title}` : ""}</a> : <span />}
+      </nav>
     </div>
   );
 }

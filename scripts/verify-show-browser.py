@@ -21,15 +21,14 @@ async def run(base, output):
             response = await page.goto(urljoin(base, "/show"), wait_until="domcontentloaded")
             assert response.status == 200
             cards = page.locator(".atl-now-card")
-            if manifest["expectedHub"]["currentPreview"]:
-                assert await cards.nth(0).get_attribute("href") == manifest["expectedHub"]["currentPreview"]
-                assert "this week" in (await cards.nth(0).inner_text()).lower()
-            assert await cards.nth(1).get_attribute("href") == manifest["expectedHub"]["latestEpisode"]
-            assert "latest episode" in (await cards.nth(1).inner_text()).lower()
-            archive = page.locator("details")
-            await archive.evaluate_all("els => els.forEach(el => el.open = true)")
+            assert await cards.count() == 1, "One feature card"
+            feature_href = manifest["expectedHub"]["currentPreview"] or manifest["expectedHub"]["latestEpisode"]
+            assert await cards.nth(0).get_attribute("href") == feature_href
+            assert ("this week" if manifest["expectedHub"]["currentPreview"] else "latest episode") in (await cards.nth(0).inner_text()).lower()
+            assert await page.locator("#episodes").count() == 1 and await page.locator("#previews").count() == 1
+            assert await page.locator(f'#episodes a[href="{manifest["expectedHub"]["latestEpisode"]}"]').count() > 0
             for route in manifest["expectedHub"]["pastPreviews"]:
-                assert await page.locator(f'details a[href="{route}"]').count() > 0
+                assert await page.locator(f'#previews a[href="{route}"]').count() > 0
             print("Hub current/latest/archive slots verified", flush=True)
             for item in manifest["media"]:
                 for route in item["watchRoutes"]:

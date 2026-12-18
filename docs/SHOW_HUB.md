@@ -1,5 +1,9 @@
 # Across the Line: show hub
 
+## Hub redesign — December 17
+
+The hub now has one feature card and two always-visible shelves (Episodes, Weekly previews) in the same card layout; "Weekly Slate" became "Weekly Preview" in titles; video pages lead with the title and end with previous / all / next; and the museum navigation stays visible on Show pages. `docs/reviews/SHOW-REVIEW-2026-12-17.md` has the reasoning. The release verifiers (`verify-corrected-show-release.mjs`, `verify-show-browser.py`) and `scripts/test-show-catalog.mjs` were updated to the new hub.
+
 ## Week 10 V003 — LIVE and verified, December 17
 
 [Watch Week 10](https://iwnh.sme327.com/show/previews/week-10). Shawn approved the V002 review cut on December 17 (**"week 10 approved to publish"**), five weeks after it was finished and after Week 10 was played. Under the owner's December 17 rule, approval of the exact cut is also the deploy go. V003 removes **only** the review banner: audio byte-identical to V002, picture matching it below the banner at twelve sampled frames (FFL Show `weekly/2026-week-10/RENDER_V003.json`). **19,309,864 bytes / 5:06 / 720p**, SHA-256 `496cb1a5d5efe376250ed8c5204bc97584aaa534b7fba952a6bf785f1637c6eb`, version `20261217-slate-v003`.
@@ -137,12 +141,12 @@ The branch's pilot MP4 already matches the verified live V033 delivery: SHA-256 
 
 | URL | What it is |
 |---|---|
-| `/show` | **The hub.** It has two "now" slots (**This week**, the current weekly preview, and **Latest episode**), then a four-episode season track and a collapsible archive of past previews. |
-| `/show/episodes/N` | One episode: player, summary, rundown, download, and links to what's new. |
+| `/show` | **The hub.** One feature card (**This week**: the current weekly preview if one is waiting, otherwise **Latest episode**), then two always-visible shelves in the same card layout: **Episodes** (every episode, with planned ones as "Coming soon" cards) and **Weekly previews** (every published preview, newest first). |
+| `/show/episodes/N` | One episode: player, summary, rundown, a download link, and ← previous · all episodes · next → at the bottom. |
 | `/show/previews/week-N` | One weekly preview. After that week's games are played, it shows a banner linking to the Program recap. |
 | `/show/pilot` | The pilot's original link, already shared with the league. It keeps working and shows Episode 1; its canonical link is `/show/episodes/1`. |
 
-Everything is server-rendered. There is no client JS; the archive uses `<details>`. Each item page has its own title and poster for link previews in the group chat.
+Everything is server-rendered. There is no client JS. The show pages keep the museum's navigation (The Show is a room in This Season) with a small strip underneath: All · Episodes · Weekly Previews. Each item page has its own title and poster for link previews in the group chat.
 
 ## The one file to edit: `app/show/catalog.ts`
 
@@ -150,9 +154,9 @@ Everything is server-rendered. There is no client JS; the archive uses `<details
 
 - `published`: live.
 - `draft`: prepared, but hidden everywhere. Item pages return "not found".
-- `planned`: (episodes only) shown dimmed on the season track, with no link.
+- `planned`: (episodes only) shown on the Episodes shelf as a "Coming soon" card, with no link.
 
-**This week** shows the newest *published* preview whose week has **not** been played yet. "Played" means the museum has that week's Program recap. So a preview leaves the slot by itself once the Tuesday recap is built and deployed, and drops into **Past weekly previews**. If no preview is current, the slot shows a "Next preview coming soon" card.
+**This week** shows the newest *published* preview whose week has **not** been played yet. "Played" means the museum has that week's Program recap. So a preview leaves the slot by itself once the Tuesday recap is built and deployed (it stays on the Weekly previews shelf). When no preview is waiting, the feature card shows the latest episode. It never shows an empty slot.
 
 **Latest episode** is the highest-numbered published episode.
 

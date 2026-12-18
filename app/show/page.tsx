@@ -1,22 +1,18 @@
 import {
-  EPISODES,
-  ShowEpisode,
-  ShowPreview,
-  currentPreview,
-  episodeHref,
-  latestEpisode,
-  pastPreviews,
-  previewHref,
+  ShowItem,
+  episodeShelf,
+  featured,
+  itemHref,
+  previewShelf,
   releasedLabel,
   weeksLabel,
-  withVersion,
 } from "./catalog";
-import { ShowFooter, ShowTopbar } from "./watch-view";
+import { ShowTopbar } from "./watch-view";
 
 export const metadata = {
   title: "Across the Line · {insert witty name here} Museum",
   description:
-    "The animated fantasy football show about the {insert witty name here} league. Weekly previews and four full episodes a season, with Graham Keeper and Kate Hedges.",
+    "The animated fantasy football show about the {insert witty name here} league. Full episodes and weekly previews, with Graham Keeper and Kate Hedges.",
   openGraph: {
     title: "Across the Line",
     description: "Real scores. Questionable decisions. Weekly previews and full episodes with Graham Keeper and Kate Hedges.",
@@ -26,93 +22,62 @@ export const metadata = {
   },
 };
 
-/** A large clickable card for one of the two "now" slots. */
-function NowCard({
-  slot,
-  href,
-  poster,
-  title,
-  dek,
-  meta,
-  badge,
-}: {
-  slot: string;
-  href: string;
-  poster?: string;
-  title: string;
-  dek?: string;
-  meta: string;
-  badge?: string;
-}) {
+/** The one big card at the top: this week's preview if one is waiting, otherwise the latest episode. */
+function FeatureCard({ slot, item }: { slot: string; item: ShowItem }) {
+  const title = item.kind === "episode" ? `Episode ${item.number}: ${item.title}` : item.title;
+  const meta = [item.kind === "episode" ? weeksLabel(item) : null, item.runtime, item.released && `Released ${releasedLabel(item.released)}`]
+    .filter(Boolean)
+    .join(" · ");
   return (
-    <a className="atl-now-card" href={href}>
+    <a className="atl-now-card atl-now-wide" href={itemHref(item)}>
       <div className="atl-now-slot">{slot}</div>
       <div className="atl-now-thumb">
-        {poster && <img src={poster} alt="" loading="lazy" />}
+        {item.poster && <img src={item.poster} alt="" loading="lazy" />}
         <span className="atl-play" aria-hidden="true">▶</span>
-        {badge && <span className="atl-badge">{badge}</span>}
       </div>
       <div className="atl-now-body">
         <h2>{title}</h2>
-        {dek && <p>{dek}</p>}
+        {item.dek && <p>{item.dek}</p>}
         <span className="atl-now-meta">{meta}</span>
       </div>
     </a>
   );
 }
 
-function PreviewSlot({ preview }: { preview: ShowPreview | null }) {
-  if (!preview) {
-    return (
-      <div className="atl-now-card atl-now-empty">
-        <div className="atl-now-slot">This week</div>
-        <div className="atl-now-thumb">
-          <img src="/show/studio-poster-v001.webp" alt="" loading="lazy" />
-          <span className="atl-soon">Next preview coming soon</span>
-        </div>
-        <div className="atl-now-body">
-          <h2>A short look at every matchup</h2>
-          <p>Before kickoff, every week between episodes.</p>
-          <a className="atl-now-meta" href="/program">Meanwhile: The Program →</a>
-        </div>
+/** One video on a shelf. Episodes and weekly previews use the same card. */
+function ShelfCard({ item }: { item: ShowItem }) {
+  const planned = item.status === "planned";
+  const title = item.kind === "episode" ? `Episode ${item.number}` : `Week ${item.week} Preview`;
+  const sub = item.kind === "episode" ? (planned ? "" : item.title) : "";
+  const meta = planned
+    ? ""
+    : item.kind === "episode"
+      ? [weeksLabel(item), item.runtime].filter(Boolean).join(" · ")
+      : [item.dek, item.runtime].filter(Boolean).join(" · ");
+  const inner = (
+    <>
+      <div className="atl-card-thumb">
+        <img src={item.poster ?? "/show/studio-poster-v001.webp"} alt="" loading="lazy" />
+        {planned ? <span className="atl-soon">Coming soon</span> : <span className="atl-play" aria-hidden="true">▶</span>}
       </div>
-    );
-  }
-  return (
-    <NowCard
-      slot="This week"
-      href={previewHref(preview)}
-      poster={preview.poster}
-      title={preview.title}
-      dek={preview.dek}
-      meta={[preview.runtime, preview.released && `Released ${releasedLabel(preview.released)}`].filter(Boolean).join(" · ")}
-      badge="New"
-    />
+      <div className="atl-card-body">
+        <h3>{title}</h3>
+        {sub && <p className="atl-card-sub">{sub}</p>}
+        {meta && <span className="atl-now-meta">{meta}</span>}
+      </div>
+    </>
   );
-}
-
-function EpisodeSlot({ episode }: { episode: ShowEpisode | null }) {
-  if (!episode) return null;
-  return (
-    <NowCard
-      slot="Latest episode"
-      href={episodeHref(episode)}
-      poster={episode.poster}
-      title={`Episode ${episode.number}: ${episode.title}`}
-      dek={episode.dek}
-      meta={[weeksLabel(episode), episode.runtime, episode.released && `Released ${releasedLabel(episode.released)}`].filter(Boolean).join(" · ")}
-    />
-  );
+  return planned ? <div className="atl-card">{inner}</div> : <a className="atl-card" href={itemHref(item)}>{inner}</a>;
 }
 
 export default function ShowHubPage() {
-  const latest = latestEpisode();
-  const preview = currentPreview();
-  const past = pastPreviews();
+  const feature = featured();
+  const episodes = episodeShelf();
+  const previews = previewShelf();
 
   return (
     <div className="atl-page">
-      <ShowTopbar />
+      <ShowTopbar active="all" />
 
       <header className="atl-masthead">
         <div className="atl-masthead-copy">
@@ -122,79 +87,29 @@ export default function ShowHubPage() {
         </div>
       </header>
 
-      <section className="atl-now" aria-label="Watch now">
-        <PreviewSlot preview={preview} />
-        <EpisodeSlot episode={latest} />
-      </section>
-
-      <section className="atl-season" aria-labelledby="season-title">
-        <div className="atl-section-heading">
-          <h2 id="season-title">The season</h2>
-          <span>Four full episodes, with weekly previews in between.</span>
-        </div>
-        <ol className="atl-season-track">
-          {EPISODES.map((e) => {
-            const live = e.status === "published";
-            const inner = (
-              <>
-                <span className="atl-season-dot" aria-hidden="true" />
-                <strong>Episode {e.number}</strong>
-                <span>{live ? e.title : "Coming"}</span>
-                <small>{e.weeks ? weeksLabel(e) : "Weeks TBA"}</small>
-              </>
-            );
-            return (
-              <li key={e.number} className={live ? "is-live" : "is-planned"}>
-                {live ? <a href={episodeHref(e)}>{inner}</a> : <div>{inner}</div>}
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-
-      {past.length > 0 && (
-        <section className="atl-archive" aria-labelledby="previews-title">
-          <details>
-            <summary>
-              <h2 id="previews-title">Past weekly previews</h2>
-              <span>{past.length} {past.length === 1 ? "preview" : "previews"}</span>
-            </summary>
-            <ul>
-              {past.map((p) => (
-                <li key={p.week}>
-                  <a href={previewHref(p)}>
-                    <strong>Week {p.week}</strong>
-                    <span>{p.dek ?? p.title}</span>
-                    <small>{p.runtime}</small>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
+      {feature && (
+        <section className="atl-now" aria-label="Watch now">
+          <FeatureCard slot={feature.slot} item={feature.item} />
         </section>
       )}
 
-      <section className="atl-review-note" aria-label="About the show">
-        <div>
-          <div className="atl-kicker">About the show</div>
-          <h2>Every number, checked.</h2>
-          <p>
-            Across the Line covers the {"{insert witty name here}"} league with real scores from
-            The Program, a 25-season archive, and two hosts who take it far too seriously.
-            Every number on screen is checked against the museum.
-          </p>
+      <section className="atl-shelf" id="episodes" aria-labelledby="episodes-title">
+        <div className="atl-section-heading">
+          <h2 id="episodes-title">Episodes</h2>
         </div>
-        <div className="atl-review-actions">
-          {latest?.video && (
-            <a href={withVersion(latest.video, latest.version)} download className="atl-download">
-              Download the latest episode <span aria-hidden="true">↓</span>
-            </a>
-          )}
-          <span>Best viewed with sound on.</span>
+        <div className="atl-shelf-grid">
+          {episodes.map((e) => <ShelfCard key={e.number} item={e} />)}
         </div>
       </section>
 
-      <ShowFooter />
+      <section className="atl-shelf" id="previews" aria-labelledby="previews-title">
+        <div className="atl-section-heading">
+          <h2 id="previews-title">Weekly previews</h2>
+        </div>
+        <div className="atl-shelf-grid">
+          {previews.map((p) => <ShelfCard key={p.week} item={p} />)}
+        </div>
+      </section>
     </div>
   );
 }

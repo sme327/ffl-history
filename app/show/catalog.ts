@@ -113,7 +113,7 @@ export const PREVIEWS: ShowPreview[] = [
   {
     kind: "preview",
     week: 6,
-    title: "Week 6 Weekly Slate",
+    title: "Week 6 Preview",
     dek: "Week 5 review · Week 6 preview",
     // Published in this staged local build only; explicit deploy go is still required.
     status: "published",
@@ -129,7 +129,7 @@ export const PREVIEWS: ShowPreview[] = [
   {
     kind: "preview",
     week: 7,
-    title: "Week 7 Weekly Slate",
+    title: "Week 7 Preview",
     dek: "Week 6 review · Week 7 preview",
     status: "published",
     released: "2026-10-25",
@@ -141,11 +141,11 @@ export const PREVIEWS: ShowPreview[] = [
       "Six Week 6 results, the Box Score, Ramirez’s Rules Board and lineup audit, six Week 7 previews, and From the Vault: The Name File.",
     programSlug: "2026-week-07",
   },
-  { kind: "preview", week: 8, title: "Week 8 Weekly Slate", dek: "Week 7 review · Week 8 preview", status: "draft" },
+  { kind: "preview", week: 8, title: "Week 8 Preview", dek: "Week 7 review · Week 8 preview", status: "draft" },
   {
     kind: "preview",
     week: 10,
-    title: "Week 10 Weekly Slate",
+    title: "Week 10 Preview",
     dek: "Week 9 review · Week 10 preview",
     // Owner-approved V002 published as clean V003 on 2026-12-17, after Week 10 was played,
     // so it goes straight to the archive with its link to the Week 10 recap.
@@ -162,7 +162,7 @@ export const PREVIEWS: ShowPreview[] = [
   {
     kind: "preview",
     week: 5,
-    title: "Week 5 Weekly Slate",
+    title: "Week 5 Preview",
     dek: "Week 4 review · Week 5 preview",
     status: "published",
     released: "2026-10-08",
@@ -179,6 +179,8 @@ export const PREVIEWS: ShowPreview[] = [
 ];
 
 // ---------------------------------------------------------------- helpers
+// Hub shelves: every episode the show has or has announced (planned ones show as
+// "Coming soon" cards), and every published preview, newest first.
 
 const isLive = (i: ShowItem) => i.status === "published";
 
@@ -229,3 +231,24 @@ export function releasedLabel(iso?: string) {
 
 export const findEpisode = (n: number) => EPISODES.find((e) => e.number === n && isLive(e)) ?? null;
 export const findPreview = (w: number) => PREVIEWS.find((p) => p.week === w && isLive(p)) ?? null;
+
+/** The Episodes shelf: published episodes, then planned ones, in episode order. */
+export const episodeShelf = () => EPISODES.filter((e) => e.status !== "draft").sort((a, b) => a.number - b.number);
+
+/** The Weekly Previews shelf: every published preview, newest week first. */
+export const previewShelf = () => publishedPreviews().reverse();
+
+/** The video to feature at the top: this week's preview if one is waiting, else the latest episode. */
+export function featured(): { slot: "This week" | "Latest episode"; item: ShowItem } | null {
+  const p = currentPreview();
+  if (p) return { slot: "This week", item: p };
+  const e = latestEpisode();
+  return e ? { slot: "Latest episode", item: e } : null;
+}
+
+/** Previous and next published video of the same kind (episodes by number, previews by week). */
+export function neighbors(item: ShowItem): { prev: ShowItem | null; next: ShowItem | null } {
+  const list: ShowItem[] = item.kind === "episode" ? publishedEpisodes() : publishedPreviews();
+  const i = list.findIndex((x) => itemHref(x) === itemHref(item));
+  return { prev: i > 0 ? list[i - 1] : null, next: i >= 0 && i < list.length - 1 ? list[i + 1] : null };
+}

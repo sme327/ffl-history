@@ -33,10 +33,11 @@ for(const item of manifest.media){
  checks.push({kind:'movie',id:item.id,video:item.video,bytes:bytes.length,sha256:sha(bytes),contentType:response.headers.get('content-type'),prefixSuffixOpenRanges:true,unsatisfiableRange416:true});
 }
 const hub=await (await request(new URL('/show',base))).text();
-// A played preview belongs in the archive, not necessarily the This Week slot.
+// The hub has one feature card (this week's preview if one is waiting, else the latest episode)
+// and two always-visible shelves: every episode, and every published weekly preview.
 assert(hub.includes(manifest.expectedHub.latestEpisode));
-for(const route of manifest.expectedHub.pastPreviews)assert(hub.includes(route),`Missing archived preview ${route}`);
-if(manifest.expectedHub.currentPreview===null)assert(hub.includes('Next preview coming soon'),'No unplayed published preview is expected');
-else assert(hub.includes(manifest.expectedHub.currentPreview),'Missing current preview');
+for(const route of manifest.expectedHub.pastPreviews)assert(hub.includes(route),`Missing preview on the shelf ${route}`);
+if(manifest.expectedHub.currentPreview!==null)assert(hub.includes(manifest.expectedHub.currentPreview),'Missing current preview');
+assert(!hub.includes('Next preview coming soon'),'The hub no longer carries an empty "this week" slot');
 await fs.writeFile(output,JSON.stringify({checkedAt:new Date().toISOString(),base,releaseId:manifest.releaseId,checks,localClientConnectionPolicy:localClient?'independent-connections':'default',hubArchiveAndLatestEpisode:true,rawHeadersOrCredentialsIncluded:false,ownerEarCheckPending:!manifest.releaseApproved,releaseApproved:manifest.releaseApproved,deploymentApproved:manifest.deploymentApproved},null,2)+'\n');
 console.log('Manifest-bound movie, range, repeated-page and archive checks passed; browser playback remains a separate check.');
