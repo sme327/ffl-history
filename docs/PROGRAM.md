@@ -243,17 +243,17 @@ weeks before the issue's own.
 - **Week 7 (2026).** The preview copy ("Title Rematches") was approved and deployed 2026-10-21.
 - **Week 8 (2026).** The preview copy ("Old Finals, Even Ledgers") was approved and deployed 2026-10-29
   (Worker `bef380fe`). It ships with no milestone: Week 7 results weren't fetched yet, so the brief's
-  wins race (Clark 195, Kevin Swanson 194) was stale. No Week 7 recap exists yet.
+  wins race (Clark 195, Kevin Swanson 194) was stale. No Week 7 recap existed yet at the time.
 - **Week 9 (2026).** The preview copy ("Split Decisions") was approved and deployed 2026-11-05
   (Worker `62b8b59e`). The same deploy published the Week 7 and Week 8 recaps with no recap copy,
-  as the commissioner chose: no theme, cold open or notes.
+  as the commissioner chose: no theme, cold open or notes. (Copy for Weeks 7–13 was added 2026-12-17; see below.)
 - **Week 10 (2026).** The preview copy ("Lopsided Ledgers") was approved and deployed 2026-11-10
   (Worker `0124b52c`). It ships with no milestone: Week 9 results weren't fetched yet, so the brief's
-  wins race (Clark 197, Kevin Swanson 195) was stale. No Week 9 recap exists yet.
+  wins race (Clark 197, Kevin Swanson 195) was stale. No Week 9 recap existed yet at the time.
 - **Weeks 10–13 recaps and Weeks 11–13 previews (2026).** All published 2026-12-09 as back issues
   (Worker `0d4dbf5a`), after the Week 14 preview. The preview copy was approved: "Last Crossing"
-  (Week 11), "Unfinished Business" (Week 12) and "Long Memories" (Week 13). The recaps ship with no
-  recap copy, as for Weeks 7–9.
+  (Week 11), "Unfinished Business" (Week 12) and "Long Memories" (Week 13). The recaps first shipped with no
+  recap copy, as for Weeks 7–9; copy was added 2026-12-17 (see below).
 - **Week 14 (2026).** The preview copy ("Closing Arguments") was approved and deployed 2026-12-09
   (Worker `0f9922b2`). Its milestone is Brian Clark's 200th career win (Week 12, over Shawn), the first
   in league history. Before it could be written:
@@ -272,3 +272,6 @@ weeks before the issue's own.
   "One Hundredth Short", "The Highest Score Ever", "Perfect, and Still Beaten", "Left on the Bench", "No Hundreds".
   Every week 1–14 now has a preview and a recap with copy. The Weeks 7–13 kicker lines are plain best-kicker facts
   (no milestones in those briefs).
+- **Regular season complete (Weeks 1–14, 2026).** All 14 regular-season weeks have a preview and a recap, each
+  with approved copy (28 copy files, none draft), live as of 2026-12-17. Weeks 15–17 follow the playoff
+  runbook above.
