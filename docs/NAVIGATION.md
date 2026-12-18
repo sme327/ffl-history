@@ -23,7 +23,7 @@ The logo is Home. Player pages belong to The Draft Room; the 2026 season pages (
 - **Footer:** "Next in this wing", the other wings, and a full site map (`WingNext`, the sitemap in `app/layout.tsx`).
 - **"On this page":** a jump list on the long rooms (Keepers, Champions, Draft, History, Rivalries), `app/components/jump-nav.tsx`. Each section heading carries an `id`.
 - **Search:** `/search`. The index (managers, franchises, seasons, players, head-to-heads, weekly issues, rooms) is built from the site data in `lib/search-index.ts`; filtering runs in the browser. Home has a search box that opens it.
-- **The Show** has its own chrome (`.atl-page`) and hides the site bars and footer; it is reached from This Season.
+- **The Show** (`/show…`) is a room in This Season and keeps the museum's bars and footer; its own small strip (All · Episodes · Weekly Previews) sits under them. Its layout is documented in `docs/SHOW_HUB.md`.
 
 All of these components are in `app/components/nav-links.tsx` and are the only client-side JavaScript in the chrome.
 

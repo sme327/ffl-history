@@ -20,7 +20,8 @@ repo and its own deploy). Same layout as the other league folders.
 | Path | What it is |
 |------|------------|
 | `/` (this repo, `sme327/ffl-history`) | The league history site (Next.js/vinext) plus the Yahoo scraper scripts that feed it |
-| `app/`, `lib/`, `public/`, `worker/` | History site source |
+| `app/`, `lib/`, `public/`, `worker/` | History site source. `lib/nav.ts` is the navigation model; `lib/search-index.ts` builds the search index |
+| `content/` | Hand-written long reads rendered as pages (the 2026 regular-season review, `/seasons/2026/regular-season`) |
 | `data/` | Scraped and curated league data (see `docs/DATA_GUIDE.md`) |
 | `scripts/`, `*.py` at root | Yahoo scraper and data-build scripts (documented below) |
 | `docs/` | `docs/DATA_GUIDE.md`, `docs/NAVIGATION.md` (the four-wing model and how to add a room), plus `reviews/` — dated product, site, and visual-asset reviews and plans |
@@ -195,6 +196,25 @@ layer in from `data/results_2026.csv`, weeks before N only), write the copy file
 `npm run deploy`. Each issue now has two tabs — this preview and the Tuesday Recap
 below; **docs/PROGRAM.md** is the full spec and runbook.
 
+### `scripts/fetch_draft_2026.py`, `scripts/build_season_scorers.py` — the season review's scorers table
+```
+python3 scripts/fetch_draft_2026.py          # Yahoo's 2026 draft page -> data/draft_picks_2026.csv (read-only, 180 picks)
+python3 scripts/build_season_scorers.py --write   # top scorers per position vs draft slot -> content/season-review-2026-regular-season.md
+```
+`fetch_draft_2026.py` reads one Yahoo page with the saved session and writes one new file; it
+never touches `draft_picks.csv`, and it refuses to write unless it finds all 12 teams and 180
+picks. `build_season_scorers.py` joins it to `data/lineups_2026.csv` and splices the tables
+between the `<!-- scorers:start -->` markers in the review. Sources and checks for the
+review: `docs/season-review-2026-notes.md`.
+
+### `scripts/extract_show_poster.py` — posters for the show
+```
+python3 scripts/extract_show_poster.py public/show/previews/2026-week-NN.mp4 --sheet /tmp/sheet.jpg   # 12 candidate frames
+python3 scripts/extract_show_poster.py public/show/previews/2026-week-NN.mp4 --at 188 --out public/show/posters/week-NN.webp
+```
+Every episode and weekly preview has its own poster, a real frame from its video (no ffmpeg:
+Chromium decodes the MP4). See `docs/SHOW_HUB.md`.
+
 ### `scripts/fetch_week_lineups.py` and `scripts/build_recap.py` — The Recap
 The Program's Tuesday tab (`/program/[slug]/recap`, added 2026-09-15): every final,
 every lineup judged in hindsight, the awards, players of the week, standings.
@@ -238,6 +258,12 @@ Every pick from every draft.
 - No `player_pos` column — Yahoo's draft results page does not expose position; join to `player_positions.csv` on `player_name` to get position
 
 ---
+
+### `draft_picks_2026.csv`
+The 2026 draft, fetched by `scripts/fetch_draft_2026.py` (not by `fetch_yahoo_data.py`).
+**Columns:** `season, round, pick_in_round, overall_pick, team_name, player_name, player_id, is_keeper`
+(`player_id` is Yahoo's; defenses have none, so they match by name). 180 picks, 12 keepers; a keeper sits in the round it cost.
+Used by the season review's scorers table; not yet part of the site's draft pages.
 
 ### `player_positions.csv`
 Position lookup for every player ever drafted. Built by `build_player_positions.py`.

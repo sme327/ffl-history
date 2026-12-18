@@ -24,6 +24,8 @@ The league slug is `sme327`. League IDs by year are hardcoded in `LEAGUE_IDS` in
 
 ## `draft_picks.csv` — 4,440 rows, 2001–2025
 
+*The 2026 draft is in a separate file, `data/draft_picks_2026.csv` (fetched by `scripts/fetch_draft_2026.py`, with a Yahoo `player_id` column). It is not part of this file or the site's draft pages yet.*
+
 The most structurally complex file in the project. Yahoo's draft pages changed format several times over 25 years.
 
 ### Draft Format History

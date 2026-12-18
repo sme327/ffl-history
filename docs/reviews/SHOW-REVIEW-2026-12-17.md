@@ -1,6 +1,6 @@
 # The Show: layout review and plan — 2026-12-17
 
-**Status: proposal.** Nothing here is decided or built.
+**Status: approved and built 2026-12-17.** Decisions: two shelves with the same card layout (large cards for episodes, small for weekly previews); "Coming soon" placeholders kept for Episodes 3 and 4; museum navigation kept on Show pages; "Weekly Slate" renamed "Weekly Preview". Afterwards each video also got its own poster. See `docs/SHOW_HUB.md`.
 
 ## What a visitor sees today (`/show`)
 
