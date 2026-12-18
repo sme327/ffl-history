@@ -261,7 +261,7 @@ export default function KeeperHallPage() {
       </div>
 
       <h2 id="most-kept">Most Kept</h2>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr><th>Player</th><th>Pos</th><th className="num">Times Kept</th></tr>

@@ -16,7 +16,15 @@
  *    achievement (champions, titles, records) and links. Brass is material.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap");
+/* Fonts are self-hosted (public/fonts, latin subset, variable woff2) instead of imported from
+   Google Fonts: the @import made the browser fetch the site CSS, then Google's CSS, then the
+   font files, one after another, and the late swap shifted the page. Source: Google Fonts,
+   SIL Open Font License 1.1. */
+@font-face { font-family: "Bebas Neue"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/bebas-neue-latin.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/source-sans-3-latin.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/source-sans-3-italic-latin.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/playfair-display-latin.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 500 600; font-display: swap; src: url("/fonts/playfair-display-italic-latin.woff2") format("woff2"); }
 
 :root {
   --bg: #081120;
@@ -36,7 +44,7 @@
   --gold-glow: rgba(255, 246, 224, 0.10);
   --text: #f2f0ea;
   --muted: #a9b1ba;
-  --faint: #6b7280;
+  --faint: #929cab; /* was #6b7280, 3.6:1 on --surface; now 6.2:1 */
 
   --display: "Bebas Neue", sans-serif;
   --serif: "Playfair Display", Georgia, serif;
@@ -72,6 +80,10 @@ body {
 a { color: var(--gold); text-decoration: none; }
 a:hover { color: var(--gold-bright); text-decoration: underline; }
 
+/* Keyboard users: skip the header's tab stops, and always see where focus is. */
+.skip-link { position: absolute; left: 0.5rem; top: -4rem; z-index: 100; padding: 0.6rem 1rem; background: var(--surface); color: var(--gold-bright); border: 1px solid var(--gold); border-radius: 4px; }
+.skip-link:focus { top: 0.5rem; }
+:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
 .wrap { max-width: 1280px; margin: 0 auto; padding: 2rem 2.5rem 5rem; }
 
 /* ── Navigation ─────────────────────────────────────────────────────────── */
@@ -747,6 +759,12 @@ td.num { font-variant-numeric: tabular-nums; }
 .bracket-round { display: flex; flex-direction: column; justify-content: space-around; gap: 0.6rem; }
 .bracket-round > .eyebrow { flex: 0 0 auto; }
 .bracket-games { display: flex; flex-direction: column; justify-content: space-around; flex: 1; gap: 0.6rem; }
+/* The column count is set inline from the number of rounds; on a phone the rounds stack
+   instead (earliest round first), as the Program's .po-bracket does. !important is needed
+   to beat the inline style. min-width: 0 lets long team names wrap instead of widening the page. */
+.bracket-round { min-width: 0; }
+.matchup-team span:first-child { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .bracket { grid-template-columns: 1fr !important; } }
 .matchup-team {
   display: flex; justify-content: space-between; gap: 0.5rem;
   padding: 0.5rem 0.75rem; color: var(--muted);

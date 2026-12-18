@@ -136,7 +136,7 @@ export function IssueView({ issue }: { issue: ProgramIssue }) {
       <h2>Week {issue.week} in the Archive</h2>
       <div className="program-archive-span">{site.founded}–{issue.season - 1}</div>
       <div className="program-history">
-        <div className="scroll-x">
+        <div className="scroll-x" tabIndex={0}>
           <table>
             <thead>
               <tr>

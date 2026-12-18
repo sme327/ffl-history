@@ -1,8 +1,14 @@
+import { notFound } from "next/navigation";
 import { seasonDetail, seasonIndex, slugify, managerIconPath, managerIconSmPath } from "@/lib/data";
 import { Trophy } from "@/app/components/icons";
 
 export function generateStaticParams() {
   return seasonIndex.map((s) => ({ year: String(s.season) }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ year: string }> }) {
+  const { year } = await params;
+  return { title: `${year} Season · {insert witty name here} Museum` };
 }
 
 export default async function SeasonPage({
@@ -12,7 +18,7 @@ export default async function SeasonPage({
 }) {
   const { year } = await params;
   const season = seasonDetail(year);
-  if (!season) return <h1>Season not found</h1>;
+  if (!season) notFound();
 
   const champ = season.champion;
 
@@ -75,7 +81,7 @@ export default async function SeasonPage({
       </div>
 
       <h2>Final Standings</h2>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -147,7 +153,7 @@ export default async function SeasonPage({
       )}
 
       <h2>Top Scorers</h2>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr><th className="num">Rank</th><th>Team</th><th>Manager</th><th className="num">Total Points</th></tr>

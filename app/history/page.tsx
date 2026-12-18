@@ -9,7 +9,7 @@ type LedgerRow = (typeof leagueHistory.allTimeManagers)[number];
 
 function ManagerLedger({ rows }: { rows: LedgerRow[] }) {
   return (
-    <div className="scroll-x">
+    <div className="scroll-x" tabIndex={0}>
       <table>
         <thead>
           <tr>

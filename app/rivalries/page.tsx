@@ -76,7 +76,7 @@ export default function RivalriesPage() {
       </div>
 
       <h2 id="championship-game-record">Championship Game Record</h2>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr><th>Manager</th><th className="num">Titles</th><th className="num">Losses</th><th className="num">Finals</th></tr>
@@ -150,7 +150,7 @@ export default function RivalriesPage() {
         Franchises are institutions — these are the seats that have met most
         often, whoever was holding them.
       </p>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -186,7 +186,7 @@ export default function RivalriesPage() {
         Streamlit explorer was a pair of dropdowns; here every matchup is on the
         page, and every name links to its manager.
       </p>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr>

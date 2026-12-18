@@ -15,7 +15,7 @@ export default function AllIssuesPage() {
       {seasons.map((season) => (
         <section key={season}>
           <h2>{season}</h2>
-          <div className="scroll-x">
+          <div className="scroll-x" tabIndex={0}>
             <table className="issues-table">
               <thead>
                 <tr><th>Week</th><th>Preview</th><th>Recap</th></tr>

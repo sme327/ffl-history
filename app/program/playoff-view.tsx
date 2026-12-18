@@ -344,7 +344,7 @@ export function PlayoffView({ issue }: { issue: ProgramIssue }) {
 
       <h2>Droughts &amp; Dynasties</h2>
       <div className="program-history">
-        <div className="scroll-x">
+        <div className="scroll-x" tabIndex={0}>
           <table>
             <thead>
               <tr><th className="num">Seed</th><th>Manager</th><th>Titles</th><th>Waiting</th><th className="num">Finals</th><th className="num">Playoffs</th></tr>
@@ -386,7 +386,7 @@ export function PlayoffView({ issue }: { issue: ProgramIssue }) {
       <h2>The Playoff Archive</h2>
       <div className="program-archive-span">championship bracket · {site.founded}–{issue.season - 1}</div>
       <div className="program-history">
-        <div className="scroll-x">
+        <div className="scroll-x" tabIndex={0}>
           <table>
             <thead><tr><th>Mark</th><th className="num">Value</th><th>What happened</th><th className="num">Year</th></tr></thead>
             <tbody>

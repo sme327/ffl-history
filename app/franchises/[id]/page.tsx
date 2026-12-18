@@ -1,8 +1,15 @@
+import { notFound } from "next/navigation";
 import { franchiseIndex, franchiseProfile, slugify, managerIconPath, managerIconSmPath, franchiseBadgePath } from "@/lib/data";
 import { Trophies } from "@/app/components/icons";
 
 export function generateStaticParams() {
   return franchiseIndex.map((f) => ({ id: f.id }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const franchise = franchiseProfile(id);
+  return { title: franchise ? `Franchise ${franchise.franchise_id} · {insert witty name here} Museum` : "Franchise · {insert witty name here} Museum" };
 }
 
 export default async function FranchisePage({
@@ -12,7 +19,7 @@ export default async function FranchisePage({
 }) {
   const { id } = await params;
   const franchise = franchiseProfile(id);
-  if (!franchise) return <h1>Franchise not found</h1>;
+  if (!franchise) notFound();
 
   const t = franchise.totals;
   // Career totals across every steward — the franchise's own record, not any
@@ -92,7 +99,7 @@ export default async function FranchisePage({
       </div>
 
       <h2>Top Rivals</h2>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr><th>Opponent</th><th className="num">Games</th><th>W-L</th><th className="num">Playoffs</th></tr>
@@ -115,7 +122,7 @@ export default async function FranchisePage({
       </div>
 
       <h2>Era Breakdown</h2>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -273,7 +280,7 @@ export default async function FranchisePage({
       )}
 
       <h2>Season by Season</h2>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr><th>Season</th><th>Steward</th><th>Team</th><th>Record</th><th className="num">Points For</th></tr>

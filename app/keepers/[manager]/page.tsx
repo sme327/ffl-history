@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import {
   keeperChainsFor, keeperDnaFor, managerFromSlug, managerIndex, slugify, managerIconPath,
 } from "@/lib/data";
@@ -14,7 +15,7 @@ export default async function ManagerKeepersPage({
 }) {
   const { manager: slug } = await params;
   const manager = managerFromSlug(slug);
-  if (!manager) return <h1>Manager not found</h1>;
+  if (!manager) notFound();
 
   const dna = keeperDnaFor(manager);
   const chains = keeperChainsFor(manager).sort(

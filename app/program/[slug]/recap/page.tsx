@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { programRecap, recapIndex } from "@/lib/data";
 import { RecapView } from "../../recap-view";
 
@@ -18,6 +19,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function RecapPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const recap = programRecap(slug);
-  if (!recap) return <h1>Recap not found</h1>;
+  if (!recap) notFound();
   return <RecapView recap={recap} />;
 }

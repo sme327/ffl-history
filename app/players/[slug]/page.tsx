@@ -1,7 +1,14 @@
+import { notFound } from "next/navigation";
 import { playerHistory, playerIndex, slugify } from "@/lib/data";
 
 export function generateStaticParams() {
   return playerIndex.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const player = playerHistory(slug);
+  return { title: player ? `${player.playerName} · {insert witty name here} Museum` : "Player · {insert witty name here} Museum" };
 }
 
 export default async function PlayerPage({
@@ -11,7 +18,7 @@ export default async function PlayerPage({
 }) {
   const { slug } = await params;
   const player = playerHistory(slug);
-  if (!player) return <h1>Player not found</h1>;
+  if (!player) notFound();
 
   return (
     <>
@@ -61,7 +68,7 @@ export default async function PlayerPage({
       )}
 
       <h2>Ownership</h2>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr>

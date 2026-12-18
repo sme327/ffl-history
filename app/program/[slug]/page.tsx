@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { programIndex, programIssue } from "@/lib/data";
 import { IssueView } from "../issue-view";
 
@@ -22,6 +23,6 @@ export default async function ProgramIssuePage({
 }) {
   const { slug } = await params;
   const issue = programIssue(slug);
-  if (!issue) return <h1>Issue not found</h1>;
+  if (!issue) notFound();
   return <IssueView issue={issue} />;
 }

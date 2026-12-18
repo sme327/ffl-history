@@ -1,9 +1,16 @@
+import { notFound } from "next/navigation";
 import { SeasonTrends } from "@/app/components/charts";
 import { managerIndex, managerProfile, slugify, managerIconPath, managerIconSmPath, pairHref, careerRecords } from "@/lib/data";
 import { Trophy } from "@/app/components/icons";
 
 export function generateStaticParams() {
   return managerIndex.map((m) => ({ slug: m.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const profile = managerProfile(slug);
+  return { title: profile ? `${profile.display_name} · {insert witty name here} Museum` : "Manager · {insert witty name here} Museum" };
 }
 
 export default async function ManagerPage({
@@ -13,7 +20,7 @@ export default async function ManagerPage({
 }) {
   const { slug } = await params;
   const profile = managerProfile(slug);
-  if (!profile) return <h1>Manager not found</h1>;
+  if (!profile) notFound();
 
   const m = profile.metrics;
   // Career record as the Program counts it (regular season plus title-bracket playoffs, 2026 included).
@@ -97,7 +104,7 @@ export default async function ManagerPage({
       </div>
 
       <h2>Season by Season</h2>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -124,7 +131,7 @@ export default async function ManagerPage({
       </div>
 
       <h2>Head to Head</h2>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr>

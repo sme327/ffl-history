@@ -52,7 +52,7 @@ export default function Season2026Hub() {
       {field?.field && (
         <>
           <h2>The Playoff Field</h2>
-          <div className="scroll-x">
+          <div className="scroll-x" tabIndex={0}>
             <table>
               <thead><tr><th>Seed</th><th>Team</th><th>Manager</th><th className="num">Record</th></tr></thead>
               <tbody>
@@ -77,7 +77,7 @@ export default function Season2026Hub() {
         <>
           <h2>Regular-Season Standings</h2>
           <p style={{ marginTop: "-0.5rem" }}>After Week {standingsRecap.week}.</p>
-          <div className="scroll-x">
+          <div className="scroll-x" tabIndex={0}>
             <table>
               <thead><tr><th>#</th><th>Manager</th><th>Team</th><th className="num">W–L</th><th className="num">Points For</th><th>Division</th></tr></thead>
               <tbody>

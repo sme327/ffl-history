@@ -164,7 +164,7 @@ export default function ChampionsPage() {
       </div>
 
       <h2 id="every-final">Every Final</h2>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead>
             <tr>

@@ -258,7 +258,7 @@ export function RecapView({ recap }: { recap: Recap }) {
         <>
           <h2>For the Record</h2>
           <div className="program-history">
-            <div className="scroll-x">
+            <div className="scroll-x" tabIndex={0}>
               <table>
                 <thead>
                   <tr>
@@ -284,7 +284,7 @@ export function RecapView({ recap }: { recap: Recap }) {
 
       <h2>Standings</h2>
       <div className="program-history">
-        <div className="scroll-x">
+        <div className="scroll-x" tabIndex={0}>
           <table>
             <thead>
               <tr>

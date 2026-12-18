@@ -174,7 +174,7 @@ export function PlayoffRecapView({ recap }: { recap: Recap }) {
         <>
           <h2>For the Record</h2>
           <div className="program-history">
-            <div className="scroll-x">
+            <div className="scroll-x" tabIndex={0}>
               <table>
                 <thead><tr><th>Mark</th><th className="num">Points</th><th>What happened</th></tr></thead>
                 <tbody>

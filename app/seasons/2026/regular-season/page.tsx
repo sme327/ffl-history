@@ -100,7 +100,7 @@ export default function RegularSeasonReview() {
               return <h3 key={i} className="review-h3">{b.text}</h3>;
             case "table":
               return (
-                <div key={i} className="scroll-x review-table">
+                <div key={i} className="scroll-x review-table" tabIndex={0}>
                   <table>
                     <thead>
                       <tr>{b.head.map((h, j) => <th key={j} className={j === 2 || j === 3 ? "num" : undefined}>{h}</th>)}</tr>

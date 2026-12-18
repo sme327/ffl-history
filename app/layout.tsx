@@ -24,7 +24,13 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        {/* The two fonts every page paints with, fetched alongside the CSS rather than after it. */}
+        <link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>
+        <a className="skip-link" href="#main">Skip to content</a>
         <nav className="nav">
           <div className="nav-inner">
             {/* Full nameplate on desktop; below the burger breakpoint the
@@ -46,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <SubNav />
         </nav>
-        <main className="wrap">
+        <main id="main" className="wrap">
           <Crumbs />
           {children}
         </main>

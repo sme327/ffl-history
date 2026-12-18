@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { pairHref, rivalryDetail, rivalryIndex, recapIndex, programRecap, slugify, managerIconPath, managerIconSmPath } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -33,7 +34,7 @@ function meetingsIn2026(a: string, b: string) {
 export default async function HeadToHeadPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const r = rivalryDetail(slug);
-  if (!r) return <h1>Rivalry not found</h1>;
+  if (!r) notFound();
   const s = r.summary;
   const a = s.mgr_a;
   const b = s.mgr_b;
@@ -97,7 +98,7 @@ export default async function HeadToHeadPage({ params }: { params: Promise<{ slu
       {now.length > 0 && (
         <>
           <h2>2026</h2>
-          <div className="scroll-x">
+          <div className="scroll-x" tabIndex={0}>
             <table>
               <thead><tr><th>Week</th><th>Winner</th><th className="num">{a}</th><th className="num">{b}</th></tr></thead>
               <tbody>
@@ -118,7 +119,7 @@ export default async function HeadToHeadPage({ params }: { params: Promise<{ slu
       {poRows.length > 0 && (
         <>
           <h2>Playoff Meetings</h2>
-          <div className="scroll-x">
+          <div className="scroll-x" tabIndex={0}>
             <table>
               <thead><tr><th>Season</th><th>Round</th><th>Winner</th><th className="num">{a}</th><th className="num">{b}</th><th className="num">Margin</th></tr></thead>
               <tbody>
@@ -140,7 +141,7 @@ export default async function HeadToHeadPage({ params }: { params: Promise<{ slu
 
       <h2>Regular Season, Game by Game</h2>
       <p style={{ marginTop: "-0.5rem" }}>Through the 2025 season; this year's meetings are above. Newest first.</p>
-      <div className="scroll-x">
+      <div className="scroll-x" tabIndex={0}>
         <table>
           <thead><tr><th>Season</th><th>Week</th><th>Winner</th><th className="num">{a}</th><th className="num">{b}</th><th className="num">Margin</th></tr></thead>
           <tbody>
